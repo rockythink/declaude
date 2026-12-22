@@ -35,7 +35,7 @@ export function SiteHeader({ username }: Props) {
             <path stroke="var(--beige)" strokeWidth="9" d="M4 40 40 4"/>
             <path stroke="var(--ink)" strokeWidth="5" d="M4 40 40 4"/>
           </svg>
-          UnClaude
+          {copy.siteName}
         </Link>
         <SectionNav />
         <nav className="masthead-nav">

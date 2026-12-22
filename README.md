@@ -1,8 +1,8 @@
-# UnClaude — 抵制 Anthropic
+# DeClaude — 抵制 Anthropic
 
 独立恶搞与消费者批评社区。副标题是「封号不退钱 · #DeClaude」。
 
-Live: [https://unclaude.apps.grok.bot](https://unclaude.apps.grok.bot)
+[DeClaude 源码](https://github.com/rockythink/declaude)
 
 本站与 Anthropic 及任何官方客服均无关联。
 
@@ -26,14 +26,14 @@ Live: [https://unclaude.apps.grok.bot](https://unclaude.apps.grok.bot)
 `GET /api/badge?type=` 返回 `image/svg+xml` 扁平徽章。`type` 可选：
 
 - `no-claude`
-- `unclaude`
+- `declaude`
 - `no-refund`
 - `boycott`
 
-Markdown 示例：
+Markdown 示例（将 example.com 替换为你的 DeClaude 部署域名，或直接从吐槽台复制）：
 
 ```md
-[![no-claude](https://unclaude.apps.grok.bot/api/badge?type=no-claude)](https://unclaude.apps.grok.bot)
+[![no-claude](https://example.com/api/badge?type=no-claude)](https://example.com)
 ```
 
 ## 本地运行

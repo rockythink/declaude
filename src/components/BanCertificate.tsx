@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useSiteUrl } from "@/lib/use-site-url";
 import { t } from "@/lib/copy";
 import { downloadCanvas } from "@/lib/share-card";
 import { useLang } from "./LangProvider";
@@ -36,6 +37,7 @@ const CHARGES = {
 } as const;
 
 export function BanCertificate() {
+  const siteUrl = useSiteUrl();
   const { lang } = useLang();
   const copy = t(lang);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -45,15 +47,15 @@ export function BanCertificate() {
   const [charge, setCharge] = useState<string>(CHARGES.zh[0]);
   const [custom, setCustom] = useState("");
   const [copied, setCopied] = useState(false);
-  const serial = useMemo(() => `UNCLAUDE-#${String(1000 + Math.floor(Math.random() * 9000))}`, []);
+  const serial = useMemo(() => `DeClaude-#${String(1000 + Math.floor(Math.random() * 9000))}`, []);
 
   const charges = CHARGES[lang];
   const chosen = custom.trim() || charge;
   const planLabel = PLANS.find((item) => item.id === plan)?.[lang] ?? plan;
   const text =
     lang === "zh"
-      ? `${name} 获颁 Anthropic 封号结业证书。档位 ${planLabel}，被吞 $${usd || "0"}，罪名：${chosen}。NO REFUND · CASE CLOSED。#DeClaude https://unclaude.apps.grok.bot`
-      : `${name} earned an Anthropic ban certificate. Plan ${planLabel}, kept $${usd || "0"}, charge: ${chosen}. NO REFUND · CASE CLOSED. #DeClaude https://unclaude.apps.grok.bot`;
+      ? `${name} 获颁 Anthropic 封号结业证书。档位 ${planLabel}，被吞 $${usd || "0"}，罪名：${chosen}。NO REFUND · CASE CLOSED。#DeClaude ${siteUrl}`
+      : `${name} earned an Anthropic ban certificate. Plan ${planLabel}, kept $${usd || "0"}, charge: ${chosen}. NO REFUND · CASE CLOSED. #DeClaude ${siteUrl}`;
 
   useEffect(() => {
     if (!(charges as readonly string[]).includes(charge) && !custom) setCharge(charges[0]);
@@ -123,7 +125,7 @@ export function BanCertificate() {
           className="btn"
           onClick={() => {
             const canvas = canvasRef.current;
-            if (canvas) downloadCanvas(canvas, "unclaude-ban-certificate.png");
+            if (canvas) downloadCanvas(canvas, "DeClaude-ban-certificate.png");
           }}
         >
           {copy.certDownload}
@@ -205,7 +207,7 @@ function drawCertificate(
   ctx.fillStyle = "#D97757";
   ctx.font = "700 16px sans-serif";
   ctx.textAlign = "left";
-  ctx.fillText("unclaude.apps.grok.bot  ·  #DeClaude", 56, h - 72);
+  ctx.fillText(`${window.location.host}  ·  #DeClaude`, 56, h - 72);
 }
 
 function wrap(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, max: number) {

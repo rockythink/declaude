@@ -1,5 +1,3 @@
-export const SITE_URL = "https://unclaude.apps.grok.bot";
-
 export const REFUND_EXCUSES = {
   zh: [
     "检测到您未向 Claude 微笑，疑似违反安全条款",
@@ -101,7 +99,7 @@ export function roastCount(lang: RoastLang) {
   return lang === "zh" ? ZH_TEMPLATES.length : EN_TEMPLATES.length;
 }
 
-export function buildRoast(lang: RoastLang, index: number, bits: RoastBits) {
+export function buildRoast(lang: RoastLang, index: number, bits: RoastBits, siteUrl: string) {
   const templates = lang === "zh" ? ZH_TEMPLATES : EN_TEMPLATES;
   const template = templates[index % templates.length] ?? templates[0];
   const bonksLine =
@@ -122,7 +120,7 @@ export function buildRoast(lang: RoastLang, index: number, bits: RoastBits) {
     .replaceAll("{bonksLine}", bonksLine)
     .replaceAll("{risk}", risk)
     .replaceAll("{usd}", usd)
-    .replaceAll("{url}", SITE_URL)
+    .replaceAll("{url}", siteUrl)
     .replace(/\s+/g, " ")
     .trim();
 }

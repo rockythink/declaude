@@ -2,7 +2,7 @@ import type { Lang } from "./lang";
 import type { Tag } from "./constants";
 
 const zh = {
-  siteName: "抵制 Anthropic",
+  siteName: "DeClaude",
   tagline: "封号不退钱 · #DeClaude",
   disclaimer: "独立恶搞社区 · 非官方 · 与 Anthropic 无关联",
   stamp: "抵制",
@@ -13,7 +13,7 @@ const zh = {
   register: "免安全审查注册",
   seated: "已入座",
   logout: "离开安全区",
-  hero: "抵制 Anthropic",
+  hero: "DeClaude",
   heroBadge: "封号不退钱 · #DeClaude",
   tabLive: "现场",
   tabRoast: "吐槽台",
@@ -169,7 +169,7 @@ const zh = {
   rulesTitle: "社区规则",
   rulesClose: "恶搞、批评、抵制与泄愤都欢迎。请把矛头对准产品、服务、公开话术，不要对准私人生活。",
   missing: "这张帖已被安全下架，或者从来没贴上",
-  backHome: "回到抵制 Anthropic",
+  backHome: "回到DeClaude",
   backWall: "← 返回墙面",
   replies: "接话",
   noReplies: "还没有人接话。对话尚未被安全结束。",
@@ -189,7 +189,7 @@ const zh = {
   scanAria: "封号风险检测",
   scanHit: "命中",
   scanMiss: "未中",
-  scanPngKicker: "抵制 Anthropic",
+  scanPngKicker: "DeClaude",
   scanPngTitle: "封号风险检测",
   ammoLang: "文案语言",
   gameAria: "泄愤小游戏",
@@ -214,11 +214,11 @@ const zh = {
   rule3: "禁止暴力威胁、煽动伤害，以及任何违法内容。",
   rule4: "仿客服回复和官话生成器都是玩笑，不是真的官方通道。请勿冒充他人或发布垃圾广告。",
   fakeSupport: "【仿·自动客服，非官方】您好，我们无法为已封禁账号办理退款。订阅费用已收取，剩余天数不予折算。本对话现已结束。",
-  shareFooter: "抵制 Anthropic · 封号不退钱",
+  shareFooter: "DeClaude · 封号不退钱",
 };
 
 const en: typeof zh = {
-  siteName: "Boycott Anthropic",
+  siteName: "DeClaude",
   tagline: "Banned, no refund · #DeClaude",
   disclaimer: "Independent satire · unofficial · not affiliated with Anthropic",
   stamp: "BAN",
@@ -229,7 +229,7 @@ const en: typeof zh = {
   register: "Sign up, no safety review",
   seated: "Seated",
   logout: "Leave the safe zone",
-  hero: "Boycott Anthropic",
+  hero: "DeClaude",
   heroBadge: "Banned, no refund · #DeClaude",
   tabLive: "Scene",
   tabRoast: "Roast desk",
@@ -385,7 +385,7 @@ const en: typeof zh = {
   rulesTitle: "Community rules",
   rulesClose: "Satire, criticism, boycott, and venting are welcome. Aim at the product, the service, and public lines. Leave private lives alone.",
   missing: "This post was taken down for safety, or never made it onto the wall",
-  backHome: "Back to Boycott Anthropic",
+  backHome: "Back to DeClaude",
   backWall: "← Back to the wall",
   replies: "Replies",
   noReplies: "No replies yet. The conversation has not been closed for safety.",
@@ -405,7 +405,7 @@ const en: typeof zh = {
   scanAria: "Ban-risk scan",
   scanHit: "hit",
   scanMiss: "miss",
-  scanPngKicker: "Boycott Anthropic",
+  scanPngKicker: "DeClaude",
   scanPngTitle: "Ban-risk scan",
   ammoLang: "Copy language",
   gameAria: "Vent mini-game",
@@ -430,7 +430,7 @@ const en: typeof zh = {
   rule3: "No threats, no calls for harm, and nothing illegal.",
   rule4: "The fake support desk and officialese generator are jokes, not a real channel. Do not impersonate anyone or post spam.",
   fakeSupport: "[Fake auto-support, unofficial] We cannot refund a banned account. The fee was charged. Unused days are not prorated. This conversation is now closed.",
-  shareFooter: "Boycott Anthropic · banned, no refund",
+  shareFooter: "DeClaude · banned, no refund",
 };
 
 export const COPY = { zh, en };

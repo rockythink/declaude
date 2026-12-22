@@ -47,7 +47,7 @@ export function drawShareCard(input: {
 
   ctx.fillStyle = "#D97757";
   ctx.font = "700 32px sans-serif";
-  ctx.fillText(input.footer ?? "抵制 Anthropic · 封号不退钱", 96, 1220);
+  ctx.fillText(input.footer ?? "DeClaude · 封号不退钱", 96, 1220);
   return canvas;
 }
 

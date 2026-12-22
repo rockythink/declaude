@@ -1,7 +1,7 @@
-export const SITE_NAME = "抵制 Anthropic";
+export const SITE_NAME = "DeClaude";
 export const SITE_TAGLINE = "封号不退钱 · #DeClaude";
 export const DISCLAIMER = "独立恶搞社区 · 非官方 · 与 Anthropic 无关联";
-export const GITHUB_URL = "https://github.com/rockythink/unclaude";
+export const GITHUB_URL = "https://github.com/rockythink/declaude";
 
 export const PRIMARY_TAG = "封号不退钱";
 

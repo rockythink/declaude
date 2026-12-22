@@ -1,17 +1,19 @@
 "use client";
 
 import { useState } from "react";
+import { useSiteUrl } from "@/lib/use-site-url";
 import { t } from "@/lib/copy";
 import { useLang } from "./LangProvider";
 
-const TYPES = ["no-claude", "unclaude", "no-refund", "boycott"] as const;
+const TYPES = ["no-claude", "declaude", "no-refund", "boycott"] as const;
 
 export function BadgeMaker() {
+  const siteUrl = useSiteUrl();
   const copy = t(useLang().lang);
   const [copied, setCopied] = useState("");
 
   async function copyMarkdown(type: string) {
-    const markdown = `[![${type}](https://unclaude.apps.grok.bot/api/badge?type=${type})](https://unclaude.apps.grok.bot)`;
+    const markdown = `[![${type}](${siteUrl}/api/badge?type=${type})](${siteUrl})`;
     try {
       await navigator.clipboard.writeText(markdown);
       setCopied(type);
@@ -29,10 +31,10 @@ export function BadgeMaker() {
       <div className="badge-grid">
         {TYPES.map((type) => (
           <article key={type} className="badge-card">
-            <a href="https://unclaude.apps.grok.bot">
+            <a href="/">
               <img src={`/api/badge?type=${type}`} alt={type} height={20} />
             </a>
-            <code>{`[![${type}](https://unclaude.apps.grok.bot/api/badge?type=${type})](https://unclaude.apps.grok.bot)`}</code>
+            <code>{`[![${type}](${siteUrl}/api/badge?type=${type})](${siteUrl})`}</code>
             <button type="button" className="chip" onClick={() => void copyMarkdown(type)}>
               {copied === type ? copy.ammoCopied : copy.badgeCopy}
             </button>

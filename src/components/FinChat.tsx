@@ -89,7 +89,7 @@ export function FinChat() {
       lines: lines.slice(-6).map((line) => `${line.from === "you" ? "You" : "Fin"}: ${line.text}`),
       footer: copy.shareFooter,
     });
-    downloadCanvas(canvas, "unclaude-fin-ticket.png");
+    downloadCanvas(canvas, "DeClaude-fin-ticket.png");
   }
 
   return (
