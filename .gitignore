@@ -1,0 +1,11 @@
+node_modules
+.next
+.pglite
+uploads
+.env
+.env.*
+*.db
+*.sqlite
+*.sqlite3
+*.log
+.DS_Store
