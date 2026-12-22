@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { countryFromTimeZone } from "@/lib/region";
 import { countryLabel } from "@/lib/countries";
+import { t } from "@/lib/copy";
+import { useLang } from "./LangProvider";
 
 type Board = {
   total: number;
@@ -27,6 +29,8 @@ export function BonkHero({ initial }: { initial: Board }) {
   const audio = useRef<AudioContext | null>(null);
   const nextId = useRef(1);
   const bonkTimer = useRef<number | null>(null);
+  const { lang } = useLang();
+  const copy = t(lang);
 
   useEffect(() => {
     for (const src of [IDLE_SRC, BONKED_SRC]) {
@@ -113,7 +117,7 @@ export function BonkHero({ initial }: { initial: Board }) {
     bonkTimer.current = window.setTimeout(() => setBonked(false), 900);
     const floater = {
       id: nextId.current++,
-      text: nextMine % 2 === 0 ? "退钱!" : "+1",
+      text: nextMine % 2 === 0 ? copy.gameRefundHit : "+1",
       x: 30 + Math.random() * 40,
     };
     setFloaters((current) => [...current.slice(-8), floater]);
@@ -140,14 +144,14 @@ export function BonkHero({ initial }: { initial: Board }) {
   const max = Math.max(1, ...board.regions.map((item) => item.taps), 1);
 
   return (
-    <section className="bonk" aria-label="全球敲击">
+    <section className="bonk" aria-label={copy.globalTaps}>
       <div className="bonk-stage">
-        <p className="bonk-kicker">来，点它。大家都在点</p>
+        <p className="bonk-kicker">{copy.bonkKicker}</p>
         <button
           type="button"
           className={bonked ? "mascot bonked" : "mascot"}
           onClick={bonk}
-          aria-label={bonked ? "已封号，退钱" : "点一下达里奥卡通形象"}
+          aria-label={bonked ? copy.bonkDone : copy.bonkIdle}
         >
           <span className="mascot-art">
             <img
@@ -167,10 +171,10 @@ export function BonkHero({ initial }: { initial: Board }) {
               className={bonked ? "" : "is-off"}
             />
             {bonked ? (
-              <b className="bonk-stamp">已封号</b>
+              <b className="bonk-stamp">{copy.bonkStamp}</b>
             ) : (
               <>
-                <span className="speech-pill">为了安全，钱不退 😏</span>
+                <span className="speech-pill">{copy.bonkSpeech}</span>
                 <span className="mascot-zzz">Z Z Z</span>
               </>
             )}
@@ -183,24 +187,24 @@ export function BonkHero({ initial }: { initial: Board }) {
         ))}
         <div className="bonk-counts">
           <div>
-            <span>全球总敲击</span>
+            <span>{copy.globalTaps}</span>
             <strong>{board.total.toLocaleString("en-US")}</strong>
           </div>
           <div>
-            <span>你的敲击</span>
+            <span>{copy.myTaps}</span>
             <strong>{mine.toLocaleString("en-US")}</strong>
           </div>
           <button type="button" className="chip" onClick={() => setMuted((value) => !value)}>
-            {muted ? "已静音" : "音效开"}
+            {muted ? copy.soundOff : copy.soundOn}
           </button>
         </div>
       </div>
       <aside className="bonk-board">
-        <h2>国家/地区排行</h2>
+        <h2>{copy.board}</h2>
         <ul className="bar-chart">
           {board.regions.map((item) => (
             <li key={item.code}>
-              <span>{item.region}</span>
+              <span>{countryLabel(item.code, lang)}</span>
               <i style={{ width: `${(item.taps / max) * 100}%` }} />
               <b>{item.taps.toLocaleString("en-US")}</b>
             </li>

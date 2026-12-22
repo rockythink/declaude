@@ -1,32 +1,37 @@
+"use client";
+
+import { t } from "@/lib/copy";
 import { formatUsd } from "@/lib/format";
 import type { PostCard } from "@/lib/types";
+import { useLang } from "./LangProvider";
 
 export function ReceiptCard({ post }: { post: PostCard }) {
+  const copy = t(useLang().lang);
   const show = post.lostCents != null || post.unusedDays != null || post.tag === "封号不退钱";
   if (!show || post.pinned) return null;
 
   return (
-    <aside className="receipt" aria-label="恶搞收据">
-      <p className="receipt-kicker">非官方收据 · 仅供吐槽</p>
+    <aside className="receipt" aria-label={copy.receiptAria}>
+      <p className="receipt-kicker">{copy.receiptKicker}</p>
       <dl>
         <div>
-          <dt>已收款</dt>
-          <dd>{post.lostCents != null ? formatUsd(post.lostCents) : "金额未填"}</dd>
+          <dt>{copy.receiptPaid}</dt>
+          <dd>{post.lostCents != null ? formatUsd(post.lostCents) : copy.receiptNoAmount}</dd>
         </div>
         <div>
-          <dt>未使用</dt>
-          <dd>{post.unusedDays != null ? `${post.unusedDays} 天` : "天数未填"}</dd>
+          <dt>{copy.receiptUnused}</dt>
+          <dd>{post.unusedDays != null ? `${post.unusedDays} ${copy.receiptDays}` : copy.receiptNoDays}</dd>
         </div>
         <div>
-          <dt>账号</dt>
-          <dd>已封号</dd>
+          <dt>{copy.receiptAccount}</dt>
+          <dd>{copy.receiptBanned}</dd>
         </div>
         <div>
-          <dt>退款</dt>
-          <dd>不退钱</dd>
+          <dt>{copy.receiptRefund}</dt>
+          <dd>{copy.receiptNo}</dd>
         </div>
       </dl>
-      <span className="receipt-stamp">已收款 · 已封号 · 不退钱</span>
+      <span className="receipt-stamp">{copy.receiptStamp}</span>
     </aside>
   );
 }

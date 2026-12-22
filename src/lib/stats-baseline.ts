@@ -39,16 +39,18 @@ export function applyStatsBaseline(stats: Stats): Stats {
     return {
       label: bucket.label,
       count: base.count + bucket.count,
-      cents: base.cents + bucket.cents,
+      cents: Math.min(2_000_000_000, base.cents + bucket.cents),
     };
   });
-  const spark = STATS_BASELINE.sparkCents.map((cents, index) => cents + (stats.spark[index] ?? 0));
+  const spark = STATS_BASELINE.sparkCents.map((cents, index) =>
+    Math.min(2_000_000_000, cents + (stats.spark[index] ?? 0)),
+  );
   return {
     ...stats,
     users: STATS_BASELINE.users + stats.users,
     posts: STATS_BASELINE.posts + stats.posts,
     victims: STATS_BASELINE.victims + stats.victims,
-    lostCents: STATS_BASELINE.lostCents + stats.lostCents,
+    lostCents: Math.min(2_000_000_000, STATS_BASELINE.lostCents + stats.lostCents),
     tagCounts,
     lossBuckets,
     spark,

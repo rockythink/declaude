@@ -1,20 +1,29 @@
 export const SITE_URL = "https://unclaude.apps.grok.bot";
 
-export const REFUND_EXCUSES = [
-  "检测到您未向 Claude 微笑，疑似违反安全条款",
-  "您的 $250 正在守护全人类安全，暂不支持退还",
-  "Fin 机器人：本对话已自动关闭，祝您愉快",
-  "收钱支持全球，退款仅限火星",
-  "申诉已驳回（原因：我们不想说）",
-] as const;
+export const REFUND_EXCUSES = {
+  zh: [
+    "检测到您未向 Claude 微笑，疑似违反安全条款",
+    "您的 $250 正在守护全人类安全，暂不支持退还",
+    "Fin 机器人：本对话已自动关闭，祝您愉快",
+    "收钱支持全球，退款仅限火星",
+    "申诉已驳回（原因：我们不想说）",
+  ],
+  en: [
+    "You did not smile at Claude. Possible terms violation.",
+    "Your $250 is guarding humanity. Refunds unsupported.",
+    "Fin: this conversation closed itself. Have a nice day.",
+    "Charges go worldwide. Refunds are Mars-only.",
+    "Appeal rejected. Reason: we would rather not say.",
+  ],
+} as const;
 
 export const FLIP_CARDS = [
-  { front: "AI Safety First", back: "确保您的 $250 安全落袋" },
-  { front: "禁止虐待 Claude", back: "善待 AI，暴打付费人类" },
-  { front: "Constitutional AI", back: "宪法保护模型，条款收割钱包" },
-  { front: "Violating Terms of Service", back: "封号理由机密，退款门都没有" },
-  { front: "Supported Countries Policy", back: "扣款面向全球，封号精准制导" },
-  { front: "Conversation Closed by Fin", back: "没有人工客服，别问，问就是已结单" },
+  { front: "AI Safety First", zh: "确保您的 $250 安全落袋", en: "Keep your $250 safe. In our pocket." },
+  { front: "禁止虐待 Claude", enFront: "Do not abuse Claude", zh: "善待 AI，暴打付费人类", en: "Be nice to the model. Bill the humans." },
+  { front: "Constitutional AI", zh: "宪法保护模型，条款收割钱包", en: "The constitution protects the model. The terms empty the wallet." },
+  { front: "Violating Terms of Service", zh: "封号理由机密，退款门都没有", en: "Ban reason classified. Refund door does not exist." },
+  { front: "Supported Countries Policy", zh: "扣款面向全球，封号精准制导", en: "Billing is global. Bans are precision-guided." },
+  { front: "Conversation Closed by Fin", zh: "没有人工客服，别问，问就是已结单", en: "No human support. Don't ask. Ticket closed." },
 ] as const;
 
 export const SHAME_CARDS = [
@@ -22,36 +31,42 @@ export const SHAME_CARDS = [
     handle: "Kalshi",
     mark: "禁",
     line: "达里奥称虐待 Claude 违反服务条款",
+    en: "Dario says abusing Claude violates the terms of service",
     url: "https://x.com/Kalshi/status/2134320351454589164",
   },
   {
     handle: "secfathy",
     mark: "封",
     line: "付完 Ultra，不到 1 小时永封且拒退",
+    en: "Paid for Ultra, permanently banned in under an hour, refund refused",
     url: "https://x.com/secfathy/status/2132022645541503018",
   },
   {
     handle: "errore0",
     mark: "$",
     line: "银行拒付后，Anthropic 仍争那 $100",
+    en: "After the bank chargeback, Anthropic still fought to keep the $100",
     url: "https://x.com/errore0/status/2134663911089582284",
   },
   {
     handle: "DanielDumbrill",
     mark: "停",
     line: "刚付完就停号，未用订阅和 $200 API 拒退",
+    en: "Cancelled right after payment; unused plan and $200 API credits not refunded",
     url: "https://x.com/DanielDumbrill/status/2134827299635921187",
   },
   {
     handle: "Polymarket",
     mark: "#",
     line: "限制开发新模型后，#DeClaude 抵制扩散",
+    en: "After new-model limits, the #DeClaude boycott spread",
     url: "https://x.com/Polymarket/status/2134328152948084901",
   },
   {
     handle: "thdxr",
     mark: "撤",
     line: "公开号召公司把 Claude 全面下线",
+    en: "Publicly told companies to get off Claude",
     url: "https://x.com/thdxr/status/2134322394785349721",
   },
 ] as const;

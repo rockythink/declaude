@@ -10,6 +10,7 @@ export type FeaturedPost = {
   url: string;
   quote: string;
   takeaway: string;
+  takeawayEn: string;
 };
 
 export const FEATURED_POSTS: FeaturedPost[] = [
@@ -25,6 +26,7 @@ export const FEATURED_POSTS: FeaturedPost[] = [
     quote:
       "BREAKING: Calls to 'declaude' spread across the AI community after Anthropic restricts Claude's ability to help develop new AI models.",
     takeaway: "#DeClaude 抵制潮席卷全球 AI 社区",
+    takeawayEn: "#DeClaude boycott spreading across the AI community",
   },
   {
     name: "leo 🐾",
@@ -38,6 +40,7 @@ export const FEATURED_POSTS: FeaturedPost[] = [
     quote:
       "Anthropic banned my Claude account yesterday. I'm an Ultra subscriber and have used their products since the days Claude was available only via Slack. No idea why, given they're extremely opaque...",
     takeaway: "从 Slack 时代用到 Ultra 的老用户，一夜被黑箱封号",
+    takeawayEn: "Ultra user since the Slack days, banned overnight with no reason given",
   },
   {
     name: "Gordon",
@@ -51,6 +54,7 @@ export const FEATURED_POSTS: FeaturedPost[] = [
     quote:
       "致所有计划取消 Anthropic 服务或已被封禁的用户：如果 Anthropic 收了你的钱却没有提供服务，就向信用卡公司发起拒付争议。",
     takeaway: "收钱不提供服务？直接找卡组织发起拒付",
+    takeawayEn: "Charged and then cut off? Take the chargeback to the card network",
   },
   {
     name: "dax",
@@ -65,6 +69,7 @@ export const FEATURED_POSTS: FeaturedPost[] = [
     quote:
       "they are by far the worst... if you have any influence, get your company off claude and tell their sales people exactly why",
     takeaway: "业内最离谱：号召公司全面下线 Claude",
+    takeawayEn: "Worst in the industry: get your company off Claude",
   },
   {
     name: "Mohammed Fathy",
@@ -78,6 +83,7 @@ export const FEATURED_POSTS: FeaturedPost[] = [
     quote:
       "I feel completely scammed by @AnthropicAI. Yesterday, I paid for Claude Ultra, applied for CVP, and got approved. Less than an hour later, permanently banned with zero explanation—and they refuse to refund!",
     takeaway: "刚付完 Ultra 并过审白名单，不到 1 小时永封且拒退",
+    takeawayEn: "Paid for Ultra, got approved, banned in under an hour, refund refused",
   },
   {
     name: "Daniel Dumbrill",
@@ -91,6 +97,7 @@ export const FEATURED_POSTS: FeaturedPost[] = [
     quote:
       "They cancelled my subscription right after I paid for it, and refuse to refund the unused subscription, or unused additional $200 in API credits. Stay clear of these guys.",
     takeaway: "刚付完月费秒停号，未用订阅 + $200 API 余额全拒退",
+    takeawayEn: "Cancelled right after payment; unused plan and $200 API credits not refunded",
   },
   {
     name: "errore",
@@ -104,6 +111,7 @@ export const FEATURED_POSTS: FeaturedPost[] = [
     quote:
       "anthropic fighting my bank to keep $100. paid dec 10. banned dec 11. no reason, appeal closed, no refund. today they contested my chargeback.",
     takeaway: "10 号付钱 11 号封号拒退，银行拒付居然还反诉抢钱",
+    takeawayEn: "Paid Dec 10, banned Dec 11, then Anthropic contested the chargeback",
   },
   {
     name: "Kalshi",
@@ -116,5 +124,6 @@ export const FEATURED_POSTS: FeaturedPost[] = [
     url: "https://x.com/Kalshi/status/2134320351454589164",
     quote: "Dario Amodei says abusive treatment of Claude is banned under Anthropic's terms of service",
     takeaway: "达里奥：禁止虐待 AI（但付费人类用户封号不退钱）",
+    takeawayEn: "Dario: do not abuse the AI. Paying humans still get banned with no refund",
   },
 ];

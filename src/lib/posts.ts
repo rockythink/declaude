@@ -92,7 +92,7 @@ export async function getStats(): Promise<Stats> {
        (select count(*)::int from posts where tag in ('无故封号', '封号不退钱')) as banned_posts,
        (select count(*)::int from posts where tag in ('拒不退款', '封号不退钱')) as refund_posts,
        (select count(*)::int from reactions) as reactions,
-       (select coalesce(sum(lost_cents), 0)::int from posts where lost_cents is not null) as lost_cents,
+       (select least(coalesce(sum(lost_cents), 0), 2000000000)::bigint from posts where lost_cents is not null) as lost_cents,
        (select count(distinct user_id)::int from posts
           where is_pinned = false and (lost_cents is not null or tag = '封号不退钱')) as victims`,
   );
@@ -112,7 +112,7 @@ export async function getStats(): Promise<Stats> {
          else 4
        end as bucket,
        count(*)::int as count,
-       coalesce(sum(lost_cents), 0)::int as cents
+       least(coalesce(sum(lost_cents), 0), 2000000000)::bigint as cents
      from posts
      where lost_cents is not null
      group by 1`,
@@ -122,7 +122,7 @@ export async function getStats(): Promise<Stats> {
   since.setUTCDate(since.getUTCDate() - 6);
   const sparkRows = await sql<{ day: string; cents: number }>(
     `select to_char(created_at at time zone 'utc', 'YYYY-MM-DD') as day,
-            coalesce(sum(lost_cents), 0)::int as cents
+            least(coalesce(sum(lost_cents), 0), 2000000000)::bigint as cents
      from posts
      where is_pinned = false and lost_cents is not null and created_at >= $1
      group by 1`,
@@ -136,7 +136,7 @@ export async function getStats(): Promise<Stats> {
     bannedPosts: Number(row?.banned_posts ?? 0),
     refundPosts: Number(row?.refund_posts ?? 0),
     reactions: Number(row?.reactions ?? 0),
-    lostCents: Number(row?.lost_cents ?? 0),
+    lostCents: Math.min(2_000_000_000, Number(row?.lost_cents ?? 0)),
     victims: Number(row?.victims ?? 0),
     tagCounts: countTags(tagRows),
     lossBuckets: bucketLosses(bucketRows),

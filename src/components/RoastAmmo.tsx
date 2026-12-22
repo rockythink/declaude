@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { t } from "@/lib/copy";
 import { buildRoast, roastCount, type RoastLang } from "@/lib/roast";
+import { useLang } from "./LangProvider";
 
 function readBonks() {
   const value = Number(window.localStorage.getItem("bw_bonks") || "0");
@@ -16,12 +18,18 @@ function readRisk() {
 }
 
 export function RoastAmmo() {
-  const [lang, setLang] = useState<RoastLang>("zh");
+  const { lang: siteLang } = useLang();
+  const copy = t(siteLang);
+  const [lang, setLang] = useState<RoastLang>(siteLang);
   const [index, setIndex] = useState(0);
   const [usd, setUsd] = useState("");
   const [bonks, setBonks] = useState(0);
   const [risk, setRisk] = useState<number | null>(null);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    setLang(siteLang);
+  }, [siteLang]);
 
   useEffect(() => {
     function refresh() {
@@ -46,7 +54,7 @@ export function RoastAmmo() {
   );
   const tweet = `https://x.com/intent/tweet?text=${encodeURIComponent(text)}`;
 
-  async function copy() {
+  async function copyText() {
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
@@ -56,16 +64,16 @@ export function RoastAmmo() {
   }
 
   return (
-    <section className="roast-ammo" aria-label="一键生成 X 吐槽弹药">
+    <section className="roast-ammo" aria-label={copy.ammoTitle}>
       <div className="roast-head">
-        <h2>一键生成 X 吐槽弹药</h2>
+        <h2>{copy.ammoTitle}</h2>
         <p>
-          已带上你的敲击 {bonks} 次
-          {risk == null ? " · 风险分还没测" : ` · 风险分 ${risk}/100`}
+          {copy.ammoBonks} {bonks} {copy.times}
+          {risk == null ? ` · ${copy.ammoRiskNone}` : ` · ${copy.ammoRisk} ${risk}/100`}
         </p>
       </div>
       <div className="ammo-tools">
-        <div className="tag-row" role="group" aria-label="文案语言">
+        <div className="tag-row" role="group" aria-label={copy.ammoLang}>
           <button type="button" className={lang === "zh" ? "chip on" : "chip"} onClick={() => setLang("zh")}>
             中文
           </button>
@@ -74,7 +82,7 @@ export function RoastAmmo() {
           </button>
         </div>
         <label>
-          未退 $
+          {copy.ammoUsd}
           <input
             inputMode="decimal"
             value={usd}
@@ -93,13 +101,13 @@ export function RoastAmmo() {
             setCopied(false);
           }}
         >
-          换一条更损的
+          {copy.ammoNext}
         </button>
-        <button type="button" className="btn ghost" onClick={() => void copy()}>
-          {copied ? "已复制" : "复制文案"}
+        <button type="button" className="btn ghost" onClick={() => void copyText()}>
+          {copied ? copy.ammoCopied : copy.ammoCopy}
         </button>
         <a className="btn ghost" href={tweet} target="_blank" rel="noopener noreferrer">
-          一键发到 X ↗
+          {copy.ammoTweet}
         </a>
       </div>
     </section>

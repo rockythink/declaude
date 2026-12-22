@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Noto_Sans_SC, ZCOOL_QingKe_HuangYou } from "next/font/google";
+import { FinChat } from "@/components/FinChat";
 import { HammerCursor } from "@/components/HammerCursor";
+import { LangProvider } from "@/components/LangProvider";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { getCurrentUser } from "@/lib/auth";
@@ -43,12 +45,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <link rel="preload" href="/mascot/dario-bonked.webp" as="image" type="image/webp" />
       </head>
       <body className={`${sans.variable} ${poster.variable}`}>
-        <div className="page">
-          <SiteHeader username={user?.username ?? null} />
-          <main>{children}</main>
-          <SiteFooter />
-        </div>
-        <HammerCursor />
+        <LangProvider>
+          <div className="page">
+            <SiteHeader username={user?.username ?? null} />
+            <main>{children}</main>
+            <SiteFooter />
+          </div>
+          <HammerCursor />
+          <FinChat />
+        </LangProvider>
       </body>
     </html>
   );

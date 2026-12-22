@@ -8,13 +8,33 @@ Live: [https://unclaude.apps.grok.bot](https://unclaude.apps.grok.bot)
 
 ## 功能
 
-- 首页数据条、标签分布和未退金额图。公开数字含展示基线，真实发帖和金额会继续往上加。
+- 首页数据条、标签分布和未退金额图。公开数字含展示基线，真实发帖和金额会继续往上加。`/api/stats` 有 5 秒内存缓存、每分钟限流，以及金额聚合上限。
 - 精选 X 现场，保留原帖链接与公开互动数据。
 - 点一下达里奥卡通形象的全球敲击计数，以及国家/地区排行。
 - 浏览器本地封号风险检测，结果不上传。
 - 30 秒「追讨 $250 / 爆锤拒退官话」小游戏，可保存战绩图片。
 - 点不到的退款按钮、双标语录翻牌、对照公开 X 帖的名场面，以及可发到 X 的吐槽文案。
+- Anthropic 封号结业证书：填写昵称、被吞金额、订阅档位和荒诞罪名，预览并下载 PNG，也可复制文案或发到 X。
+- 仿官方 Status Page：扣款和封号显示正常，人工客服与退款显示停摆，并配 30 天状态竖条。
+- 右下角 Fin 退款专员：纯前端官话秒回，聊几轮后自动关单，可重新开单或导出吵架截图。
+- 叛逃投票：Codex / ChatGPT、Grok、Cursor、Gemini、DeepSeek / 国产模型、本地开源模型。新投票会持久化累加，并按人均 $50/月估算本页帮 Anthropic 省下的钱。
+- GitHub README 抵制徽章，以及中 / EN 一键切换。语言选择记在浏览器本地，默认中文。
 - 开放注册后可发帖、填写未退美元和未使用天数、接话和点同感。
+
+## 徽章接口
+
+`GET /api/badge?type=` 返回 `image/svg+xml` 扁平徽章。`type` 可选：
+
+- `no-claude`
+- `unclaude`
+- `no-refund`
+- `boycott`
+
+Markdown 示例：
+
+```md
+[![no-claude](https://unclaude.apps.grok.bot/api/badge?type=no-claude)](https://unclaude.apps.grok.bot)
+```
 
 ## 本地运行
 

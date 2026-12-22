@@ -1,9 +1,13 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { t } from "@/lib/copy";
 import { REFUND_EXCUSES } from "@/lib/roast";
+import { useLang } from "./LangProvider";
 
 export function RefundDodge() {
+  const { lang } = useLang();
+  const copy = t(lang);
   const stage = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const lock = useRef(0);
@@ -28,7 +32,8 @@ export function RefundDodge() {
       y = Math.min(maxY, y + 32);
     }
     setPos({ x, y });
-    setExcuse(REFUND_EXCUSES[Math.floor(Math.random() * REFUND_EXCUSES.length)] ?? REFUND_EXCUSES[0]);
+    const pool = REFUND_EXCUSES[lang];
+    setExcuse(pool[Math.floor(Math.random() * pool.length)] ?? pool[0]);
     setTries((count) => {
       const next = count + 1;
       if (next >= 5) setToast(true);
@@ -37,11 +42,11 @@ export function RefundDodge() {
   }
 
   return (
-    <section className="refund-dodge" aria-label="永远点不到的退钱按钮">
+    <section className="refund-dodge" aria-label={copy.refundTitle}>
       <div className="roast-head">
-        <h2>永远点不到的退钱按钮</h2>
+        <h2>{copy.refundTitle}</h2>
         <p>
-          尝试退款: {tries} 次 · 实退: $0.00
+          {copy.refundTries}: {tries} {copy.times} · {copy.refundPaid}: $0.00
         </p>
       </div>
       <div className="refund-stage" ref={stage}>
@@ -61,11 +66,11 @@ export function RefundDodge() {
             if (event.detail === 0) dodge();
           }}
         >
-          立即退回 $250
+          {copy.refundBtn}
         </button>
       </div>
-      {excuse ? <p className="excuse-pill">{excuse}</p> : <p className="excuse-pill idle">把鼠标或手指伸过去试试</p>}
-      {toast ? <p className="achieve-toast">🏆 成就解锁：比达里奥更有耐心（实退 $0.00）</p> : null}
+      {excuse ? <p className="excuse-pill">{excuse}</p> : <p className="excuse-pill idle">{copy.refundIdle}</p>}
+      {toast ? <p className="achieve-toast">{copy.refundWin}</p> : null}
     </section>
   );
 }

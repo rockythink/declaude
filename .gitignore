@@ -8,4 +8,5 @@ uploads
 *.sqlite
 *.sqlite3
 *.log
+tsconfig.tsbuildinfo
 .DS_Store

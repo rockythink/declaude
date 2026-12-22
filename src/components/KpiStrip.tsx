@@ -2,9 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { FEATURED_VIEWS } from "@/lib/constants";
+import { t } from "@/lib/copy";
 import { formatUsd } from "@/lib/format";
 import type { Stats } from "@/lib/types";
 import { WALL_REFRESH } from "@/lib/wall-events";
+import { useLang } from "./LangProvider";
 
 export function KpiStrip({ initial }: { initial: Stats }) {
   const [stats, setStats] = useState(initial);
@@ -32,30 +34,31 @@ export function KpiStrip({ initial }: { initial: Stats }) {
 
   const spark = stats.spark?.length ? stats.spark : [0, 0, 0, 0, 0, 0, 0];
   const max = Math.max(1, ...spark);
+  const copy = t(useLang().lang);
 
   return (
-    <section className="kpi-strip" aria-label="封号不退钱数据">
+    <section className="kpi-strip" aria-label={copy.kpiLost}>
       <article className="kpi kpi-main">
-        <p>累计被吞未退金额</p>
+        <p>{copy.kpiLost}</p>
         <strong>{formatUsd(stats.lostCents)}</strong>
         <Sparkline values={spark} max={max} />
       </article>
       <article className="kpi">
-        <p>今日退款成功率</p>
+        <p>{copy.kpiRate}</p>
         <strong className="kpi-red">0.00%</strong>
         <Gauge />
       </article>
       <article className="kpi">
-        <p>受害者人数</p>
+        <p>{copy.kpiVictims}</p>
         <strong>{stats.victims}</strong>
         <span>
-          {stats.posts} 帖 · {stats.users} 人
+          {stats.posts} {copy.postsLabel} · {stats.users} {copy.peopleLabel}
         </span>
       </article>
       <article className="kpi">
-        <p>全网曝光热度</p>
+        <p>{copy.kpiHeat}</p>
         <strong>{FEATURED_VIEWS}</strong>
-        <span>精选 X 帖浏览</span>
+        <span>{copy.kpiViews}</span>
       </article>
     </section>
   );

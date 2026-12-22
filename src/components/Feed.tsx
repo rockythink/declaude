@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { STAMPS, TAGS } from "@/lib/constants";
+import { TAGS, type Tag } from "@/lib/constants";
+import { STAMP_LABEL, TAG_LABEL, t } from "@/lib/copy";
 import { formatTime } from "@/lib/format";
-import { FAKE_SUPPORT_REPLY } from "@/lib/parody";
+import { FAKE_SUPPORT_REPLY, FAKE_SUPPORT_REPLY_EN } from "@/lib/parody";
 import type { FeedSort, PostCard } from "@/lib/types";
 import { notifyWallRefresh } from "@/lib/wall-events";
 import { Composer } from "./Composer";
+import { useLang } from "./LangProvider";
 import { ParodyDesk } from "./ParodyDesk";
 import { ReactionBar } from "./ReactionBar";
 import { ReceiptCard } from "./ReceiptCard";
@@ -18,6 +20,8 @@ type Props = {
 };
 
 export function Feed({ loggedIn, initialPosts }: Props) {
+  const { lang } = useLang();
+  const copy = t(lang);
   const [posts, setPosts] = useState(initialPosts);
   const [tag, setTag] = useState("");
   const [sort, setSort] = useState<FeedSort>("newest");
@@ -33,21 +37,21 @@ export function Feed({ loggedIn, initialPosts }: Props) {
       credentials: "same-origin",
     });
     if (!res.ok) {
-      setError("墙面加载失败，请刷新。安全委员会表示这不怪他们。");
+      setError(copy.wallFail);
       return;
     }
     const data = (await res.json()) as { posts: PostCard[] };
     setPosts(data.posts);
     setError("");
     notifyWallRefresh();
-  }, [tag, sort]);
+  }, [tag, sort, copy.wallFail]);
 
   useEffect(() => {
     void load();
   }, [load]);
 
   async function remove(id: string) {
-    if (!window.confirm("确定撕掉这张帖？")) return;
+    if (!window.confirm(copy.wallDelete)) return;
     const res = await fetch(`/api/posts/${id}`, {
       method: "DELETE",
       credentials: "same-origin",
@@ -63,7 +67,7 @@ export function Feed({ loggedIn, initialPosts }: Props) {
       <div className="filters">
         <div className="tag-row">
           <button type="button" className={tag === "" ? "chip on" : "chip"} onClick={() => setTag("")}>
-            全部事故
+            {copy.wallAll}
           </button>
           {TAGS.map((item) => (
             <button
@@ -72,7 +76,7 @@ export function Feed({ loggedIn, initialPosts }: Props) {
               className={tag === item ? "chip on" : "chip"}
               onClick={() => setTag(item)}
             >
-              {item}
+              {TAG_LABEL[lang][item]}
             </button>
           ))}
         </div>
@@ -82,14 +86,14 @@ export function Feed({ loggedIn, initialPosts }: Props) {
             className={sort === "newest" ? "chip on" : "chip"}
             onClick={() => setSort("newest")}
           >
-            最新挨打
+            {copy.wallNew}
           </button>
           <button
             type="button"
             className={sort === "top" ? "chip on" : "chip"}
             onClick={() => setSort("top")}
           >
-            同感最多
+            {copy.wallTop}
           </button>
         </div>
       </div>
@@ -98,24 +102,24 @@ export function Feed({ loggedIn, initialPosts }: Props) {
 
       <ol className="wall">
         {posts.length === 0 ? (
-          <li className="empty">墙上还空着。</li>
+          <li className="empty">{copy.wallEmpty}</li>
         ) : (
           posts.map((post) => (
             <li key={post.id} className={post.pinned ? "slip pinned" : "slip"}>
               <div className="slip-meta">
                 <span className="author">{post.author}</span>
                 <time dateTime={post.createdAt}>{formatTime(post.createdAt)}</time>
-                {post.tag ? <span className="tag">{post.tag}</span> : null}
-                {post.pinned ? <span className="pin">墙公告</span> : null}
+                {post.tag ? <span className="tag">{TAG_LABEL[lang][post.tag as Tag] ?? post.tag}</span> : null}
+                {post.pinned ? <span className="pin">{copy.wallPin}</span> : null}
               </div>
               <p className="slip-body">{post.body}</p>
-              {post.tag && STAMPS[post.tag] ? (
-                <span className="post-stamp">{STAMPS[post.tag]}</span>
+              {post.tag && STAMP_LABEL[lang][post.tag] ? (
+                <span className="post-stamp">{STAMP_LABEL[lang][post.tag]}</span>
               ) : post.pinned ? (
-                <span className="post-stamp">经安全委员会慎重决定</span>
+                <span className="post-stamp">{copy.pinnedStamp}</span>
               ) : null}
               <ReceiptCard post={post} />
-              {stampMode ? <p className="fake-support">{FAKE_SUPPORT_REPLY}</p> : null}
+              {stampMode ? <p className="fake-support">{lang === "en" ? FAKE_SUPPORT_REPLY_EN : FAKE_SUPPORT_REPLY}</p> : null}
               <ReactionBar
                 post={post}
                 loggedIn={loggedIn}
@@ -124,10 +128,12 @@ export function Feed({ loggedIn, initialPosts }: Props) {
                 }
               />
               <div className="slip-actions">
-                <Link href={`/p/${post.id}`}>接话 · {post.replyCount}</Link>
+                <Link href={`/p/${post.id}`}>
+                  {copy.wallReply} · {post.replyCount}
+                </Link>
                 {post.mine ? (
                   <button type="button" className="text-btn danger" onClick={() => void remove(post.id)}>
-                    撕掉
+                    {copy.wallRip}
                   </button>
                 ) : null}
               </div>

@@ -2,6 +2,8 @@
 
 import { FormEvent, useState } from "react";
 import { LIMITS, PRIMARY_TAG, TAGS } from "@/lib/constants";
+import { TAG_LABEL, t } from "@/lib/copy";
+import { useLang } from "./LangProvider";
 
 type Props = {
   loggedIn: boolean;
@@ -9,6 +11,8 @@ type Props = {
 };
 
 export function Composer({ loggedIn, onPosted }: Props) {
+  const { lang } = useLang();
+  const copy = t(lang);
   const [body, setBody] = useState("");
   const [tag, setTag] = useState(PRIMARY_TAG);
   const [lostUsd, setLostUsd] = useState("");
@@ -35,7 +39,7 @@ export function Composer({ loggedIn, onPosted }: Props) {
       });
       const data = (await res.json()) as { error?: string };
       if (!res.ok) {
-        setError(data.error ?? "发布失败");
+        setError(data.error ?? copy.wallFailPost);
         return;
       }
       setBody("");
@@ -44,7 +48,7 @@ export function Composer({ loggedIn, onPosted }: Props) {
       setUnusedDays("");
       onPosted();
     } catch {
-      setError("网络异常，请重试");
+      setError(copy.netFail);
     } finally {
       setPending(false);
     }
@@ -53,13 +57,13 @@ export function Composer({ loggedIn, onPosted }: Props) {
   if (!loggedIn) {
     return (
       <section className="composer locked">
-        <p>注册后开喷</p>
+        <p>{copy.wallLock}</p>
         <div className="composer-actions">
           <a href="/login" className="btn">
-            回来继续喷
+            {copy.login}
           </a>
           <a href="/register" className="btn ghost">
-            免安全审查注册
+            {copy.register}
           </a>
         </div>
       </section>
@@ -68,19 +72,19 @@ export function Composer({ loggedIn, onPosted }: Props) {
 
   return (
     <form className="composer" onSubmit={onSubmit}>
-      <label htmlFor="vent-body">写下吐槽</label>
+      <label htmlFor="vent-body">{copy.wallWrite}</label>
       <textarea
         id="vent-body"
         value={body}
         onChange={(e) => setBody(e.target.value)}
         maxLength={LIMITS.postMax}
         rows={5}
-        placeholder="封号不退钱。勿写隐私，勿威胁。"
+        placeholder={copy.composerPh}
         required
       />
       <div className="money-row">
         <label>
-          未退 $
+          {copy.wallLost}
           <input
             inputMode="decimal"
             value={lostUsd}
@@ -89,7 +93,7 @@ export function Composer({ loggedIn, onPosted }: Props) {
           />
         </label>
         <label>
-          未用天数
+          {copy.wallDays}
           <input
             inputMode="numeric"
             value={unusedDays}
@@ -98,7 +102,7 @@ export function Composer({ loggedIn, onPosted }: Props) {
           />
         </label>
       </div>
-      <div className="tag-row" role="group" aria-label="可选标签">
+      <div className="tag-row" role="group" aria-label={copy.tags}>
         {TAGS.map((item) => (
           <button
             key={item}
@@ -106,7 +110,7 @@ export function Composer({ loggedIn, onPosted }: Props) {
             className={tag === item ? "chip on" : "chip"}
             onClick={() => setTag(tag === item ? "" : item)}
           >
-            {item}
+            {TAG_LABEL[lang][item]}
           </button>
         ))}
       </div>
@@ -115,7 +119,7 @@ export function Composer({ loggedIn, onPosted }: Props) {
           {body.trim().length}/{LIMITS.postMax}
         </span>
         <button type="submit" className="btn" disabled={pending}>
-          {pending ? "贴墙中…" : "贴上墙"}
+          {pending ? copy.wallPosting : copy.wallPost}
         </button>
       </div>
       {error ? <p className="form-error">{error}</p> : null}

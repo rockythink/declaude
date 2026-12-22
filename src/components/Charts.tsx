@@ -1,9 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { TAG_LABEL, t } from "@/lib/copy";
 import { formatUsd } from "@/lib/format";
+import type { Tag } from "@/lib/constants";
 import type { Stats } from "@/lib/types";
 import { WALL_REFRESH } from "@/lib/wall-events";
+import { useLang } from "./LangProvider";
 
 export function Charts({ initial }: { initial: Stats }) {
   const [stats, setStats] = useState(initial);
@@ -35,15 +38,17 @@ export function Charts({ initial }: { initial: Stats }) {
   const lossMax = Math.max(1, ...buckets.map((item) => item.cents));
   const lostPosts = buckets.reduce((sum, item) => sum + item.count, 0);
   const fills = ["#1b1612", "#8a3b12", "#c4160c", "#d97757", "#191918"];
+  const { lang } = useLang();
+  const copy = t(lang);
 
   return (
-    <section className="charts" aria-label="吐槽数据图">
+    <section className="charts" aria-label={copy.tagsTitle}>
       <article>
-        <h2>标签分布</h2>
+        <h2>{copy.tagsTitle}</h2>
         <ul className="bar-chart">
           {tags.map((item) => (
             <li key={item.tag}>
-              <span>{item.tag}</span>
+              <span>{TAG_LABEL[lang][item.tag as Tag] ?? item.tag}</span>
               <i style={{ width: `${(item.count / tagMax) * 100}%` }} />
               <b>{item.count}</b>
             </li>
@@ -51,9 +56,9 @@ export function Charts({ initial }: { initial: Stats }) {
         </ul>
       </article>
       <article>
-        <h2>未退金额</h2>
-        <p className="chart-total">{formatUsd(stats.lostCents)} · {lostPosts} 笔</p>
-        <svg className="loss-chart" viewBox="0 0 320 160" role="img" aria-label="未退美元分布">
+        <h2>{copy.lossTitle}</h2>
+        <p className="chart-total">{formatUsd(stats.lostCents)} · {lostPosts} {copy.lossUnit}</p>
+        <svg className="loss-chart" viewBox="0 0 320 160" role="img" aria-label={copy.lossTitle}>
           {buckets.map((item, index) => {
             const height = Math.max(10, (item.cents / lossMax) * 96);
             const x = 18 + index * 60;

@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { t } from "@/lib/copy";
 import { downloadCanvas, drawShareCard } from "@/lib/share-card";
+import { useLang } from "./LangProvider";
 
 type TargetKind = "refund" | "safety" | "closed" | "bill" | "gold";
 
@@ -28,18 +30,20 @@ type Burst = {
   y: number;
 };
 
-const KINDS: { kind: TargetKind; label: string; gold?: boolean }[] = [
-  { kind: "refund", label: "拒绝退款" },
-  { kind: "safety", label: "违反安全条款" },
-  { kind: "closed", label: "对话已结束" },
-  { kind: "bill", label: "+$250 被吞" },
-  { kind: "gold", label: "追回 $250", gold: true },
+const KINDS: { kind: TargetKind; gold?: boolean }[] = [
+  { kind: "refund" },
+  { kind: "safety" },
+  { kind: "closed" },
+  { kind: "bill" },
+  { kind: "gold", gold: true },
 ];
 
 const LIFE_MS = 3400;
 const GOLD_LIFE_MS = 4600;
 
 export function VentGame({ loggedIn }: { loggedIn: boolean }) {
+  const { lang } = useLang();
+  const copy = t(lang);
   const [phase, setPhase] = useState<"idle" | "play" | "done">("idle");
   const [left, setLeft] = useState(30);
   const [score, setScore] = useState(0);
@@ -135,7 +139,7 @@ export function VentGame({ loggedIn }: { loggedIn: boolean }) {
       const next = current.filter((item) => item.id !== target.id);
       return topUp(next, nextId);
     });
-    const text = target.gold ? "退钱!" : currentCombo >= 3 ? "暴击!" : `+${gained}`;
+    const text = target.gold ? copy.gameRefundHit : currentCombo >= 3 ? copy.gameCrit : `+${gained}`;
     const floater = { id: nextId.current++, x, y, text };
     const burst = { id: nextId.current++, x, y };
     setFloaters((current) => [...current.slice(-6), floater]);
@@ -183,56 +187,67 @@ export function VentGame({ loggedIn }: { loggedIn: boolean }) {
 
   const recovered = Math.min(999, score);
   const title =
-    score >= 320 ? "达里奥最怕的维权战神" : score >= 180 ? "追讨 $250 先锋" : score >= 80 ? "拒退官话粉碎机" : "刚学会砸章的路人";
+    score >= 320 ? copy.gameTitleGod : score >= 180 ? copy.gameTitlePro : score >= 80 ? copy.gameTitleMid : copy.gameTitleNew;
+  const labels = {
+    refund: copy.targetRefund,
+    safety: copy.targetSafety,
+    closed: copy.targetClosed,
+    bill: copy.targetBill,
+    gold: copy.targetGold,
+  };
 
   function saveScore() {
     const canvas = drawShareCard({
-      kicker: "抵制 Anthropic",
+      kicker: copy.scanPngKicker,
       title: title,
       score: `$${recovered}`,
-      lines: [`虚拟追回 $${recovered}`, `暴击拒退官话 ${hits} 次`, "追讨 $250 · 爆锤拒退官话"],
+      lines: [`${copy.gameRefund} $${recovered}`, `${copy.gameHits} ${hits} ${copy.times}`, copy.gameIdle],
+      footer: copy.shareFooter,
     });
     downloadCanvas(canvas, "boycott-game-score.png");
   }
 
   async function postScore() {
-    setShare("正在贴上墙…");
+    setShare(copy.gamePosting);
     const res = await fetch("/api/posts", {
       method: "POST",
       credentials: "same-origin",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
-        body: `泄愤小游戏战绩：虚拟追回 $${recovered}，暴击拒退官话 ${hits} 次。称号：${title}`,
+        body:
+          lang === "zh"
+            ? `泄愤小游戏战绩：虚拟追回 $${recovered}，暴击拒退官话 ${hits} 次。称号：${title}`
+            : `Vent game score: virtual refund $${recovered}, ${hits} refusal stamps smashed. Title: ${title}`,
         tag: "纯粹泄愤",
       }),
     });
     const data = (await res.json()) as { error?: string };
-    setShare(res.ok ? "战绩已贴上墙" : (data.error ?? "没贴上"));
+    setShare(res.ok ? copy.gamePosted : (data.error ?? copy.gamePostFail));
   }
 
   return (
-    <section className="vent-game" aria-label="泄愤小游戏">
+    <section className="vent-game" aria-label={copy.gameAria}>
       <div className="game-head">
-        <h2>爆锤拒退官话</h2>
+        <h2>{copy.gameTitle}</h2>
         <button type="button" className="chip" onClick={() => setMuted((value) => !value)}>
-          {muted ? "已静音" : "音效开"}
+          {muted ? copy.soundOff : copy.soundOn}
         </button>
       </div>
       <div className="game-hud" aria-live="polite">
         <span>
-          <small>计时</small>
+          <small>{copy.gameTimer}</small>
           <b>{phase === "play" ? `${left}s` : "30s"}</b>
         </span>
         <span>
-          <small>得分</small>
+          <small>{copy.gameScore}</small>
           <b>{score}</b>
         </span>
         <span>
-          <small>虚拟追回</small>
+          <small>{copy.gameRefund}</small>
           <b>${recovered}</b>
         </span>
         <span className={combo > 1 ? "combo-badge on" : "combo-badge"}>
-          <small>连击</small>
+          <small>{copy.gameCombo}</small>
           <b>x{combo}</b>
         </span>
       </div>
@@ -251,7 +266,7 @@ export function VentGame({ loggedIn }: { loggedIn: boolean }) {
                 style={{ left: `${target.x}%`, top: `${target.y}%` }}
                 onPointerDown={(event) => onTargetDown(target, event)}
               >
-                {target.label}
+                {labels[target.kind]}
               </button>
             ))
           : null}
@@ -269,35 +284,39 @@ export function VentGame({ loggedIn }: { loggedIn: boolean }) {
           : null}
         {phase === "idle" ? (
           <div className="game-panel">
-            <p>30 秒 · 追讨 $250</p>
-            <span>砸中拒退官话，把虚拟退款砸回来。</span>
+            <p>{copy.gameIdle}</p>
+            <span>{copy.gameHint}</span>
           </div>
         ) : null}
         {phase === "done" ? (
           <div className="game-panel">
             <p className="game-badge">{title}</p>
-            <strong>虚拟追回 ${recovered}</strong>
-            <span>暴击拒退官话 {hits} 次</span>
+            <strong>
+              {copy.gameRefund} ${recovered}
+            </strong>
+            <span>
+              {copy.gameHits} {hits} {copy.times}
+            </span>
           </div>
         ) : null}
       </div>
       {phase !== "play" ? (
         <div className="game-controls">
           <button type="button" className="btn" onClick={start}>
-            {phase === "done" ? "再来一局" : "开始砸章"}
+            {phase === "done" ? copy.gameAgain : copy.gameStart}
           </button>
           {phase === "done" ? (
             <>
               <button type="button" className="btn ghost" onClick={saveScore}>
-                保存战绩图片
+                {copy.gameSave}
               </button>
               {loggedIn ? (
                 <button type="button" className="btn ghost" onClick={() => void postScore()}>
-                  把战绩发到吐槽墙
+                  {copy.gamePost}
                 </button>
               ) : (
                 <a className="btn ghost" href="/login">
-                  登录后发战绩
+                  {copy.gameLogin}
                 </a>
               )}
             </>
@@ -336,7 +355,7 @@ function makeTarget(id: number, existing: Target[] = []): Target {
   return {
     id,
     kind: pick.kind,
-    label: pick.label,
+    label: pick.kind,
     gold,
     x,
     y,

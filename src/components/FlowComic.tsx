@@ -1,20 +1,26 @@
+"use client";
+
+import { t } from "@/lib/copy";
+import { useLang } from "./LangProvider";
+
 const STEPS = [
-  { n: "①", label: "秒扣 $250", kind: "bill" },
-  { n: "②", label: "神秘封号", kind: "ban" },
-  { n: "③", label: "Fin 机器人拒退", kind: "bot" },
-  { n: "④", label: "对话已结束", kind: "end" },
+  { n: "①", key: "flow1", kind: "bill" },
+  { n: "②", key: "flow2", kind: "ban" },
+  { n: "③", key: "flow3", kind: "bot" },
+  { n: "④", key: "flow4", kind: "end" },
 ] as const;
 
 export function FlowComic() {
+  const copy = t(useLang().lang);
   return (
-    <section className="flow-comic" aria-label="封号不退钱四步">
-      <h2>封号不退钱</h2>
+    <section className="flow-comic" aria-label={copy.flowAria}>
+      <h2>{copy.flowTitle}</h2>
       <ol>
         {STEPS.map((step) => (
           <li key={step.n}>
-            <StepIcon kind={step.kind} />
+            <StepIcon kind={step.kind} no={copy.flowNo} />
             <b>{step.n}</b>
-            <span>{step.label}</span>
+            <span>{copy[step.key]}</span>
           </li>
         ))}
       </ol>
@@ -22,7 +28,7 @@ export function FlowComic() {
   );
 }
 
-function StepIcon({ kind }: { kind: (typeof STEPS)[number]["kind"] }) {
+function StepIcon({ kind, no }: { kind: (typeof STEPS)[number]["kind"]; no: string }) {
   if (kind === "bill") {
     return (
       <svg viewBox="0 0 88 88" aria-hidden="true">
@@ -52,7 +58,7 @@ function StepIcon({ kind }: { kind: (typeof STEPS)[number]["kind"] }) {
         <path d="M34 52h20" stroke="#d97757" strokeWidth="3" />
         <rect x="28" y="64" width="32" height="12" fill="#c4160c" />
         <text x="44" y="73" textAnchor="middle" fontSize="8" fill="#fff8ee">
-          拒退
+          {no}
         </text>
       </svg>
     );

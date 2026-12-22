@@ -1,7 +1,9 @@
 "use client";
 
 import { REACTIONS } from "@/lib/constants";
+import { REACTION_LABEL, t } from "@/lib/copy";
 import type { PostCard } from "@/lib/types";
+import { useLang } from "./LangProvider";
 
 type Props = {
   post: PostCard;
@@ -10,6 +12,9 @@ type Props = {
 };
 
 export function ReactionBar({ post, loggedIn, onChange }: Props) {
+  const { lang } = useLang();
+  const copy = t(lang);
+
   async function upvote() {
     if (!loggedIn) {
       window.location.href = "/login";
@@ -52,7 +57,7 @@ export function ReactionBar({ post, loggedIn, onChange }: Props) {
   return (
     <div className="reaction-bar">
       <button type="button" className={post.upvoted ? "vote on" : "vote"} onClick={() => void upvote()}>
-        同感 / +1 · {post.upvoteCount}
+        {copy.upvote} · {post.upvoteCount}
       </button>
       {REACTIONS.map((item) => {
         const active = post.myReactions.includes(item.kind);
@@ -64,7 +69,7 @@ export function ReactionBar({ post, loggedIn, onChange }: Props) {
             className={active ? "vote on" : "vote"}
             onClick={() => void react(item.kind)}
           >
-            {item.label} · {count}
+            {REACTION_LABEL[lang][item.kind] ?? item.label} · {count}
           </button>
         );
       })}

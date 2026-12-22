@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { t } from "@/lib/copy";
 import { downloadCanvas, drawShareCard } from "@/lib/share-card";
 import { GitHubLink } from "./GitHubLink";
+import { useLang } from "./LangProvider";
 
 type Signal = { label: string; hit: boolean; weight: number };
 
@@ -12,10 +14,20 @@ type Result = {
 };
 
 const FONTS = ["PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans CJK"];
+const SIGNAL_EN: Record<string, string> = {
+  中国时区: "China timezone",
+  中文语言: "Chinese language",
+  "UTC+8": "UTC+8",
+  中文区域: "Chinese locale",
+  中文字体: "Chinese fonts",
+  设备信号: "Device signal",
+};
 
 export function RiskScanner() {
   const [result, setResult] = useState<Result | null>(null);
   const [scanning, setScanning] = useState(false);
+  const { lang } = useLang();
+  const copy = t(lang);
 
   function scan() {
     setScanning(true);
@@ -31,31 +43,35 @@ export function RiskScanner() {
   function save() {
     if (!result) return;
     const canvas = drawShareCard({
-      kicker: "抵制 Anthropic",
-      title: "封号风险检测",
+      kicker: copy.scanPngKicker,
+      title: copy.scanPngTitle,
       score: `${result.score}/100`,
-      lines: result.signals.map((item) => `${item.hit ? "命中" : "未中"} · ${item.label}`),
+      lines: result.signals.map((item) => {
+        const label = lang === "en" ? SIGNAL_EN[item.label] ?? item.label : item.label;
+        return `${item.hit ? copy.scanHit : copy.scanMiss} · ${label}`;
+      }),
+      footer: copy.shareFooter,
     });
     downloadCanvas(canvas, `boycott-risk-${result.score}.png`);
   }
 
 
   return (
-    <section className="scanner" aria-label="封号风险检测">
+    <section className="scanner" aria-label={copy.scanAria}>
       <div className="scanner-head">
-        <h2>测测你会不会被 Claude 封号</h2>
+        <h2>{copy.scanTitle}</h2>
         <div className="scanner-note">
-          <p>本地检测 · 不上传</p>
-          <GitHubLink label="开源代码 ↗" />
+          <p>{copy.scanLocal}</p>
+          <GitHubLink label={copy.source} />
         </div>
       </div>
       {!result ? (
         <button type="button" className="btn" onClick={scan} disabled={scanning}>
-          {scanning ? "检测中…" : "开始检测"}
+          {scanning ? copy.scanBusy : copy.scanStart}
         </button>
       ) : (
         <div className="scanner-result">
-          <div className="risk-gauge" aria-label={`被封风险 ${result.score}`}>
+          <div className="risk-gauge" aria-label={`${copy.scanScore} ${result.score}`}>
             <svg viewBox="0 0 200 120">
               <path d="M24 104 A76 76 0 0 1 176 104" fill="none" stroke="#E8E4DC" strokeWidth="14" strokeLinecap="round" />
               <path
@@ -77,21 +93,21 @@ export function RiskScanner() {
               <circle cx="100" cy="104" r="5" fill="#191918" />
             </svg>
             <strong>{result.score}</strong>
-            <span>被封风险 / 100</span>
+            <span>{copy.scanScore}</span>
           </div>
           <ul className="signal-pills">
             {result.signals.map((item) => (
               <li key={item.label} className={item.hit ? "hit" : ""}>
-                {item.label}
+                {lang === "en" ? SIGNAL_EN[item.label] ?? item.label : item.label}
               </li>
             ))}
           </ul>
           <div className="composer-actions">
             <button type="button" className="btn" onClick={save}>
-              保存结果图片
+              {copy.scanSave}
             </button>
             <button type="button" className="btn ghost" onClick={scan}>
-              再测一次
+              {copy.scanAgain}
             </button>
           </div>
         </div>

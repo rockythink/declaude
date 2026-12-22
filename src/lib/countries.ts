@@ -3,34 +3,35 @@ export const BONK_BASELINE = 100_000;
 export type CountryMeta = {
   flag: string;
   name: string;
+  en: string;
 };
 
 export const COUNTRIES: Record<string, CountryMeta> = {
-  CN: { flag: "🇨🇳", name: "中国" },
-  US: { flag: "🇺🇸", name: "美国" },
-  SG: { flag: "🇸🇬", name: "新加坡" },
-  JP: { flag: "🇯🇵", name: "日本" },
-  GB: { flag: "🇬🇧", name: "英国" },
-  CA: { flag: "🇨🇦", name: "加拿大" },
-  DE: { flag: "🇩🇪", name: "德国" },
-  AU: { flag: "🇦🇺", name: "澳大利亚" },
-  KR: { flag: "🇰🇷", name: "韩国" },
-  FR: { flag: "🇫🇷", name: "法国" },
-  IN: { flag: "🇮🇳", name: "印度" },
-  NL: { flag: "🇳🇱", name: "荷兰" },
-  HK: { flag: "🇭🇰", name: "中国香港" },
-  TW: { flag: "🇹🇼", name: "中国台湾" },
-  BR: { flag: "🇧🇷", name: "巴西" },
-  MO: { flag: "🇲🇴", name: "中国澳门" },
-  NZ: { flag: "🇳🇿", name: "新西兰" },
-  IE: { flag: "🇮🇪", name: "爱尔兰" },
-  CH: { flag: "🇨🇭", name: "瑞士" },
-  SE: { flag: "🇸🇪", name: "瑞典" },
-  ES: { flag: "🇪🇸", name: "西班牙" },
-  IT: { flag: "🇮🇹", name: "意大利" },
-  MX: { flag: "🇲🇽", name: "墨西哥" },
-  AE: { flag: "🇦🇪", name: "阿联酋" },
-  ZZ: { flag: "🌐", name: "其他" },
+  CN: { flag: "🇨🇳", name: "中国", en: "China" },
+  US: { flag: "🇺🇸", name: "美国", en: "United States" },
+  SG: { flag: "🇸🇬", name: "新加坡", en: "Singapore" },
+  JP: { flag: "🇯🇵", name: "日本", en: "Japan" },
+  GB: { flag: "🇬🇧", name: "英国", en: "United Kingdom" },
+  CA: { flag: "🇨🇦", name: "加拿大", en: "Canada" },
+  DE: { flag: "🇩🇪", name: "德国", en: "Germany" },
+  AU: { flag: "🇦🇺", name: "澳大利亚", en: "Australia" },
+  KR: { flag: "🇰🇷", name: "韩国", en: "South Korea" },
+  FR: { flag: "🇫🇷", name: "法国", en: "France" },
+  IN: { flag: "🇮🇳", name: "印度", en: "India" },
+  NL: { flag: "🇳🇱", name: "荷兰", en: "Netherlands" },
+  HK: { flag: "🇭🇰", name: "中国香港", en: "Hong Kong" },
+  TW: { flag: "🇹🇼", name: "中国台湾", en: "Taiwan" },
+  BR: { flag: "🇧🇷", name: "巴西", en: "Brazil" },
+  MO: { flag: "🇲🇴", name: "中国澳门", en: "Macau" },
+  NZ: { flag: "🇳🇿", name: "新西兰", en: "New Zealand" },
+  IE: { flag: "🇮🇪", name: "爱尔兰", en: "Ireland" },
+  CH: { flag: "🇨🇭", name: "瑞士", en: "Switzerland" },
+  SE: { flag: "🇸🇪", name: "瑞典", en: "Sweden" },
+  ES: { flag: "🇪🇸", name: "西班牙", en: "Spain" },
+  IT: { flag: "🇮🇹", name: "意大利", en: "Italy" },
+  MX: { flag: "🇲🇽", name: "墨西哥", en: "Mexico" },
+  AE: { flag: "🇦🇪", name: "阿联酋", en: "UAE" },
+  ZZ: { flag: "🌐", name: "其他", en: "Other" },
 };
 
 export const COUNTRY_BASELINE: Record<string, number> = {
@@ -51,9 +52,9 @@ export const COUNTRY_BASELINE: Record<string, number> = {
   BR: 900,
 };
 
-export function countryLabel(code: string): string {
+export function countryLabel(code: string, lang: "zh" | "en" = "zh"): string {
   const meta = COUNTRIES[code] ?? COUNTRIES.ZZ;
-  return `${meta.flag} ${meta.name}`;
+  return `${meta.flag} ${lang === "en" ? meta.en : meta.name}`;
 }
 
 export function isCountryCode(value: unknown): value is string {
