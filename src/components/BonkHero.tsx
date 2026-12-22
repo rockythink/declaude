@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { countryFromTimeZone } from "@/lib/region";
 import { countryLabel } from "@/lib/countries";
 import { t } from "@/lib/copy";
+import { HeroBlock } from "./HeroBlock";
+import { RiskScanner } from "./RiskScanner";
 import { useLang } from "./LangProvider";
 
 type Board = {
@@ -141,12 +143,37 @@ export function BonkHero({ initial }: { initial: Board }) {
     }
   }
 
+  const [expanded, setExpanded] = useState(false);
+  const zh = lang === "zh";
   const max = Math.max(1, ...board.regions.map((item) => item.taps), 1);
 
   return (
     <section className="bonk" aria-label={copy.globalTaps}>
       <div className="bonk-stage">
-        <p className="bonk-kicker">{copy.bonkKicker}</p>
+        <div className="cover-copy">
+          <HeroBlock />
+          <div className="tap-actions">
+            <button className="smash" type="button" onClick={bonk}>
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" aria-hidden="true">
+                <path d="m6 8 6-6 13 13-6 6zM12 14 2 24l3 2 10-10M3 5l-2-2M2 12H0M18 3l1-3"/>
+              </svg>
+              {zh ? "敲他一下" : "Bonk him"}
+            </button>
+            <button className="audio-switch" type="button" title={muted ? copy.soundOff : copy.soundOn} aria-label={copy.soundOn} aria-pressed={!muted} onClick={() => setMuted(!muted)}>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M3 9h4l5-5v16l-5-5H3z"/>
+                <path d={muted ? "m16 9 6 6m0-6-6 6" : "M16 8q4 4 0 8M19 5q7 7 0 14"}/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div className="comic">
+          <svg className="sparks" viewBox="0 0 520 420" aria-hidden="true" fill="#ffce35" stroke="#1b1916" strokeWidth="3" strokeLinejoin="round">
+            <path d="M52 62 105 123 76 111 96 157 32 94 65 104Z"/>
+            <path d="M440 212q2 36 32 39-30 3-32 39-4-36-33-39 29-3 33-39Z"/>
+            <path fill="white" d="M70 299q2 23 23 26-21 3-23 26-3-23-23-26 20-3 23-26Z"/>
+            <path strokeWidth="5" strokeLinecap="round" d="M103 46 121 78M145 39l-2 21M387 334l22 10M382 348l27 29"/>
+          </svg>
         <button
           type="button"
           className={bonked ? "mascot bonked" : "mascot"}
@@ -174,8 +201,8 @@ export function BonkHero({ initial }: { initial: Board }) {
               <b className="bonk-stamp">{copy.bonkStamp}</b>
             ) : (
               <>
-                <span className="speech-pill">{copy.bonkSpeech}</span>
-                <span className="mascot-zzz">Z Z Z</span>
+                <span className="speech-pill">{zh ? "为了安全，钱不退。" : "No refunds. For safety."}</span>
+
               </>
             )}
           </span>
@@ -185,32 +212,37 @@ export function BonkHero({ initial }: { initial: Board }) {
             {item.text}
           </b>
         ))}
+        </div>
         <div className="bonk-counts">
-          <div>
-            <span>{copy.globalTaps}</span>
-            <strong>{board.total.toLocaleString("en-US")}</strong>
-          </div>
-          <div>
-            <span>{copy.myTaps}</span>
-            <strong>{mine.toLocaleString("en-US")}</strong>
-          </div>
-          <button type="button" className="chip" onClick={() => setMuted((value) => !value)}>
-            {muted ? copy.soundOff : copy.soundOn}
-          </button>
+          <div><span>{copy.globalTaps}</span><strong>{board.total.toLocaleString("en-US")}</strong></div>
+          <div><span>{copy.myTaps}</span><strong>{mine.toLocaleString("en-US")}</strong></div>
         </div>
       </div>
       <aside className="bonk-board">
-        <h2>{copy.board}</h2>
-        <ul className="bar-chart">
-          {board.regions.map((item) => (
+        <header>
+          <h2>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="#ffcf43" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
+              <path d="M7 5H2q0 7 7 7M17 5h5q0 7-7 7M6 3h12q0 12-6 12T6 3ZM12 15v5M7 21h10"/>
+            </svg>
+            {zh ? "全球敲击榜" : "Global leaderboard"}
+          </h2>
+          <button type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+            {expanded ? (zh ? "收起 ↑" : "Less ↑") : (zh ? "查看全部 ↗" : "View all ↗")}
+          </button>
+        </header>
+        <ol className="ranking">
+          {board.regions.slice(0, expanded ? undefined : 5).map((item, index) => (
             <li key={item.code}>
+              <small>{index+1}</small>
               <span>{countryLabel(item.code, lang)}</span>
-              <i style={{ width: `${(item.taps / max) * 100}%` }} />
+              <div><i style={{width: (item.taps / max) * 100 + "%"}} /></div>
               <b>{item.taps.toLocaleString("en-US")}</b>
             </li>
           ))}
-        </ul>
+        </ol>
+        <small>{zh ? "全球敲击数及排行含开站展示基数" : "Global counts and ranks include launch presets."}</small>
       </aside>
+      <RiskScanner />
     </section>
   );
 }

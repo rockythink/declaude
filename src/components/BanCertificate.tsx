@@ -75,7 +75,7 @@ export function BanCertificate() {
   }
 
   return (
-    <section className="ban-cert" aria-label={copy.certTitle}>
+    <section id="certificate" tabIndex={-1} className="ban-cert" aria-label={copy.certTitle}>
       <div className="roast-head">
         <h2>{copy.certTitle}</h2>
         <p>{copy.certLead}</p>

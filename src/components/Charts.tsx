@@ -45,6 +45,7 @@ export function Charts({ initial }: { initial: Stats }) {
     <section className="charts" aria-label={copy.tagsTitle}>
       <article>
         <h2>{copy.tagsTitle}</h2>
+        <small>{lang === "zh" ? "两张图表均含开站展示基数" : "Both charts include launch presets."}</small>
         <ul className="bar-chart">
           {tags.map((item) => (
             <li key={item.tag}>

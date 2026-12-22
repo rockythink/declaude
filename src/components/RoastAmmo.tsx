@@ -64,7 +64,7 @@ export function RoastAmmo() {
   }
 
   return (
-    <section className="roast-ammo" aria-label={copy.ammoTitle}>
+    <section id="ammo" tabIndex={-1} className="roast-ammo" aria-label={copy.ammoTitle}>
       <div className="roast-head">
         <h2>{copy.ammoTitle}</h2>
         <p>

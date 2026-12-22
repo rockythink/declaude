@@ -110,72 +110,13 @@ input, textarea { cursor: text; }
   text-decoration: none;
 }
 
-.brand-lockup strong {
-  display: block;
-  font-family: var(--font-poster), "ZCOOL QingKe HuangYou", "Noto Sans SC", sans-serif;
-  font-size: clamp(28px, 6vw, 52px);
-  line-height: 0.95;
-  letter-spacing: 0.02em;
-}
-
-.brand-lockup em {
-  display: inline-block;
-  margin-top: 4px;
-  padding: 2px 8px;
-  border: 2px solid var(--red);
-  color: var(--red);
-  font-style: normal;
-  font-weight: 800;
-  font-size: 13px;
-}
-
-.stamp {
-  display: inline-grid;
-  place-items: center;
-  width: 64px;
-  height: 64px;
-  border: 3px solid var(--stamp);
-  color: var(--stamp);
-  font-family: var(--font-poster), sans-serif;
-  font-size: 22px;
-  font-weight: 800;
-  transform: rotate(-11deg);
-  background: rgba(255, 248, 234, 0.7);
-  flex: 0 0 auto;
-}
-
-.disclaimer-bar {
-  margin: 8px 0 0;
-  color: var(--ink-soft);
-  font-size: 13px;
-}
-
-.hero { padding: 18px 0 8px; }
-
-.hero h1, .rules-page h1, .auth-card h1, .replies h2,
+.rules-page h1, .auth-card h1, .replies h2,
 .flow-comic h2, .charts h2, .x-wall h2, .vent-game h2, .parody-desk h2,
 .hall-shame h2, .doublespeak h2, .refund-dodge h2, .roast-ammo h2,
 .status-page h2, .defection-poll h2, .ban-cert h2, .badge-maker h2 {
   font-family: var(--font-poster), "ZCOOL QingKe HuangYou", "Noto Sans SC", sans-serif;
   line-height: 1.05;
   font-weight: 400;
-}
-
-.hero h1 {
-  margin: 0;
-  font-size: clamp(52px, 12vw, 108px);
-  letter-spacing: 0.04em;
-  color: var(--red);
-}
-
-.hero-badge {
-  display: inline-block;
-  margin: 10px 0 0;
-  padding: 4px 10px;
-  border: 2px solid var(--ink);
-  background: var(--ink);
-  color: #fff8ee;
-  font-weight: 800;
 }
 
 .kpi-strip {
@@ -584,7 +525,6 @@ input, textarea { cursor: text; }
 
 @media (max-width: 720px) {
   .page { width: min(100% - 16px, 1120px); }
-  .stamp { width: 48px; height: 48px; font-size: 16px; }
   .masthead-top { align-items: flex-start; }
   .flow-comic ol, .charts, .x-grid { grid-template-columns: 1fr; }
   .kpi-strip { grid-template-columns: 1fr 1fr; }
@@ -611,9 +551,6 @@ input, textarea { cursor: text; }
   flex-direction: column;
   height: 100%;
 }
-.bonk-board .bar-chart { flex: 1; align-content: start; }
-.bonk-kicker { margin: 0 0 8px; color: var(--ink-soft); font-size: 14px; }
-.scanner-head p, .scanner-note p { margin: 0; color: var(--ink-soft); font-size: 14px; }
 .mascot {
   width: min(320px, 86%);
   margin: 0 auto;
@@ -659,14 +596,6 @@ input, textarea { cursor: text; }
   line-height: 1.2;
   white-space: nowrap;
 }
-.mascot-zzz {
-  position: absolute;
-  right: 4px;
-  top: 18px;
-  color: var(--ink-soft);
-  font-size: 16px;
-  font-weight: 800;
-}
 .bonk-stamp {
   position: absolute;
   right: -8px;
@@ -679,9 +608,6 @@ input, textarea { cursor: text; }
   font-weight: 800;
   transform: rotate(-12deg);
 }
-.bonk-board .bar-chart li { grid-template-columns: minmax(11.2em, 13em) 1fr 4.6em; }
-.bonk-board .bar-chart span { font-family: "Noto Color Emoji", "Noto Sans SC", sans-serif; }
-.bonk-board h2 { font-size: 26px; }
 @keyframes bonk-squash {
   0% { transform: scale(1, 1) rotate(0deg); }
   22% { transform: scale(1.12, 0.8) rotate(-3deg); }
@@ -757,7 +683,6 @@ input, textarea { cursor: text; }
   .bonk-counts { grid-template-columns: 1fr 1fr; }
   .speech-pill { left: 0; font-size: 12px; }
   .scanner-note { justify-items: start; }
-  .bonk-board .bar-chart li { grid-template-columns: minmax(10.6em, 12.4em) 1fr 4.4em; }
 }
 
 .hammer-ghost { display: none; }
@@ -960,12 +885,6 @@ input, textarea { cursor: text; }
   .ammo-tools label { width: 100%; }
 }
 
-.home-tabs {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin: 8px 0 4px;
-}
 .lang-switch { font-weight: 800; letter-spacing: 0.04em; }
 
 .status-list, .poll-list {

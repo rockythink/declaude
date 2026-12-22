@@ -34,7 +34,8 @@ export function KpiStrip({ initial }: { initial: Stats }) {
 
   const spark = stats.spark?.length ? stats.spark : [0, 0, 0, 0, 0, 0, 0];
   const max = Math.max(1, ...spark);
-  const copy = t(useLang().lang);
+  const { lang } = useLang();
+  const copy = t(lang);
 
   return (
     <section className="kpi-strip" aria-label={copy.kpiLost}>
@@ -60,6 +61,7 @@ export function KpiStrip({ initial }: { initial: Stats }) {
         <strong>{FEATURED_VIEWS}</strong>
         <span>{copy.kpiViews}</span>
       </article>
+      <small>{lang === "zh" ? "金额、人数、帖数和图表含开站展示基数。退款成功率为讽刺设定，非实测数据。" : "Amounts, people, posts and charts include launch presets. The refund rate is satirical."}</small>
     </section>
   );
 }

@@ -21,7 +21,7 @@ export function BadgeMaker() {
   }
 
   return (
-    <section className="badge-maker" aria-label={copy.badgeTitle}>
+    <section id="badges" tabIndex={-1} className="badge-maker" aria-label={copy.badgeTitle}>
       <div className="roast-head">
         <h2>{copy.badgeTitle}</h2>
         <p>{copy.badgeLead}</p>

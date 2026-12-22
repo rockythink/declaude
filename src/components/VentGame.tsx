@@ -226,7 +226,7 @@ export function VentGame({ loggedIn }: { loggedIn: boolean }) {
   }
 
   return (
-    <section className="vent-game" aria-label={copy.gameAria}>
+    <section id="game" tabIndex={-1} className="vent-game" aria-label={copy.gameAria}>
       <div className="game-head">
         <h2>{copy.gameTitle}</h2>
         <button type="button" className="chip" onClick={() => setMuted((value) => !value)}>

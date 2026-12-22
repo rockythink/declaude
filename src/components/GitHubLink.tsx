@@ -2,7 +2,7 @@ import { GITHUB_URL } from "@/lib/constants";
 
 export function GitHubLink({ label = "GitHub 开源" }: { label?: string }) {
   return (
-    <a className="github-link" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+    <a aria-label={label} className="github-link" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
       <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
         <path
           fill="currentColor"

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { t } from "@/lib/copy";
 import { downloadCanvas, drawShareCard } from "@/lib/share-card";
-import { GitHubLink } from "./GitHubLink";
+
 import { useLang } from "./LangProvider";
 
 type Signal = { label: string; hit: boolean; weight: number };
@@ -59,16 +59,27 @@ export function RiskScanner() {
   return (
     <section className="scanner" aria-label={copy.scanAria}>
       <div className="scanner-head">
-        <h2>{copy.scanTitle}</h2>
+        <h2><svg width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" fill="none" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6M1 12h22"/></svg>{lang === "zh" ? "封号风险检测" : "Ban risk scanner"}</h2>
         <div className="scanner-note">
           <p>{copy.scanLocal}</p>
-          <GitHubLink label={copy.source} />
+
         </div>
       </div>
       {!result ? (
-        <button type="button" className="btn" onClick={scan} disabled={scanning}>
-          {scanning ? copy.scanBusy : copy.scanStart}
-        </button>
+        <div className="scan-start">
+          <svg viewBox="0 0 200 126" aria-hidden="true">
+            <path d="M16 100a84 84 0 0 1 168 0" stroke="currentColor" strokeWidth="32" fill="none"/>
+            {["#81d6b0","#ffd553","#ff6045"].map((color,i) => <path key={color} d="M16 100a84 84 0 0 1 168 0" stroke={color} strokeWidth="25" strokeDasharray="84 300" strokeDashoffset={-88*i-2} fill="none"/>)}
+            <path d="M92 95 149 43 107 105Z" fill="currentColor"/><circle cx="100" cy="100" r="11" fill="white" stroke="currentColor" strokeWidth="5"/>
+          </svg>
+          <div>
+            <p>{copy.scanTitle}</p>
+            <small>{lang === "zh" ? "根据浏览器信号打分，仅供娱乐。" : "A just-for-fun score from your browser."}</small>
+            <button type="button" className="btn" onClick={scan} disabled={scanning}>
+          {scanning ? copy.scanBusy : copy.scanStart + " →"}
+            </button>
+          </div>
+        </div>
       ) : (
         <div className="scanner-result">
           <div className="risk-gauge" aria-label={`${copy.scanScore} ${result.score}`}>

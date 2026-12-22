@@ -7,11 +7,9 @@ import { DoublespeakCards } from "@/components/DoublespeakCards";
 import { Feed } from "@/components/Feed";
 import { FlowComic } from "@/components/FlowComic";
 import { HallOfShame } from "@/components/HallOfShame";
-import { HeroBlock } from "@/components/HeroBlock";
 import { HomeTabs } from "@/components/HomeTabs";
 import { KpiStrip } from "@/components/KpiStrip";
 import { RefundDodge } from "@/components/RefundDodge";
-import { RiskScanner } from "@/components/RiskScanner";
 import { RoastAmmo } from "@/components/RoastAmmo";
 import { StatusPage } from "@/components/StatusPage";
 import { VentGame } from "@/components/VentGame";
@@ -34,12 +32,10 @@ export default async function HomePage() {
 
   return (
     <>
-      <HeroBlock />
       <HomeTabs
         live={
           <>
             <BonkHero initial={bonks} />
-            <RiskScanner />
             <KpiStrip initial={stats} />
             <StatusPage />
             <FlowComic />
