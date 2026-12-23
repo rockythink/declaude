@@ -8,16 +8,26 @@ import { useLang } from "./LangProvider";
 
 type Props = {
   mode: "login" | "register";
+  returnToRefund?: boolean;
 };
 
-export function AuthForm({ mode }: Props) {
+export function AuthForm({ mode, returnToRefund }: Props) {
   const router = useRouter();
-  const copy = t(useLang().lang);
+  const { lang } = useLang();
+  const zh = lang === "zh";
+  const copy = t(lang);
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
+
+  function responseMessage(status: number) {
+    if (status === 409) return "That username is taken.";
+    if (status === 401) return "Check your username and password.";
+    if (status === 429) return "Too many attempts. Please try again later.";
+    return copy.authFail;
+  }
 
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
@@ -36,10 +46,10 @@ export function AuthForm({ mode }: Props) {
       });
       const data = (await res.json()) as { error?: string };
       if (!res.ok) {
-        setError(data.error ?? copy.authFail);
+        setError(zh ? data.error ?? copy.authFail : responseMessage(res.status));
         return;
       }
-      router.push("/");
+      router.push(returnToRefund ? "/refunds/new" : "/");
       router.refresh();
     } catch {
       setError(copy.netFail);
@@ -50,9 +60,19 @@ export function AuthForm({ mode }: Props) {
 
   return (
     <form className="auth-card" onSubmit={onSubmit}>
-      <p className="desk-kicker">{mode === "login" ? copy.authLoginKicker : copy.authRegKicker}</p>
-      <h1>{mode === "login" ? copy.authLoginTitle : copy.authRegTitle}</h1>
-      <p className="auth-lead">{mode === "login" ? copy.authLoginLead : copy.authRegLead}</p>
+      {returnToRefund ? (
+        <>
+          <p className="desk-kicker">{zh ? "退款台账" : "Refund ledger"}</p>
+          <h1>{mode === "login" ? copy.login : copy.register}</h1>
+          <p className="auth-lead">{zh ? "完成后继续登记。你的昵称将随记录公开。" : "Continue to the report form. Your username will be public."}</p>
+        </>
+      ) : (
+        <>
+          <p className="desk-kicker">{mode === "login" ? copy.authLoginKicker : copy.authRegKicker}</p>
+          <h1>{mode === "login" ? copy.authLoginTitle : copy.authRegTitle}</h1>
+          <p className="auth-lead">{mode === "login" ? copy.authLoginLead : copy.authRegLead}</p>
+        </>
+      )}
       <label>
         {copy.authName}
         <input
@@ -96,12 +116,12 @@ export function AuthForm({ mode }: Props) {
         {mode === "login" ? (
           <>
             {copy.authNoSeat}
-            <Link href="/register">{copy.register}</Link>
+            <Link href={returnToRefund ? "/register?next=refund" : "/register"}>{copy.register}</Link>
           </>
         ) : (
           <>
             {copy.authHasName}
-            <Link href="/login">{copy.login}</Link>
+            <Link href={returnToRefund ? "/login?next=refund" : "/login"}>{copy.login}</Link>
           </>
         )}
       </p>

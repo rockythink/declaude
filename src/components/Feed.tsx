@@ -61,8 +61,9 @@ export function Feed({ loggedIn, initialPosts }: Props) {
 
   return (
     <div className="feed-wrap">
-      <ParodyDesk stampMode={stampMode} onToggleStamp={() => setStampMode((value) => !value)} />
       <Composer loggedIn={loggedIn} onPosted={() => void load()} />
+
+      <ParodyDesk stampMode={stampMode} onToggleStamp={() => setStampMode((value) => !value)} />
 
       <div className="filters">
         <div className="tag-row">
@@ -108,7 +109,7 @@ export function Feed({ loggedIn, initialPosts }: Props) {
             <li key={post.id} className={post.pinned ? "slip pinned" : "slip"}>
               <div className="slip-meta">
                 <span className="author">{post.author}</span>
-                <time dateTime={post.createdAt}>{formatTime(post.createdAt)}</time>
+                <time dateTime={post.createdAt}>{formatTime(post.createdAt, lang)}</time>
                 {post.tag ? <span className="tag">{TAG_LABEL[lang][post.tag as Tag] ?? post.tag}</span> : null}
                 {post.pinned ? <span className="pin">{copy.wallPin}</span> : null}
               </div>

@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 
 function inHitZone(target: EventTarget | null) {
   if (!(target instanceof Element)) return false;
-  if (target.closest(".mascot-art")) return true;
   const arena = target.closest(".arena.is-playing");
   if (!arena) return false;
   const control = target.closest("button, a, input, textarea, select");

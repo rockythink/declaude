@@ -10,7 +10,8 @@ function useSection() {
   useEffect(() => {
     function update() {
       const key = location.hash.slice(1);
-      setSection(key === "roast" || key === "wall" ? key : "live");
+      if (["live", "roast", "wall"].includes(key)) window.scrollTo(0, 0);
+      setSection(key === "report" ? "wall" : key === "roast" || key === "wall" ? key : "live");
     }
     update();
     window.addEventListener("hashchange", update);
@@ -21,20 +22,22 @@ function useSection() {
 
 export function SectionNav() {
   const section = useSection();
-  const home = usePathname() === "/";
+  const pathname = usePathname();
+  const home = pathname === "/";
   const { lang } = useLang();
   const copy = t(lang);
+  const zh = lang === "zh";
+  const items = [
+    ["/#live", zh ? "首页" : "Home", home && section === "live"],
+    ["/#wall", copy.tabWall, home && section === "wall"],
+    ["/#roast", copy.tabRoast, home && section === "roast"],
+    ["/refunds", zh ? "退款台账" : "Refunds", pathname.startsWith("/refunds")],
+    ["/reading", zh ? "评论与资料" : "Reading", pathname === "/reading"],
+  ] as const;
   return (
     <nav className="sections" aria-label={copy.siteName}>
-      {[
-        ["live", lang === "zh" ? "敲击现场" : "Live", "M13 2 4 14h7l-1 8 10-13h-8z"],
-        ["roast", copy.tabRoast, "M9 18v-4l9 4V3L9 7H4v7h2l1 6h3M9 7v7M21 8v5"],
-        ["wall", copy.tabWall, "M4 4h16v13H9l-5 4zM8 9h8M8 12h5"],
-      ].map(([id, label, path]) => (
-        <a key={id} href={"/#" + id} aria-current={home && section === id ? "page" : undefined}>
-          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" strokeWidth="2.1" strokeLinejoin="round" fill={id === "live" ? "currentColor" : "none"}><path d={path}/></svg>
-          {label}
-        </a>
+      {items.map(([href, label, active]) => (
+        <a key={href} href={href} aria-current={active ? "page" : undefined}>{label}</a>
       ))}
     </nav>
   );
@@ -43,12 +46,24 @@ export function SectionNav() {
 export function HomeTabs({ live, roast, wall }: Record<"live" | "roast" | "wall", ReactNode>) {
   const section = useSection();
   const zh = useLang().lang === "zh";
+  const [visited, setVisited] = useState({ roast: false, wall: false });
+  useEffect(() => {
+    if (section === "wall" || section === "roast") {
+      setVisited((previous) => ({ ...previous, [section]: true }));
+    }
+  }, [section]);
+  useEffect(() => {
+    if (section === "wall" && location.hash === "#report") {
+      document.getElementById("report")?.focus({ preventScroll: true });
+      document.getElementById("report")?.scrollIntoView();
+    }
+  }, [section]);
   return (
     <>
       <div hidden={section !== "live"}>{live}</div>
       <div hidden={section !== "roast"}>
         <header className="tool-index">
-          <h1>{zh ? "吐槽台" : "Roast desk"}</h1>
+          <h1>{zh ? "游乐场" : "Play"}</h1>
           {[
             ["certificate", zh ? "封号证书" : "Certificate"],
             ["ammo", zh ? "吐槽文案" : "Rants"],
@@ -62,11 +77,11 @@ export function HomeTabs({ live, roast, wall }: Record<"live" | "roast" | "wall"
             }}>{title} ↓</button>
           ))}
         </header>
-        {roast}
+        {(visited.roast || section === "roast") && roast}
       </div>
-      <div hidden={section !== "wall"}>
+      <div hidden={section !== "wall"} id="report" tabIndex={-1}>
         <h1 className="wall-title">{zh ? "吐槽墙" : "The wall"}</h1>
-        {wall}
+        {(visited.wall || section === "wall") && wall}
       </div>
     </>
   );

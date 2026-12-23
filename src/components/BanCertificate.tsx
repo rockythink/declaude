@@ -54,8 +54,8 @@ export function BanCertificate() {
   const planLabel = PLANS.find((item) => item.id === plan)?.[lang] ?? plan;
   const text =
     lang === "zh"
-      ? `${name} 获颁 Anthropic 封号结业证书。档位 ${planLabel}，被吞 $${usd || "0"}，罪名：${chosen}。NO REFUND · CASE CLOSED。#DeClaude ${siteUrl}`
-      : `${name} earned an Anthropic ban certificate. Plan ${planLabel}, kept $${usd || "0"}, charge: ${chosen}. NO REFUND · CASE CLOSED. #DeClaude ${siteUrl}`;
+      ? `${name} 获颁 Anthropic 封号结业证书。档位 ${planLabel}，被吞 $${usd || "0"}，罪名：${chosen}。NO REFUND · CASE CLOSED。#DeClaude ${siteUrl}/?lang=${lang}`
+      : `${name} earned an Anthropic ban certificate. Plan ${planLabel}, kept $${usd || "0"}, charge: ${chosen}. NO REFUND · CASE CLOSED. #DeClaude ${siteUrl}/?lang=${lang}`;
 
   useEffect(() => {
     if (!(charges as readonly string[]).includes(charge) && !custom) setCharge(charges[0]);

@@ -1,5 +1,7 @@
 import { AuthForm } from "@/components/AuthForm";
 
-export default function RegisterPage() {
-  return <AuthForm mode="register" />;
+export default async function RegisterPage({ searchParams }: {
+  searchParams: Promise<{ next?: string | string[] }>;
+}) {
+  return <AuthForm mode="register" returnToRefund={(await searchParams).next === "refund"} />;
 }

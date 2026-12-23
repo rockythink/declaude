@@ -27,16 +27,10 @@ export function SiteHeader({ username }: Props) {
   return (
     <header className="masthead">
       <div className="masthead-top">
-        <Link href="/" className="brand-lockup">
-          <svg viewBox="0 0 44 44" width="42" height="42" aria-hidden="true">
-            <g stroke="currentColor" strokeWidth="5">
-              {[0,30,60,90,120,150].map(angle => <path key={angle} transform={`rotate(${angle} 22 22)`} d="M22 2v40"/>)}
-            </g>
-            <path stroke="var(--beige)" strokeWidth="9" d="M4 40 40 4"/>
-            <path stroke="var(--ink)" strokeWidth="5" d="M4 40 40 4"/>
-          </svg>
+        <a href="/#live" className="brand-lockup">
+          <img src="/icon.svg" width="36" height="36" alt="" />
           {copy.siteName}
-        </Link>
+        </a>
         <SectionNav />
         <nav className="masthead-nav">
           <GitHubLink label={copy.github} />

@@ -21,18 +21,24 @@ export function DoublespeakCards() {
           const flipped = open === index;
           const front = lang === "en" && "enFront" in card ? card.enFront : card.front;
           return (
-            <button
-              key={card.front}
-              type="button"
-              className={flipped ? "flip-card on" : "flip-card"}
-              aria-pressed={flipped}
-              onClick={() => setOpen(flipped ? null : index)}
-            >
-              <span className="flip-inner">
-                <span className="flip-face">{front}</span>
-                <span className="flip-face flip-back">「{lang === "en" ? card.en : card.zh}」</span>
-              </span>
-            </button>
+            <div className="flip-item" key={card.front}>
+              <button
+                type="button"
+                className={flipped ? "flip-card on" : "flip-card"}
+                aria-pressed={flipped}
+                onClick={() => setOpen(flipped ? null : index)}
+              >
+                <span className="flip-inner">
+                  <span className="flip-face" aria-hidden={flipped}>{front}</span>
+                  <span className="flip-face flip-back" aria-hidden={!flipped}>「{lang === "en" ? card.en : card.zh}」</span>
+                </span>
+              </button>
+              {flipped && (
+                <a className="story-link" href="#after-the-joke">
+                  {lang === "zh" ? "笑完了，再追问一句" : "Follow the joke with a question"} ↓
+                </a>
+              )}
+            </div>
           );
         })}
       </div>

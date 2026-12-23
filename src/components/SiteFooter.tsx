@@ -6,12 +6,15 @@ import { GitHubLink } from "./GitHubLink";
 import { useLang } from "./LangProvider";
 
 export function SiteFooter() {
-  const copy = t(useLang().lang);
+  const { lang } = useLang();
+  const copy = t(lang);
   return (
     <footer className="site-footer">
       <p className="footer-brand">{copy.siteName}</p>
       <p>{copy.disclaimer}</p>
       <p className="footer-links">
+        <Link href="/refunds">{lang === "zh" ? "退款台账" : "Refund ledger"}</Link>
+        <Link href="/reading">{lang === "zh" ? "评论与资料" : "Analysis & sources"}</Link>
         <Link href="/rules">{copy.rules}</Link>
         <GitHubLink label={copy.github} />
       </p>

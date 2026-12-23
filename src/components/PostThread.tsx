@@ -87,7 +87,7 @@ export function PostThread({ loggedIn, initialPost, initialReplies }: Props) {
       <div className={post.pinned ? "slip pinned" : "slip"}>
         <div className="slip-meta">
           <span className="author">{post.author}</span>
-          <time dateTime={post.createdAt}>{formatTime(post.createdAt)}</time>
+          <time dateTime={post.createdAt}>{formatTime(post.createdAt, lang)}</time>
           {post.tag ? <span className="tag">{TAG_LABEL[lang][post.tag as Tag] ?? post.tag}</span> : null}
         </div>
         <p className="slip-body">{post.body}</p>
@@ -113,7 +113,7 @@ export function PostThread({ loggedIn, initialPost, initialReplies }: Props) {
             <li key={reply.id} className="reply">
               <div className="slip-meta">
                 <span className="author">{reply.author}</span>
-                <time dateTime={reply.createdAt}>{formatTime(reply.createdAt)}</time>
+                <time dateTime={reply.createdAt}>{formatTime(reply.createdAt, lang)}</time>
                 {reply.mine ? (
                   <button
                     type="button"

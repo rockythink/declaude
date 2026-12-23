@@ -51,7 +51,7 @@ export function RoastAmmo() {
 
   const cleanUsd = usd.replace(/[^\d.]/g, "").slice(0, 8);
   const text = useMemo(
-    () => buildRoast(lang, index, { bonks, risk, usd: cleanUsd }, siteUrl),
+    () => buildRoast(lang, index, { bonks, risk, usd: cleanUsd }, `${siteUrl}/?lang=${lang}`),
     [lang, index, bonks, risk, cleanUsd, siteUrl],
   );
   const tweet = `https://x.com/intent/tweet?text=${encodeURIComponent(text)}`;

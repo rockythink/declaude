@@ -551,78 +551,6 @@ input, textarea { cursor: text; }
   flex-direction: column;
   height: 100%;
 }
-.mascot {
-  width: min(320px, 86%);
-  margin: 0 auto;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-  padding: 0;
-}
-.mascot-art {
-  position: relative;
-  display: block;
-  width: 100%;
-}
-.mascot-art img {
-  width: 100%;
-  height: auto;
-  display: block;
-  user-select: none;
-  -webkit-user-drag: none;
-}
-.mascot-art img.is-off {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
-}
-.mascot.bonked .mascot-art { animation: bonk-squash 0.55s cubic-bezier(.2,1.35,.4,1); transform-origin: 50% 82%; }
-.speech-pill {
-  position: absolute;
-  left: -16px;
-  top: -4px;
-  max-width: 72%;
-  padding: 6px 10px;
-  border: 1.5px solid var(--ink);
-  border-radius: 999px;
-  background: #fff;
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 800;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-.bonk-stamp {
-  position: absolute;
-  right: -8px;
-  bottom: 6px;
-  padding: 4px 8px;
-  border: 3px solid var(--red);
-  color: var(--red);
-  background: rgba(255, 247, 245, 0.92);
-  font-size: 18px;
-  font-weight: 800;
-  transform: rotate(-12deg);
-}
-@keyframes bonk-squash {
-  0% { transform: scale(1, 1) rotate(0deg); }
-  22% { transform: scale(1.12, 0.8) rotate(-3deg); }
-  48% { transform: scale(0.9, 1.14) rotate(2deg); }
-  74% { transform: scale(1.04, 0.95) rotate(-1deg); }
-  100% { transform: scale(1, 1) rotate(0deg); }
-}
-.bonk-float {
-  position: absolute;
-  top: 42%;
-  color: var(--red);
-  font-size: 22px;
-  animation: pop 0.7s ease-out forwards;
-  pointer-events: none;
-}
 .bonk-counts {
   display: grid;
   grid-template-columns: 1fr 1fr auto;
@@ -688,14 +616,10 @@ input, textarea { cursor: text; }
 .hammer-ghost { display: none; }
 
 @media (hover: hover) and (pointer: fine) {
-  .mascot-art,
-  .mascot-art *,
   .arena.is-playing,
   .arena.is-playing .target {
     cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20transform%3D%22rotate(-78%2016%2028)%22%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%2224%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23DC2626%22%20stroke%3D%22%23191918%22%20stroke-width%3D%221.7%22%2F%3E%3Crect%20x%3D%2215.5%22%20y%3D%2215%22%20width%3D%226%22%20height%3D%2218%22%20rx%3D%222.2%22%20fill%3D%22%23D7B07A%22%20stroke%3D%22%23191918%22%20stroke-width%3D%221.7%22%2F%3E%3Ccircle%20cx%3D%2212.5%22%20cy%3D%2210%22%20r%3D%221.5%22%20fill%3D%22%23191918%22%2F%3E%3Ccircle%20cx%3D%2223.5%22%20cy%3D%2210%22%20r%3D%221.5%22%20fill%3D%22%23191918%22%2F%3E%3Cpath%20d%3D%22M15%2013.2%20Q18%2015.2%2021%2013.2%22%20fill%3D%22none%22%20stroke%3D%22%23191918%22%20stroke-width%3D%221.2%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 10 10, pointer;
   }
-  .mascot-art:active,
-  .mascot-art *:active,
   .arena.is-playing:active,
   .arena.is-playing .target:active {
     cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20transform%3D%22rotate(-42%2016%2028)%22%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%2224%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23DC2626%22%20stroke%3D%22%23191918%22%20stroke-width%3D%221.7%22%2F%3E%3Crect%20x%3D%2215.5%22%20y%3D%2215%22%20width%3D%226%22%20height%3D%2218%22%20rx%3D%222.2%22%20fill%3D%22%23D7B07A%22%20stroke%3D%22%23191918%22%20stroke-width%3D%221.7%22%2F%3E%3Ccircle%20cx%3D%2212.5%22%20cy%3D%2210%22%20r%3D%221.5%22%20fill%3D%22%23191918%22%2F%3E%3Ccircle%20cx%3D%2223.5%22%20cy%3D%2210%22%20r%3D%221.5%22%20fill%3D%22%23191918%22%2F%3E%3Cpath%20d%3D%22M15%2013.2%20Q18%2015.2%2021%2013.2%22%20fill%3D%22none%22%20stroke%3D%22%23191918%22%20stroke-width%3D%221.2%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 10 10, pointer;
@@ -721,8 +645,6 @@ input, textarea { cursor: text; }
     filter: drop-shadow(0 1px 0 rgba(25, 25, 24, 0.25));
   }
   .hammer-ghost.swing svg { transform: rotate(-42deg); }
-  body.hammer-live .mascot-art,
-  body.hammer-live .mascot-art *,
   body.hammer-live .arena.is-playing,
   body.hammer-live .arena.is-playing .target {
     cursor: none;
@@ -807,45 +729,6 @@ input, textarea { cursor: text; }
   transform: rotateY(180deg);
   background: #fff4ea;
   color: var(--red-deep);
-}
-
-.refund-stage {
-  position: relative;
-  height: 168px;
-  overflow: hidden;
-  border: 1px dashed var(--ink);
-  border-radius: 14px;
-  background: #fff;
-}
-.refund-btn {
-  position: absolute;
-  min-height: 48px;
-  padding: 0 16px;
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-  background: #1f8a4c;
-  color: #fff;
-  font-weight: 800;
-  cursor: pointer;
-  transition: left 0.28s ease, top 0.28s ease;
-  white-space: nowrap;
-}
-.excuse-pill {
-  margin: 10px 0 0;
-  padding: 8px 10px;
-  border-radius: 999px;
-  background: #fff4ea;
-  color: var(--red-deep);
-  font-weight: 700;
-  font-size: 14px;
-}
-.excuse-pill.idle { background: var(--beige-2); color: var(--ink-soft); }
-.achieve-toast {
-  margin: 10px 0 0;
-  padding: 10px 12px;
-  border: 2px solid var(--ink);
-  background: #fff8ee;
-  font-weight: 800;
 }
 
 .ammo-tools {
@@ -1077,6 +960,6 @@ input, textarea { cursor: text; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arena.shake, .target.gold, .floater, .stamp-burst, .mascot.bonked .mascot-art, .bonk-float { animation: none; }
+  .arena.shake, .target.gold, .floater, .stamp-burst { animation: none; }
   .hammer-ghost svg, .flip-inner, .refund-btn { transition: none; }
 }

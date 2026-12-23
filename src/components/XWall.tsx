@@ -9,7 +9,7 @@ export function XWall() {
   const copy = t(lang);
   return (
     <section className="x-wall" aria-label={copy.xAria}>
-      <h2>{copy.xTitle}</h2>
+      <h2>{lang === "zh" ? "公开讨论" : "Public discussion"}</h2>
       <div className="x-grid">
         {FEATURED_POSTS.map((post) => (
           <article key={post.url} className="x-card">

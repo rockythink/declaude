@@ -5,10 +5,12 @@ export function formatUsd(cents: number): string {
   }).format(cents / 100);
 }
 
-export function formatTime(iso: string): string {
+export function formatTime(iso: string, lang: "zh" | "en"): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return "";
-  return new Intl.DateTimeFormat("zh-CN", {
+  return new Intl.DateTimeFormat(lang === "zh" ? "zh-CN" : "en-US", {
+    timeZone: "UTC",
+    timeZoneName: "short",
     month: "numeric",
     day: "numeric",
     hour: "2-digit",

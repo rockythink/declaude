@@ -1,20 +1,3 @@
-export const REFUND_EXCUSES = {
-  zh: [
-    "检测到您未向 Claude 微笑，疑似违反安全条款",
-    "您的 $250 正在守护全人类安全，暂不支持退还",
-    "Fin 机器人：本对话已自动关闭，祝您愉快",
-    "收钱支持全球，退款仅限火星",
-    "申诉已驳回（原因：我们不想说）",
-  ],
-  en: [
-    "You did not smile at Claude. Possible terms violation.",
-    "Your $250 is guarding humanity. Refunds unsupported.",
-    "Fin: this conversation closed itself. Have a nice day.",
-    "Charges go worldwide. Refunds are Mars-only.",
-    "Appeal rejected. Reason: we would rather not say.",
-  ],
-} as const;
-
 export const FLIP_CARDS = [
   { front: "AI Safety First", zh: "确保您的 $250 安全落袋", en: "Keep your $250 safe. In our pocket." },
   { front: "禁止虐待 Claude", enFront: "Do not abuse Claude", zh: "善待 AI，暴打付费人类", en: "Be nice to the model. Bill the humans." },
@@ -83,7 +66,7 @@ const ZH_TEMPLATES = [
   "@errore0：12 月 10 日付钱，11 日封号，拒退之后 Anthropic 还去银行争那 $100。{usd} #DeClaude #BoycottAnthropic {url}",
   "@DanielDumbrill：订阅刚付完就被停，未用完的订阅和额外 $200 API 余额都不退。{risk} #DeClaude #BoycottAnthropic {url}",
   "#DeClaude 已经在 X 上烧起来了。@Polymarket 记下了抵制扩散，@thdxr 则喊公司把 Claude 下线。{risk} #BoycottAnthropic {url}",
-  "退款按钮我追了半天，Fin 只回「对话已结束」。实退 $0.00。{bonksLine}继续抵制 Anthropic。 #DeClaude #BoycottAnthropic {url}",
+  "模拟退款转了人工，Fin 只回「对话已结束」。实退 $0.00。{bonksLine}继续抵制 Anthropic。 #DeClaude #BoycottAnthropic {url}",
 ];
 
 const EN_TEMPLATES = [
@@ -92,7 +75,7 @@ const EN_TEMPLATES = [
   "@errore0 paid Dec 10, got banned Dec 11, was refused a refund, and Anthropic still fought the bank over $100. {usd} #DeClaude #BoycottAnthropic {url}",
   "@DanielDumbrill: subscription cancelled right after payment, unused plan and $200 in API credits not refunded. {risk} #DeClaude #BoycottAnthropic {url}",
   "#DeClaude is moving across X. @Polymarket logged the boycott, and @thdxr told companies to get off Claude. {risk} #BoycottAnthropic {url}",
-  "I chased the refund button. Fin closed the conversation. Refunded: $0.00. {bonksLine} Still boycotting Anthropic. #DeClaude #BoycottAnthropic {url}",
+  "I asked the parody desk for a refund. Fin closed the conversation. Refunded: $0.00. {bonksLine} Still boycotting Anthropic. #DeClaude #BoycottAnthropic {url}",
 ];
 
 export function roastCount(lang: RoastLang) {
