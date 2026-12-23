@@ -11,6 +11,7 @@ export const POLL_LABELS = {
   minimax: "MiniMax",
   mistral: "Mistral",
   llama: "Llama",
+  other: "Other",
 } as const;
 export type PollChoice = keyof typeof POLL_LABELS;
 export const POLL_CHOICES = Object.keys(POLL_LABELS) as PollChoice[];

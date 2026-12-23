@@ -551,5 +551,10 @@
   "← Past posts": "← Прошлые посты",
   "← Previous": "← Предыдущий",
   "← Refund ledger": "← Рефинансирование реестра",
-  "Pick one. Each option is counted separately.": "Выберите один вариант. Голоса за каждый вариант считаются отдельно."
+  "Pick one. Each option is counted separately.": "Выберите один вариант. Голоса за каждый вариант считаются отдельно.",
+  "Total votes": "Всего голосов",
+  "User votes": "Голоса пользователей",
+  "Include sample votes": "Учитывать тестовые голоса",
+  "My vote": "Мой выбор",
+  "Other tools": "Другие инструменты"
 }

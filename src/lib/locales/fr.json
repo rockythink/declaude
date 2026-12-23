@@ -564,5 +564,10 @@
   "← Past posts": "← Messages passés",
   "← Previous": "← Précédent",
   "← Refund ledger": "← Livre des remboursements",
-  "Pick one. Each option is counted separately.": "Faites un choix. Les votes sont comptés séparément pour chaque option."
+  "Pick one. Each option is counted separately.": "Faites un choix. Les votes sont comptés séparément pour chaque option.",
+  "Total votes": "Total des votes",
+  "User votes": "Votes des utilisateurs",
+  "Include sample votes": "Inclure les votes fictifs",
+  "My vote": "Mon vote",
+  "Other tools": "Autres outils"
 }

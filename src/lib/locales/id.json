@@ -541,5 +541,10 @@
   "← Past posts": "Pos-pos masa lalu",
   "← Previous": "Sebelumnya",
   "← Refund ledger": "Buku kas Pengembalian dana",
-  "Pick one. Each option is counted separately.": "Pilih satu. Suara untuk setiap pilihan dihitung secara terpisah."
+  "Pick one. Each option is counted separately.": "Pilih satu. Suara untuk setiap pilihan dihitung secara terpisah.",
+  "Total votes": "Total suara",
+  "User votes": "Suara pengguna",
+  "Include sample votes": "Sertakan suara simulasi",
+  "My vote": "Pilihan saya",
+  "Other tools": "Alat lain"
 }

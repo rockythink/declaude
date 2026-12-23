@@ -524,5 +524,10 @@
   "← Past posts": "पोस्ट पोस्ट",
   "← Previous": "पिछला",
   "← Refund ledger": "← रेफंड लेजर",
-  "Pick one. Each option is counted separately.": "एक विकल्प चुनें। हर विकल्प के वोट अलग गिने जाते हैं।"
+  "Pick one. Each option is counted separately.": "एक विकल्प चुनें। हर विकल्प के वोट अलग गिने जाते हैं।",
+  "Total votes": "कुल वोट",
+  "User votes": "उपयोगकर्ताओं के वोट",
+  "Include sample votes": "नमूना वोट शामिल करें",
+  "My vote": "मेरा वोट",
+  "Other tools": "अन्य टूल"
 }

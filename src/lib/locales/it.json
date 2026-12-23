@@ -540,5 +540,10 @@
   "← Past posts": "← Messaggi passati",
   "← Previous": "← Precedente",
   "← Refund ledger": "← Rimborso del registro",
-  "Pick one. Each option is counted separately.": "Scegli un’opzione. I voti vengono conteggiati separatamente."
+  "Pick one. Each option is counted separately.": "Scegli un’opzione. I voti vengono conteggiati separatamente.",
+  "Total votes": "Voti totali",
+  "User votes": "Voti degli utenti",
+  "Include sample votes": "Includi voti simulati",
+  "My vote": "Il mio voto",
+  "Other tools": "Altri strumenti"
 }

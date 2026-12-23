@@ -538,5 +538,10 @@
   "← Past posts": "← 過去の投稿",
   "← Previous": "← 前へ",
   "← Refund ledger": "← 返金ledger",
-  "Pick one. Each option is counted separately.": "一つ選んでください。選択肢ごとに集計します。"
+  "Pick one. Each option is counted separately.": "一つ選んでください。選択肢ごとに集計します。",
+  "Total votes": "総投票数",
+  "User votes": "ユーザー投票",
+  "Include sample votes": "サンプル票を含める",
+  "My vote": "自分の投票",
+  "Other tools": "その他のツール"
 }

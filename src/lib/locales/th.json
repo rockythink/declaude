@@ -512,5 +512,10 @@
   "← Past posts": "○ โพสต์ ที่ ผ่าน มา",
   "← Previous": "○ ภาพ หน้า",
   "← Refund ledger": "○ บัญชี เงิน คืน",
-  "Pick one. Each option is counted separately.": "เลือกหนึ่งตัวเลือก ระบบจะนับคะแนนแยกกันสำหรับแต่ละตัวเลือก"
+  "Pick one. Each option is counted separately.": "เลือกหนึ่งตัวเลือก ระบบจะนับคะแนนแยกกันสำหรับแต่ละตัวเลือก",
+  "Total votes": "คะแนนรวม",
+  "User votes": "คะแนนจากผู้ใช้",
+  "Include sample votes": "รวมคะแนนจำลอง",
+  "My vote": "ตัวเลือกของฉัน",
+  "Other tools": "เครื่องมืออื่น ๆ"
 }

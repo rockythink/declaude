@@ -494,5 +494,10 @@
   "← Past posts": "الوظائف السابقة",
   "← Previous": "♪ سابقا♪",
   "← Refund ledger": "دفتر حسابات استرداد الأموال",
-  "Pick one. Each option is counted separately.": "اختر خيارًا واحدًا. تُحسب الأصوات لكل خيار على حدة."
+  "Pick one. Each option is counted separately.": "اختر خيارًا واحدًا. تُحسب الأصوات لكل خيار على حدة.",
+  "Total votes": "مجموع الأصوات",
+  "User votes": "أصوات المستخدمين",
+  "Include sample votes": "تضمين الأصوات التجريبية",
+  "My vote": "صوتي",
+  "Other tools": "أدوات أخرى"
 }

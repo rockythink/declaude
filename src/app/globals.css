@@ -828,12 +828,6 @@ h1.slip-body { font-weight: 400; line-height: inherit; }
   text-align: left;
 }
 .poll-choice:disabled { cursor: default; }
-.poll-list i {
-  display: block;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--claude);
-}
 .poll-saved, .poll-note { margin: 12px 0 0; font-weight: 700; }
 .poll-note { color: var(--ink-soft); font-weight: 500; }
 

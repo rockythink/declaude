@@ -551,5 +551,10 @@
   "← Back to the wall": "← Zurück zur Wand",
   "← Past posts": "← Vergangene Posts",
   "← Refund ledger": "← Refund Ledger",
-  "Pick one. Each option is counted separately.": "Wähle eine Option. Die Stimmen werden für jede Option einzeln gezählt."
+  "Pick one. Each option is counted separately.": "Wähle eine Option. Die Stimmen werden für jede Option einzeln gezählt.",
+  "Total votes": "Gesamtstimmen",
+  "User votes": "Nutzerstimmen",
+  "Include sample votes": "Beispielstimmen einbeziehen",
+  "My vote": "Meine Stimme",
+  "Other tools": "Andere Tools"
 }

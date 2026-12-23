@@ -523,5 +523,10 @@
   "← Past posts": "← Verleden posten",
   "← Previous": "Vorige",
   "← Refund ledger": "← Refund grootboek",
-  "Pick one. Each option is counted separately.": "Kies één optie. De stemmen worden per optie geteld."
+  "Pick one. Each option is counted separately.": "Kies één optie. De stemmen worden per optie geteld.",
+  "Total votes": "Totaal stemmen",
+  "User votes": "Gebruikersstemmen",
+  "Include sample votes": "Voorbeeldstemmen meetellen",
+  "My vote": "Mijn stem",
+  "Other tools": "Andere tools"
 }

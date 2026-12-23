@@ -527,5 +527,10 @@
   "← Past posts": "_Các bài trước",
   "← Previous": "▪ Lùi",
   "← Refund ledger": "Sổ cái _Rund",
-  "Pick one. Each option is counted separately.": "Chọn một phương án. Phiếu cho từng phương án được tính riêng."
+  "Pick one. Each option is counted separately.": "Chọn một phương án. Phiếu cho từng phương án được tính riêng.",
+  "Total votes": "Tổng số phiếu",
+  "User votes": "Phiếu của người dùng",
+  "Include sample votes": "Tính cả phiếu mô phỏng",
+  "My vote": "Lựa chọn của tôi",
+  "Other tools": "Công cụ khác"
 }

@@ -555,5 +555,10 @@
   "← Past posts": "← 과거 게시물",
   "← Previous": "← 이전",
   "← Refund ledger": "← 환불 ledger",
-  "Pick one. Each option is counted separately.": "하나를 선택하세요. 각 항목은 별도로 집계됩니다."
+  "Pick one. Each option is counted separately.": "하나를 선택하세요. 각 항목은 별도로 집계됩니다.",
+  "Total votes": "총 투표 수",
+  "User votes": "사용자 투표",
+  "Include sample votes": "예시 표 포함",
+  "My vote": "내 선택",
+  "Other tools": "기타 도구"
 }

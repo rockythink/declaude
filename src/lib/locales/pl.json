@@ -534,5 +534,10 @@
   "← Past posts": "← Poprzednie posty",
   "← Previous": "← Poprzedni",
   "← Refund ledger": "← Rejestr refundacji",
-  "Pick one. Each option is counted separately.": "Wybierz jedną opcję. Głosy są liczone osobno dla każdej opcji."
+  "Pick one. Each option is counted separately.": "Wybierz jedną opcję. Głosy są liczone osobno dla każdej opcji.",
+  "Total votes": "Łącznie głosów",
+  "User votes": "Głosy użytkowników",
+  "Include sample votes": "Uwzględnij głosy przykładowe",
+  "My vote": "Mój głos",
+  "Other tools": "Inne narzędzia"
 }

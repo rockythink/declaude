@@ -519,5 +519,10 @@
   "← Back to the wall": "Duvara Geri Döndü",
   "← Previous": "← Previous Next",
   "← Refund ledger": "← Refund",
-  "Pick one. Each option is counted separately.": "Bir seçenek seçin. Her seçeneğin oyları ayrı sayılır."
+  "Pick one. Each option is counted separately.": "Bir seçenek seçin. Her seçeneğin oyları ayrı sayılır.",
+  "Total votes": "Toplam oy",
+  "User votes": "Kullanıcı oyları",
+  "Include sample votes": "Örnek oyları dahil et",
+  "My vote": "Oyum",
+  "Other tools": "Diğer araçlar"
 }
