@@ -8,29 +8,24 @@ const voices = [
     en: "A subscriber since the Slack days, now on Ultra, says the account was banned without a clear reason.",
   },
   {
-    handle: "secfathy",
-    zh: "付了 Ultra 的钱，申请 CVP 并获批。不到一小时，账号被永久停用，退款也被拒了。",
-    en: "Fathy says he paid for Ultra and got CVP approval. Less than an hour later came a permanent ban, followed by a refund refusal.",
-  },
-  {
-    handle: "DanielDumbrill",
-    zh: "刚付钱就被取消订阅。除了没用完的订阅费，还有 200 美元的 API 余额，两笔都没退。",
-    en: "Dumbrill says his subscription was cancelled just after payment. He reports that both the unused subscription and $200 in API credits went unrefunded.",
-  },
-  {
     handle: "larryhaonlp",
     zh: "付 100 美元升级 Claude Max，86 分钟后账号被永久封禁；2.5 小时后申诉被回复「This decision is final」。他说没有警告、没有指出违反哪条政策，也没有退款。",
     en: "Paid $100 to upgrade to Claude Max and was permanently banned 86 minutes later; 2.5 hours later the appeal came back “This decision is final.” He says there was no warning, no policy clause cited, and no refund.",
   },
   {
-    handle: "Aasim65191354",
-    zh: "11 月 17 日为 Claude Max 支付 ₹11,999（100 美元），40 分钟后被封且没给理由；Fin AI 拒绝退款并关闭工单。",
-    en: "Paid ₹11,999 ($100) for Claude Max on Nov 17 and was banned in 40 minutes with no reason; Fin AI denied the refund and closed the ticket.",
+    handle: "ScarletKc",
+    zh: "支付 100 美元订 Claude Max 5x，不久后访问被永久终止，未使用部分没有退还；能联系到的 AI 客服多次表示看不到账单和退款记录。",
+    en: "Paid $100 for Claude Max 5x; access was permanently terminated shortly afterward and the unused portion was not returned. The AI support agent repeatedly said it could not see billing or refund records.",
   },
   {
     handle: "fang5683247",
     zh: "11 月 25 日通过 Google Play 花 20 美元订阅 Claude Pro，不到一小时被封。Google Play 和 Anthropic 都拒绝退款，封禁申诉被最终驳回；后来他向 Google 客服再次说明并要求人工复核，11 月 28 日退款成功。",
     en: "Paid $20 via Google Play for Claude Pro on Nov 25 and was banned in under an hour. Google Play and Anthropic both refused a refund, and the ban appeal was finally rejected. He then contacted Google Play support, asked for a human review, and says the refund succeeded on Nov 28.",
+  },
+  {
+    handle: "bruc3van",
+    zh: "Claude Code 被封后一星期，Apple Store 把 20 美元完整退回。",
+    en: "A week after Claude Code was banned, the Apple Store refunded the full $20.",
   },
   {
     handle: "Jiao669",
@@ -41,6 +36,11 @@ const voices = [
     handle: "xinxuanx",
     zh: "10 月 30 日支付 20 美元，11 月 5 日账号被终止，只用了 6 天。Anthropic（11 月 5 日）和 Google Play（11 月 6 日）先后拒退；之后他按未使用的 25 天向银行发起争议，12 月 3 日 16.13 美元入账。",
     en: "Paid US$20 on Oct 30; the account was terminated on Nov 5 after 6 days of use. Anthropic (Nov 5) and Google Play (Nov 6) both refused a refund. He then disputed the unused 25 days with his bank, and says US$16.13 arrived on Dec 3.",
+  },
+  {
+    handle: "JustLikeBit",
+    zh: "封号后通过发卡行争议拿回了退款，几天后银行通知争议被反驳，账户被二次扣款，退款又被划走。",
+    en: "After the ban, a dispute with the card issuer returned the money; days later the bank said the dispute was contested, and the account was charged again.",
   },
 ];
 
