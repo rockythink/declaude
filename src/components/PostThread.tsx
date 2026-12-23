@@ -90,7 +90,7 @@ export function PostThread({ loggedIn, initialPost, initialReplies }: Props) {
           <time dateTime={post.createdAt}>{formatTime(post.createdAt, lang)}</time>
           {post.tag ? <span className="tag">{TAG_LABEL[lang][post.tag as Tag] ?? post.tag}</span> : null}
         </div>
-        <p className="slip-body">{post.body}</p>
+        <h1 className="slip-body">{post.body}</h1>
         {post.tag && STAMP_LABEL[lang][post.tag] ? <span className="post-stamp">{STAMP_LABEL[lang][post.tag]}</span> : null}
         <ReceiptCard post={post} />
         <ReactionBar post={post} loggedIn={loggedIn} onChange={setPost} />

@@ -75,7 +75,7 @@ export function HomeTabs({ refunds, poll, cards, tools, wall }: Props) {
       <div hidden={section !== "roast"}>
         <a className="return-to-story" href="#refund-game">{zh ? "← 返回模拟退款" : "← Back to the refund desk"}</a>
         <header className="tool-index">
-          <h1>{zh ? "游乐场" : "Play"}</h1>
+          <h2>{zh ? "游乐场" : "Play"}</h2>
           <select
             aria-label={zh ? "选择玩法" : "Choose an activity"}
             value={tool}
@@ -90,14 +90,15 @@ export function HomeTabs({ refunds, poll, cards, tools, wall }: Props) {
         {toolsList.map(([id]) => {
           // Keep drafts when switching activities. Unmount timers and live dashboards.
           const keepDraft = id === "certificate" || id === "ammo" || id === "badges" || id === "chat";
-          if (active !== id && !(keepDraft && visited.has(id))) return null;
+          const keepMounted = id === "discussion" || (keepDraft && visited.has(id));
+          if (active !== id && !keepMounted) return null;
           return <div key={id} hidden={active !== id}>{tools[id]}</div>;
         })}
       </div>
       <div hidden={section !== "wall"} id="report" tabIndex={-1}>
         <a className="return-to-story" href="#refund-cases">{zh ? "← 返回用户经历" : "← Back to user reports"}</a>
-        <h1 className="wall-title">{zh ? "吐槽墙" : "The wall"}</h1>
-        {(visited.has("wall") || section === "wall") && wall}
+        <h2 className="wall-title">{zh ? "吐槽墙" : "The wall"}</h2>
+        {wall}
       </div>
     </>
   );

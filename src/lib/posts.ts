@@ -212,6 +212,12 @@ export async function listPosts(input: {
   );
 }
 
+export async function listPostSitemapEntries() {
+  return sql<{ id: string; createdAt: string }>(
+    `select id, created_at::text as "createdAt" from posts order by created_at desc limit 5000`,
+  );
+}
+
 export async function getPost(id: string, viewerId: string | null): Promise<PostCard | null> {
   const row = await sqlOne<PostRow>(
     `select p.id, p.body, p.tag, p.upvote_count, p.reply_count, p.is_pinned, p.created_at,

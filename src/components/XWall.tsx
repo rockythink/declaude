@@ -38,8 +38,8 @@ export function XWall() {
     [quoteFilter, normalizedQuery],
   );
 
-  const visible = filtered.slice(0, limit);
-  const remaining = Math.max(0, filtered.length - visible.length);
+  const visibleCount = Math.min(limit, filtered.length);
+  const remaining = Math.max(0, filtered.length - visibleCount);
 
   function resetLimit() {
     setLimit(PAGE_SIZE);
@@ -55,7 +55,7 @@ export function XWall() {
           ? ` · ${copy.xFiltered.replace("{matched}", String(filtered.length))}`
           : ""}
         {` · ${copy.xShowing
-          .replace("{shown}", String(visible.length))
+          .replace("{shown}", String(visibleCount))
           .replace("{matched}", String(filtered.length))}`}
       </p>
       <div className="x-toolbar">
@@ -94,12 +94,12 @@ export function XWall() {
           />
         </label>
       </div>
-      {visible.length === 0 ? (
+      {filtered.length === 0 ? (
         <p className="x-empty">{copy.xEmpty}</p>
       ) : (
         <div className="x-grid">
-          {visible.map((post) => (
-            <article key={post.url} className="x-card">
+          {filtered.map((post, index) => (
+            <article key={post.url} className="x-card" hidden={index >= limit}>
               <header>
                 <span className="x-avatar" aria-hidden="true">
                   {post.name.slice(0, 1)}

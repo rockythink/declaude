@@ -109,7 +109,7 @@ main h2 {font-weight:850;letter-spacing:-.025em}
   .smash,.audio-switch,.btn {transition:none}
 }
 .tool-index {display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.tool-index h1,.wall-title {font:1000 clamp(32px,4vw,52px)/1.2 var(--font-sans);letter-spacing:-.04em;transform:skew(-5deg);margin:0 auto 0 0}
+.tool-index h2,.wall-title {font:1000 clamp(32px,4vw,52px)/1.2 var(--font-sans);letter-spacing:-.04em;transform:skew(-5deg);margin:0 auto 0 0}
 .wall-title {margin-bottom:20px}
 .tool-index button,main .chip,main .vote {background:#fffefa;border:1.5px solid var(--ink);border-radius:9px;padding:8px 12px;color:var(--ink);font-size:14px;min-height:40px}
 .tool-index button {background:#ffe59a;font-weight:800;box-shadow:2px 2px var(--ink)}
@@ -130,7 +130,7 @@ main section h2,main .parody-desk h2 {font-size:clamp(21px,2.2vw,28px);font-weig
 .charts small {color:var(--ink-soft);display:block;margin-bottom:14px}
 @media(max-width:740px) {
   .tool-index {gap:8px}
-  .tool-index h1 {width:100%;margin-bottom:6px}
+  .tool-index h2 {width:100%;margin-bottom:6px}
   .tool-index button {padding:6px 9px;font-size:13px}
   .shame-grid,.flip-grid {grid-template-columns:1fr}
   .shame-card {min-height:auto}
@@ -239,7 +239,7 @@ main .x-wall h2 {
 .x-wall .x-card { padding: 17px; border-radius: 4px; background: #fffcf4; }
 .x-wall .x-avatar { flex: 0 0 40px; }
 .x-wall .x-take { font-weight: 600; }
-.wall-title, .tool-index h1 { font-family: var(--font-editorial); transform: none; }
+.wall-title, .tool-index h2 { font-family: var(--font-editorial); transform: none; }
 #report { scroll-margin-top: 20px; }
 
 @media (max-width: 740px) {
@@ -399,7 +399,7 @@ main .tool-index button:hover {background:var(--ink)}
   .site-footer .footer-brand {display:none}
   .footer-links a {min-height:36px;display:flex;align-items:center}
   .tool-index select {flex:1;font-size:15px}
-  .tool-index h1,.wall-title {font-size:27px}
+  .tool-index h2,.wall-title {font-size:27px}
   main .tool-index {margin-bottom:12px}
   .masthead {margin-bottom:12px}
   .masthead-top {padding-top:4px;row-gap:2px}

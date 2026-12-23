@@ -243,6 +243,8 @@ input, textarea { cursor: text; }
   height: 100%;
 }
 
+.x-card[hidden] { display: none; }
+
 .x-card header { display: flex; gap: 8px; align-items: center; }
 .x-card header div { display: grid; }
 .x-card header span { color: var(--muted); font-size: 12px; }
@@ -487,6 +489,7 @@ input, textarea { cursor: text; }
 .author { color: var(--ink); font-weight: 700; }
 .tag, .pin { border: 1px solid currentColor; padding: 1px 6px; color: var(--red-deep); }
 .slip-body, .reply p { white-space: pre-wrap; word-break: break-word; margin: 8px 0; font-size: 16px; }
+h1.slip-body { font-weight: 400; line-height: inherit; }
 .reaction-bar { margin-top: 8px; }
 .slip-actions { margin-top: 8px; }
 .slip-actions a { text-decoration: none; border-bottom: 1px solid currentColor; }
