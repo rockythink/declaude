@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRef, type ReactNode } from "react";
 import { issues } from "@/lib/boycott";
 import type { RefundCase } from "@/lib/refund-ledger";
+import { shareUrl } from "@/lib/social-preview";
 import { useSiteUrl } from "@/lib/use-site-url";
 import { useLang } from "./LangProvider";
 import { RefundRows } from "./RefundViews";
@@ -22,11 +23,33 @@ export function HomeStories({ refunds, poll, children }: {
   const lastPrint = useRef<InkPoint[]>([]);
   const share = new URLSearchParams({
     text: zh ? "扣款成功，退款呢？ #DeClaude" : "Paid. Now where’s my refund? #DeClaude",
-    url: `${site}/?lang=${lang}`,
+    url: shareUrl(site, lang),
   });
 
   return (
     <div className="feature">
+      <section className="charges" aria-labelledby="charge-title">
+        <h1 id="charge-title">Anthropic &amp; Claude <em>{zh ? "罪状清单" : "The Charges"}</em></h1>
+        <p>{zh
+          ? "我们为什么暂停续费？逐条查看公开记录、公司回应与本站评论。以下是编辑部的批评，不能视为司法认定。"
+          : "Why pause renewals? Open each item for the record, the company’s response and our view. These are editorial criticisms, not legal findings."}</p>
+        <ol className="issue-links">
+          {issues.map((issue, index) => (
+            <li key={issue.id}>
+              <a href={`/reading#${issue.id}`}>
+                <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <strong>{issue[lang].title}</strong>
+                <small>{issue[lang].brief}</small>
+              </a>
+            </li>
+          ))}
+        </ol>
+        <div className="feature-links">
+          <Link href="/reading#accountability">{zh ? "读完整立场" : "Read our case"} ↗</Link>
+          <a href="#refund-game">{zh ? "体验模拟退款" : "Try the refund simulator"} ↓</a>
+        </div>
+      </section>
+
       <section className="spread" data-scene="live" id="refund-game">
         <div className="feature-text">
           <div className="desk-scene" aria-live="polite"><RefundSimulator /></div>
@@ -61,17 +84,8 @@ export function HomeStories({ refunds, poll, children }: {
         <div className="feature-text">
           <h2>{zh ? <>为什么抵制<br />Claude？</> : <>Why boycott<br />Claude?</>}</h2>
           <p>{zh
-            ? "我们主张暂停续费。除了账单，我们还想追问产品改动、作品来源和隐私选择。"
-            : "We’re calling for a pause on renewals. Our concerns extend from billing to product changes, authors’ rights and privacy."}</p>
-          <div className="issue-links">
-            {issues.map((issue) => (
-              <article key={issue.id}>
-                <h3><a href={`/reading#${issue.id}`}>{issue[lang].title} <span aria-hidden="true">↗</span></a></h3>
-                <p>{issue[lang].brief}</p>
-                <a target="_blank" rel="noopener noreferrer" href={issue.sources[0].url}>{issue.sources[0][lang]} ↗</a>
-              </article>
-            ))}
-          </div>
+            ? "我们主张暂停续费。平台能决定谁可以使用服务、哪些数据能拿去训练、谁能拿回钱。受影响的人也应该能查到依据、提出异议、得到补救。"
+            : "We’re calling for a pause on renewals. Anthropic decides who gets access, what goes into training and who gets a refund. People affected deserve an explanation, a way to challenge decisions and a remedy."}</p>
           <div className="feature-actions">
             <Link className="primary" href="/reading#accountability">{zh ? "读完整立场" : "Read our case"} ↗</Link>
             <Link href="/reading#sources">{zh ? "推荐阅读" : "Further reading"}</Link>

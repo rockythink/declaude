@@ -5,6 +5,7 @@ import { LangProvider } from "@/components/LangProvider";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { getCurrentUser } from "@/lib/auth";
+import { posterUrl } from "@/lib/social-preview";
 import { SITE_NAME } from "@/lib/constants";
 import "./globals.css";
 import "./edition.css";
@@ -21,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const description = zh ? "试试模拟退款，看看 Claude 用户的亲身经历，再读读 Anthropic 的政策与争议。独立讽刺与评论社区。"
     : "Try the parody refund desk, follow Claude users’ refund reports and read independent commentary on Anthropic.";
   const poster = {
-    url: new URL(zh ? "/declaude-receipt.jpg" : "/declaude-receipt-en.jpg", origin).href,
+    url: posterUrl(origin, zh ? "zh" : "en"),
     width: 1200,
     height: 600,
     alt: zh ? "DeClaude · 盖着 DENIED 印章的模拟小票" : "DeClaude · A mock receipt stamped DENIED",

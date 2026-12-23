@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { shareUrl } from "@/lib/social-preview";
 import { useSiteUrl } from "@/lib/use-site-url";
 import { t } from "@/lib/copy";
 import { buildRoast, roastCount, type RoastLang } from "@/lib/roast";
@@ -51,7 +52,7 @@ export function RoastAmmo() {
 
   const cleanUsd = usd.replace(/[^\d.]/g, "").slice(0, 8);
   const text = useMemo(
-    () => buildRoast(lang, index, { bonks, risk, usd: cleanUsd }, `${siteUrl}/?lang=${lang}`),
+    () => buildRoast(lang, index, { bonks, risk, usd: cleanUsd }, shareUrl(siteUrl, lang)),
     [lang, index, bonks, risk, cleanUsd, siteUrl],
   );
   const tweet = `https://x.com/intent/tweet?text=${encodeURIComponent(text)}`;

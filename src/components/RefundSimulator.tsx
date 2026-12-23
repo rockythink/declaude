@@ -24,10 +24,10 @@ export function RefundSimulator() {
   const [line, punchline, reply, action] = steps[step][lang];
   return (
     <>
-      <h1 key={line} className="kinetic-title">
+      <h2 key={line} className="kinetic-title">
         <span><b>{line}</b></span>
         <span><em>{punchline}</em></span>
-      </h1>
+      </h2>
       <p key={reply}>{reply}</p>
       <div className="feature-actions" data-step={step}>
         <button type="button" className="primary" onClick={() => setStep((current) => (current + 1) % steps.length)}>{action} →</button>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { shareUrl } from "@/lib/social-preview";
 import { useSiteUrl } from "@/lib/use-site-url";
 import { t } from "@/lib/copy";
 import { downloadCanvas } from "@/lib/share-card";
@@ -54,8 +55,8 @@ export function BanCertificate() {
   const planLabel = PLANS.find((item) => item.id === plan)?.[lang] ?? plan;
   const text =
     lang === "zh"
-      ? `${name} 获颁 Anthropic 封号结业证书。档位 ${planLabel}，被吞 $${usd || "0"}，罪名：${chosen}。NO REFUND · CASE CLOSED。#DeClaude ${siteUrl}/?lang=${lang}`
-      : `${name} earned an Anthropic ban certificate. Plan ${planLabel}, kept $${usd || "0"}, charge: ${chosen}. NO REFUND · CASE CLOSED. #DeClaude ${siteUrl}/?lang=${lang}`;
+      ? `${name} 获颁 Anthropic 封号结业证书。档位 ${planLabel}，被吞 $${usd || "0"}，罪名：${chosen}。NO REFUND · CASE CLOSED。#DeClaude ${shareUrl(siteUrl, lang)}`
+      : `${name} earned an Anthropic ban certificate. Plan ${planLabel}, kept $${usd || "0"}, charge: ${chosen}. NO REFUND · CASE CLOSED. #DeClaude ${shareUrl(siteUrl, lang)}`;
 
   useEffect(() => {
     if (!(charges as readonly string[]).includes(charge) && !custom) setCharge(charges[0]);
