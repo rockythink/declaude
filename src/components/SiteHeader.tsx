@@ -1,16 +1,15 @@
 "use client";
 
-import { SectionNav } from "./HomeTabs";
+import { MemberPass } from "./MemberPass";
 import Link from "next/link";
 import { t } from "@/lib/copy";
-import { GitHubLink } from "./GitHubLink";
 import { useLang } from "./LangProvider";
 
 type Props = {
-  username: string | null;
+  member: { username: string; joined: string } | null;
 };
 
-export function SiteHeader({ username }: Props) {
+export function SiteHeader({ member }: Props) {
   const { lang, setLang } = useLang();
   const copy = t(lang);
 
@@ -28,12 +27,10 @@ export function SiteHeader({ username }: Props) {
     <header className="masthead">
       <div className="masthead-top">
         <a href="/#live" className="brand-lockup">
-          <img src="/icon.svg" width="36" height="36" alt="" />
+          <img src="/paint-mark.webp" width="36" height="36" alt="" />
           {copy.siteName}
         </a>
-        <SectionNav />
-        <nav className="masthead-nav">
-          <GitHubLink label={copy.github} />
+        <div className="masthead-nav">
           <button
             type="button"
             className="chip lang-switch"
@@ -42,11 +39,9 @@ export function SiteHeader({ username }: Props) {
           >
             {lang === "zh" ? "中 / EN" : "EN / 中"}
           </button>
-          {username ? (
+          {member ? (
             <>
-              <span className="who">
-                {copy.seated} · {username}
-              </span>
+              <MemberPass {...member} />
               <button type="button" className="text-btn" onClick={logout}>
                 {copy.logout}
               </button>
@@ -59,7 +54,7 @@ export function SiteHeader({ username }: Props) {
               </Link>
             </>
           )}
-        </nav>
+        </div>
       </div>
 
     </header>

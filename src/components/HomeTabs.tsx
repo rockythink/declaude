@@ -1,87 +1,100 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { usePathname } from "next/navigation";
-import { t } from "@/lib/copy";
+import { HomeStories } from "./HomeStories";
+import type { RefundCase } from "@/lib/refund-ledger";
 import { useLang } from "./LangProvider";
 
+const toolsList = [
+  ["game", "追讨小游戏", "Refund game"],
+  ["chat", "Fin 退款专员", "Chat with Fin"],
+  ["desk", "客服窗口与风险检测", "Support desk & scanner"],
+  ["certificate", "封号证书", "Certificate"],
+  ["ammo", "吐槽文案", "Rants"],
+  ["badges", "开源徽章", "Badges"],
+  ["status", "服务状态", "Service status"],
+  ["scenes", "名场面", "Hall of shame"],
+  ["discussion", "X 现场", "On X"],
+  ["charts", "社区图表", "Community charts"],
+  ["numbers", "讽刺数据榜", "Satire in numbers"],
+  ["comic", "四格漫画", "Comic"],
+  ["poll", "替代工具投票", "Alternatives poll"],
+] as const;
+
+type Tool = (typeof toolsList)[number][0];
+
 function useSection() {
-  const [section, setSection] = useState("live");
+  const [hash, setHash] = useState("");
   useEffect(() => {
     function update() {
-      const key = location.hash.slice(1);
-      if (["live", "roast", "wall"].includes(key)) window.scrollTo(0, 0);
-      setSection(key === "report" ? "wall" : key === "roast" || key === "wall" ? key : "live");
+      setHash(location.hash.slice(1));
     }
     update();
     window.addEventListener("hashchange", update);
     return () => window.removeEventListener("hashchange", update);
   }, []);
-  return section;
+  const tool = toolsList.find(([id]) => hash === "roast/" + id || hash === id)?.[0];
+  const section = tool || hash === "roast" ? "roast" : hash === "wall" || hash === "report" ? "wall" : "live";
+  return { section, tool: tool ?? "game", hash };
 }
 
-export function SectionNav() {
-  const section = useSection();
-  const pathname = usePathname();
-  const home = pathname === "/";
-  const { lang } = useLang();
-  const copy = t(lang);
-  const zh = lang === "zh";
-  const items = [
-    ["/#live", zh ? "首页" : "Home", home && section === "live"],
-    ["/#wall", copy.tabWall, home && section === "wall"],
-    ["/#roast", copy.tabRoast, home && section === "roast"],
-    ["/refunds", zh ? "退款台账" : "Refunds", pathname.startsWith("/refunds")],
-    ["/reading", zh ? "评论与资料" : "Reading", pathname === "/reading"],
-  ] as const;
-  return (
-    <nav className="sections" aria-label={copy.siteName}>
-      {items.map(([href, label, active]) => (
-        <a key={href} href={href} aria-current={active ? "page" : undefined}>{label}</a>
-      ))}
-    </nav>
-  );
-}
+type Props = {
+  refunds: RefundCase[];
+  cards: ReactNode;
+  wall: ReactNode;
+  tools: Record<Tool, ReactNode>;
+};
 
-export function HomeTabs({ live, roast, wall }: Record<"live" | "roast" | "wall", ReactNode>) {
-  const section = useSection();
+export function HomeTabs({ refunds, cards, tools, wall }: Props) {
+  const { section, tool, hash } = useSection();
   const zh = useLang().lang === "zh";
-  const [visited, setVisited] = useState({ roast: false, wall: false });
+  const [visited, setVisited] = useState(new Set<string>());
+  const active = section === "roast" ? tool : section;
+
   useEffect(() => {
-    if (section === "wall" || section === "roast") {
-      setVisited((previous) => ({ ...previous, [section]: true }));
+    if (active !== "live") {
+      setVisited((previous) => previous.has(active) ? previous : new Set(previous).add(active));
     }
-  }, [section]);
-  useEffect(() => {
-    if (section === "wall" && location.hash === "#report") {
-      document.getElementById("report")?.focus({ preventScroll: true });
-      document.getElementById("report")?.scrollIntoView();
+    if (["report", "refund-cases", "after-the-joke", "refund-game"].includes(hash)) {
+      const target = document.getElementById(hash);
+      target?.focus({ preventScroll: true });
+      target?.scrollIntoView();
+    } else if (hash === "live" || active !== "live") {
+      window.scrollTo(0, 0);
     }
-  }, [section]);
+  }, [active, hash]);
+
+  const index = toolsList.findIndex(([id]) => id === tool);
+  const next = toolsList[(index + 1) % toolsList.length];
   return (
     <>
-      <div hidden={section !== "live"}>{live}</div>
+      <div hidden={section !== "live"}><HomeStories refunds={refunds}>{cards}</HomeStories></div>
       <div hidden={section !== "roast"}>
+        <a className="return-to-story" href="#refund-game">{zh ? "← 返回模拟退款" : "← Back to the refund desk"}</a>
         <header className="tool-index">
           <h1>{zh ? "游乐场" : "Play"}</h1>
-          {[
-            ["certificate", zh ? "封号证书" : "Certificate"],
-            ["ammo", zh ? "吐槽文案" : "Rants"],
-            ["badges", zh ? "开源徽章" : "Badges"],
-            ["game", zh ? "追讨小游戏" : "Refund game"],
-          ].map(([id, title]) => (
-            <button type="button" key={id} onClick={() => {
-              const tool = document.getElementById(id);
-              tool?.focus({ preventScroll: true });
-              tool?.scrollIntoView();
-            }}>{title} ↓</button>
-          ))}
+          <select
+            aria-label={zh ? "选择玩法" : "Choose an activity"}
+            value={tool}
+            onChange={(event) => { location.hash = "roast/" + event.target.value; }}
+          >
+            {toolsList.map(([id, title, english]) => (
+              <option key={id} value={id}>{zh ? title : english}</option>
+            ))}
+          </select>
+          <a href={"#roast/" + next[0]}>{zh ? "下一个" : "Next"} →</a>
         </header>
-        {(visited.roast || section === "roast") && roast}
+        {toolsList.map(([id]) => {
+          // Keep drafts when switching activities. Unmount timers and live dashboards.
+          const keepDraft = id === "certificate" || id === "ammo" || id === "badges" || id === "chat";
+          if (active !== id && !(keepDraft && visited.has(id))) return null;
+          return <div key={id} hidden={active !== id}>{tools[id]}</div>;
+        })}
       </div>
       <div hidden={section !== "wall"} id="report" tabIndex={-1}>
+        <a className="return-to-story" href="#refund-cases">{zh ? "← 返回用户经历" : "← Back to user reports"}</a>
         <h1 className="wall-title">{zh ? "吐槽墙" : "The wall"}</h1>
-        {(visited.wall || section === "wall") && wall}
+        {(visited.has("wall") || section === "wall") && wall}
       </div>
     </>
   );

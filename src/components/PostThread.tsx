@@ -82,7 +82,7 @@ export function PostThread({ loggedIn, initialPost, initialReplies }: Props) {
   return (
     <article className="thread">
       <p className="back-link">
-        <Link href="/">{copy.backWall}</Link>
+        <Link href="/#wall">{copy.backWall}</Link>
       </p>
       <div className={post.pinned ? "slip pinned" : "slip"}>
         <div className="slip-meta">

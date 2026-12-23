@@ -9,9 +9,7 @@ import { Feed } from "@/components/Feed";
 import { FlowComic } from "@/components/FlowComic";
 import { HallOfShame } from "@/components/HallOfShame";
 import { HomeTabs } from "@/components/HomeTabs";
-import { AfterTheJoke, RefundStories } from "@/components/HomeStories";
 import { KpiStrip } from "@/components/KpiStrip";
-import { RefundSimulator } from "@/components/RefundSimulator";
 import { RoastAmmo } from "@/components/RoastAmmo";
 import { StatusPage } from "@/components/StatusPage";
 import { VentGame } from "@/components/VentGame";
@@ -36,31 +34,23 @@ export default async function HomePage() {
 
   return (
     <HomeTabs
-      live={
-        <>
-          <RefundSimulator />
-          <RefundStories refunds={refunds.slice(0, 2)} />
-          <DoublespeakCards />
-          <AfterTheJoke />
-        </>
-      }
-      roast={
-        <>
-          <FinChat />
-          <BonkHero initial={bonks} />
-          <StatusPage />
-          <HallOfShame />
-          <BanCertificate />
-          <RoastAmmo />
-          <BadgeMaker />
-          <VentGame loggedIn={Boolean(user)} />
-          <XWall />
-          <Charts initial={stats} />
-          <KpiStrip initial={stats} />
-          <FlowComic />
-          <DefectionPoll initial={poll} />
-        </>
-      }
+      refunds={refunds.slice(0, 2)}
+      cards={<DoublespeakCards />}
+      tools={{
+        game: <VentGame loggedIn={Boolean(user)} />,
+        chat: <FinChat />,
+        desk: <BonkHero initial={bonks} />,
+        certificate: <BanCertificate />,
+        ammo: <RoastAmmo />,
+        badges: <BadgeMaker />,
+        status: <StatusPage />,
+        scenes: <HallOfShame />,
+        discussion: <XWall />,
+        charts: <Charts initial={stats} />,
+        numbers: <KpiStrip initial={stats} />,
+        comic: <FlowComic />,
+        poll: <DefectionPoll initial={poll} />,
+      }}
       wall={<Feed loggedIn={Boolean(user)} initialPosts={posts} />}
     />
   );

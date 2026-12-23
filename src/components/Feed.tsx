@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { TAGS, type Tag } from "@/lib/constants";
 import { STAMP_LABEL, TAG_LABEL, t } from "@/lib/copy";
 import { formatTime } from "@/lib/format";
@@ -28,26 +28,32 @@ export function Feed({ loggedIn, initialPosts }: Props) {
   const [stampMode, setStampMode] = useState(false);
   const [error, setError] = useState("");
 
+  const currentRequest = useRef<AbortController | null>(null);
   const load = useCallback(async () => {
-    const params = new URLSearchParams();
+    currentRequest.current?.abort();
+    const request = new AbortController();
+    currentRequest.current = request;
+    const params = new URLSearchParams({ sort });
     if (tag) params.set("tag", tag);
-    params.set("sort", sort);
-    const res = await fetch(`/api/posts?${params.toString()}`, {
-      cache: "no-store",
-      credentials: "same-origin",
-    });
-    if (!res.ok) {
-      setError(copy.wallFail);
-      return;
+    try {
+      const res = await fetch(`/api/posts?${params}`, {
+        cache: "no-store",
+        signal: request.signal,
+      });
+      if (!res.ok) throw new Error(copy.wallFail);
+      const data = (await res.json()) as { posts: PostCard[] };
+      if (request.signal.aborted) return;
+      setPosts(data.posts);
+      setError("");
+      notifyWallRefresh();
+    } catch {
+      if (!request.signal.aborted) setError(copy.wallFail);
     }
-    const data = (await res.json()) as { posts: PostCard[] };
-    setPosts(data.posts);
-    setError("");
-    notifyWallRefresh();
   }, [tag, sort, copy.wallFail]);
 
   useEffect(() => {
     void load();
+    return () => currentRequest.current?.abort();
   }, [load]);
 
   async function remove(id: string) {
@@ -63,35 +69,27 @@ export function Feed({ loggedIn, initialPosts }: Props) {
     <div className="feed-wrap">
       <Composer loggedIn={loggedIn} onPosted={() => void load()} />
 
-      <ParodyDesk stampMode={stampMode} onToggleStamp={() => setStampMode((value) => !value)} />
+      <details className="wall-extras">
+        <summary>{lang === "zh" ? "玩玩客服官话生成器" : "Try the support reply generator"}</summary>
+        <ParodyDesk stampMode={stampMode} onToggleStamp={() => setStampMode((value) => !value)} />
+      </details>
 
       <div className="filters">
-        <div className="tag-row">
-          <button type="button" className={tag === "" ? "chip on" : "chip"} onClick={() => setTag("")}>
-            {copy.wallAll}
-          </button>
-          {TAGS.map((item) => (
-            <button
-              key={item}
-              type="button"
-              className={tag === item ? "chip on" : "chip"}
-              onClick={() => setTag(item)}
-            >
-              {TAG_LABEL[lang][item]}
-            </button>
-          ))}
-        </div>
+        <select value={tag} aria-label={lang === "zh" ? "筛选话题" : "Filter topics"} onChange={(event) => setTag(event.target.value)}>
+          <option value="">{copy.wallAll}</option>
+          {TAGS.map((item) => <option key={item} value={item}>{TAG_LABEL[lang][item]}</option>)}
+        </select>
         <div className="sort-row">
           <button
             type="button"
-            className={sort === "newest" ? "chip on" : "chip"}
+            aria-pressed={sort === "newest"} className={sort === "newest" ? "chip on" : "chip"}
             onClick={() => setSort("newest")}
           >
             {copy.wallNew}
           </button>
           <button
             type="button"
-            className={sort === "top" ? "chip on" : "chip"}
+            aria-pressed={sort === "top"} className={sort === "top" ? "chip on" : "chip"}
             onClick={() => setSort("top")}
           >
             {copy.wallTop}

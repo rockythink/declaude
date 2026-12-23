@@ -1,48 +1,76 @@
 "use client";
 
 import Link from "next/link";
+import { useRef, type ReactNode } from "react";
+import { issues } from "@/lib/boycott";
 import type { RefundCase } from "@/lib/refund-ledger";
+import { useSiteUrl } from "@/lib/use-site-url";
 import { useLang } from "./LangProvider";
 import { RefundRows } from "./RefundViews";
+import { InkArt, type InkPoint } from "./InkArt";
+import { RefundSimulator } from "./RefundSimulator";
 
-export function RefundStories({ refunds }: { refunds: RefundCase[] }) {
-  const zh = useLang().lang === "zh";
-  return (
-    <section className="home-story refund-story" id="refund-cases" tabIndex={-1} aria-labelledby="refund-cases-title">
-      <h2 id="refund-cases-title">{zh ? "现实中，最后退了吗？" : "Did anyone get their money back?"}</h2>
-      <p>{zh
-        ? "退款台账收录用户自述。等回复、退了一部分、全额到账，都可以回来更新。"
-        : "The ledger tracks self-reported outcomes, from waiting for a reply to receiving a full refund. Contributors can return with updates."}</p>
-      {refunds.length > 0 && <RefundRows rows={refunds} />}
-      <div className="story-actions">
-        {refunds.length > 0 ? (
-          <>
-            <Link className="story-link" href="/refunds">{zh ? "查完整台账" : "Browse the ledger"} ↗</Link>
-            <Link href="/refunds/new">{zh ? "也说说我的经历" : "Share my experience"}</Link>
-          </>
-        ) : (
-          <>
-            <Link className="story-link" href="/refunds/new">{zh ? "登记退款经历" : "File a refund report"} ↗</Link>
-            <Link href="/refunds">{zh ? "查看公开台账" : "View the public ledger"}</Link>
-          </>
-        )}
-      </div>
-    </section>
-  );
-}
+export function HomeStories({ refunds, children }: {
+  refunds: RefundCase[];
+  children: ReactNode;
+}) {
+  const { lang } = useLang();
+  const zh = lang === "zh";
+  const site = useSiteUrl();
+  const lastPrint = useRef<InkPoint[]>([]);
+  const share = new URLSearchParams({
+    text: zh ? "扣款成功，退款呢？ #DeClaude" : "Paid. Now where’s my refund? #DeClaude",
+    url: `${site}/?lang=${lang}`,
+  });
 
-export function AfterTheJoke() {
-  const zh = useLang().lang === "zh";
   return (
-    <section className="home-story reading-story" id="after-the-joke" tabIndex={-1} aria-labelledby="after-the-joke-title">
-      <h2 id="after-the-joke-title">{zh ? "一句「出于安全考虑」，够吗？" : "What should we ask beyond the joke?"}</h2>
-      <p>{zh
-        ? "账号突然停用，用户最想知道的是触发了哪条规则、怎样申请复核。再往前一步，谁来决定 AI 公司该把限制划在哪里？"
-        : "When someone only hears “for safety reasons,” it’s hard to know what to include in an appeal. Which rule applies, and what is the path to a review?"}</p>
-      <div className="story-actions">
-        <Link className="story-link" href="/reading#accountability">{zh ? "读本站评论" : "Read our editorial"} ↗</Link>
-        <Link href="/reading#sources">{zh ? "看政策与原始资料" : "See policies and sources"}</Link>
-      </div>
-    </section>
+    <div className="feature">
+      <section className="spread" data-scene="live" id="refund-game">
+        <div className="feature-text">
+          <div className="desk-scene" aria-live="polite"><RefundSimulator /></div>
+          <div className="feature-links">
+            <a href="#roast">{zh ? "去游乐场" : "Play a game"} ↗</a>
+            {site && <a target="_blank" rel="noopener noreferrer" href={`https://x.com/intent/tweet?${share}`}>{zh ? "分享到 𝕏" : "Share on 𝕏"} ↗</a>}
+          </div>
+        </div>
+        <InkArt art="receipt" lastPrint={lastPrint} />
+      </section>
+
+      <section className="spread" id="refund-cases" tabIndex={-1}>
+        <div className="feature-text">
+          <h2>{zh ? "钱退了吗？" : <>Did they<br />get it back?</>}</h2>
+          <p>{zh ? "一条吐槽往往停在最生气的那天。我们还想知道，后来客服回了吗，钱到账了吗？" : "Most posts end on the angriest day. We follow what happened next, from the first reply to the last dollar."}</p>
+          {refunds.length > 0 && <RefundRows rows={refunds} />}
+          <div className="feature-actions">
+            <Link className="primary" href="/refunds">{zh ? "查看退款台账" : "View reports"} ↗</Link>
+            <Link href="/refunds/new">{zh ? "记录我的经历" : "Share my story"}</Link>
+          </div>
+          <div className="feature-links">
+            <a href="#wall">{zh ? "去吐槽墙聊聊" : "Join the conversation"} ↗</a>
+          </div>
+        </div>
+        <InkArt art="ledger" lastPrint={lastPrint} />
+      </section>
+
+      <section className="spread" id="after-the-joke" tabIndex={-1}>
+        <div className="feature-text">
+          <h2>{zh ? <>为什么抵制<br />Claude？</> : <>Why boycott<br />Claude?</>}</h2>
+          <p>{zh
+            ? "我们主张暂停续费。一个具体原因是，按 Anthropic 的消费者条款，终止原因可能决定剩余订阅费能否退回。我们认为，用户有权看到理由和计算过程。"
+            : "We’re asking subscribers to pause renewals. Under Anthropic’s consumer terms, the reason it ends access can determine whether unused fees come back. We want a clear explanation and an itemized decision."}</p>
+          <div className="issue-links">
+            {issues.map((issue) => (
+              <a key={issue.id} href={`/reading#${issue.id}`}>{issue[lang].title}<span aria-hidden="true">↗</span></a>
+            ))}
+          </div>
+          <div className="feature-actions">
+            <Link className="primary" href="/reading#accountability">{zh ? "读完整立场" : "Read our case"} ↗</Link>
+            <Link href="/reading#sources">{zh ? "推荐阅读" : "Further reading"}</Link>
+          </div>
+          {children}
+        </div>
+        <InkArt art="phone" lastPrint={lastPrint} />
+      </section>
+    </div>
   );
 }

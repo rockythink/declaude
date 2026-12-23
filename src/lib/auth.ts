@@ -19,6 +19,7 @@ type UserRow = {
 
 type SessionRow = {
   user_id: string;
+  joined: string;
   username: string;
   expires_at: string | Date;
 };
@@ -74,10 +75,11 @@ export async function destroySession(token: string | undefined): Promise<void> {
   await sql(`delete from sessions where token_hash = $1`, [hashToken(token)]);
 }
 
-export async function getUserBySessionToken(token: string | undefined): Promise<SessionUser | null> {
+export async function getUserBySessionToken(token: string | undefined): Promise<(SessionUser & { joined: string }) | null> {
   if (!token) return null;
   const row = await sqlOne<SessionRow>(
-    `select s.user_id, u.username, s.expires_at
+    `select s.user_id, u.username, s.expires_at,
+            to_char(u.created_at at time zone 'UTC', 'YYYY.MM') as joined
      from sessions s
      join users u on u.id = s.user_id
      where s.token_hash = $1`,
@@ -88,10 +90,10 @@ export async function getUserBySessionToken(token: string | undefined): Promise<
     await sql(`delete from sessions where token_hash = $1`, [hashToken(token)]);
     return null;
   }
-  return { id: row.user_id, username: row.username };
+  return { id: row.user_id, username: row.username, joined: row.joined };
 }
 
-export async function getCurrentUser(): Promise<SessionUser | null> {
+export async function getCurrentUser(): Promise<(SessionUser & { joined: string }) | null> {
   const jar = await cookies();
   return getUserBySessionToken(jar.get(SESSION_COOKIE)?.value);
 }

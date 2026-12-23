@@ -43,7 +43,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body>
         <LangProvider initialLang={lang}>
           <div className="page">
-            <SiteHeader username={user?.username ?? null} />
+            <SiteHeader member={user && { username: user.username, joined: user.joined }} />
             <main>{children}</main>
             <SiteFooter />
           </div>

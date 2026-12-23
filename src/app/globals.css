@@ -879,27 +879,6 @@ input, textarea { cursor: text; }
   color: var(--ink-soft);
 }
 
-.fin-dock {
-  position: fixed;
-  right: 14px;
-  bottom: 14px;
-  z-index: 40;
-  display: grid;
-  justify-items: end;
-  gap: 8px;
-  width: min(340px, calc(100vw - 28px));
-  pointer-events: none;
-}
-.fin-dock > * { pointer-events: auto; }
-.fin-bubble {
-  min-height: 44px;
-  padding: 0 14px;
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-  background: var(--claude);
-  color: #fff;
-  font-weight: 800;
-}
 .fin-panel {
   width: 100%;
   border: 1px solid var(--line);
@@ -954,8 +933,6 @@ input, textarea { cursor: text; }
 @media (max-width: 720px) {
   .cert-layout, .badge-grid { grid-template-columns: 1fr; }
   .status-bars { height: 22px; }
-  .fin-dock { right: 10px; bottom: 10px; width: min(320px, calc(100vw - 20px)); }
-  .fin-bubble { min-height: 40px; padding: 0 12px; font-size: 13px; }
   .page { padding-bottom: 108px; }
 }
 

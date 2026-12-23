@@ -33,7 +33,6 @@ const RULES: { keys: string[]; zh: string; en: string }[] = [
 export function FinChat() {
   const { lang } = useLang();
   const copy = t(lang);
-  const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState("");
   const [lines, setLines] = useState<Line[]>([]);
   const [closed, setClosed] = useState(false);
@@ -43,7 +42,7 @@ export function FinChat() {
   useEffect(() => {
     const log = logRef.current;
     if (log) log.scrollTop = log.scrollHeight;
-  }, [lines, open, lang]);
+  }, [lines, lang]);
 
   const greeting = useMemo(
     () =>
@@ -93,56 +92,47 @@ export function FinChat() {
   }
 
   return (
-    <div className="fin-dock">
-      {open ? (
-        <section className="fin-panel" aria-label={copy.finTitle}>
-          <header>
-            <div>
-              <b>{copy.finTitle}</b>
-              <span>{copy.finLead}</span>
-            </div>
-            <button type="button" className="text-btn" onClick={() => setOpen(false)}>
-              ×
-            </button>
-          </header>
-          <div className="fin-log" ref={logRef}>
-            <p className="fin">{greeting}</p>
-            {lines.map((line, index) => (
-              <p key={`${line.from}-${index}`} className={line.from}>
-                {line.text}
-              </p>
-            ))}
-          </div>
-          <form
-            onSubmit={(event) => {
-              event.preventDefault();
-              send();
-            }}
-          >
-            <input
-              value={draft}
-              onChange={(event) => setDraft(event.target.value)}
-              placeholder={copy.finPlaceholder}
-              disabled={closed}
-              maxLength={200}
-            />
-            <button type="submit" className="btn" disabled={closed}>
-              {copy.finSend}
-            </button>
-          </form>
-          <div className="fin-actions">
-            <button type="button" className="chip" onClick={reset}>
-              {copy.finReset}
-            </button>
-            <button type="button" className="chip" onClick={exportPng}>
-              {copy.finExport}
-            </button>
-          </div>
-        </section>
-      ) : null}
-      <button type="button" className="fin-bubble" onClick={() => setOpen((value) => !value)}>
-        {copy.finOpen}
-      </button>
-    </div>
+    <section className="fin-panel" aria-label={copy.finTitle}>
+      <header>
+        <div>
+          <b>{copy.finTitle}</b>
+          <span>{copy.finLead}</span>
+        </div>
+      </header>
+      <div role="log" className="fin-log" ref={logRef}>
+        <p className="fin">{greeting}</p>
+        {lines.map((line, index) => (
+          <p key={`${line.from}-${index}`} className={line.from}>
+            {line.text}
+          </p>
+        ))}
+      </div>
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          send();
+        }}
+      >
+        <input
+          value={draft}
+          onChange={(event) => setDraft(event.target.value)}
+          aria-label={copy.finPlaceholder}
+          placeholder={copy.finPlaceholder}
+          disabled={closed}
+          maxLength={200}
+        />
+        <button type="submit" className="btn" disabled={closed}>
+          {copy.finSend}
+        </button>
+      </form>
+      <div className="fin-actions">
+        <button type="button" className="chip" onClick={reset}>
+          {copy.finReset}
+        </button>
+        <button type="button" className="chip" onClick={exportPng}>
+          {copy.finExport}
+        </button>
+      </div>
+    </section>
   );
 }

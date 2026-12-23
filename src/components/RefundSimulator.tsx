@@ -2,59 +2,37 @@
 
 import { useState } from "react";
 import { useLang } from "./LangProvider";
-import { useSiteUrl } from "@/lib/use-site-url";
 
 const steps = [
   {
-    zh: ["申请退款", "已扣款", "请保留此小票，万一有用呢。"],
-    en: ["Request refund", "PAID", "Keep your receipt. You never know."],
+    zh: ["扣款成功，", "退款呢？", "假设你刚给 Claude 付了 250 美元。来模拟客服窗口，试试能退回多少。", "申请退款"],
+    en: ["Paid in full.", "Refund?", "Imagine paying $250 for Claude. Now try getting it back from our mock support desk.", "Request refund"],
   },
   {
-    zh: ["转人工", "已驳回", "为了您的资金安全，我们决定替您保管。"],
-    en: ["Ask a human", "DENIED", "For your financial safety, we’ll keep the money."],
+    zh: ["申请收到，", "钱先留下。", "为了您的资金安全，我们决定替您保管这 250 美元。", "转人工"],
+    en: ["Request", "denied.", "For your financial safety, we’ve decided to keep your $250.", "Ask a human"],
   },
   {
-    zh: ["重新开单", "已结单", "您已成功转接人工。人工已下班。"],
-    en: ["Reopen ticket", "CLOSED", "You reached a human. They just clocked out."],
+    zh: ["人工接通，", "也下班了。", "本次对话已结束。您可以重新开单，再听一遍。", "重新开单"],
+    en: ["Agent joined.", "Agent left.", "This ticket is closed. Reopen it to hear the same thing again.", "Reopen ticket"],
   },
 ];
 
 export function RefundSimulator() {
   const { lang } = useLang();
-  const zh = lang === "zh";
   const [step, setStep] = useState(0);
-  const [action, status, reply] = steps[step][lang];
-  const site = useSiteUrl();
-  const share = new URLSearchParams({
-    text: zh ? "扣款成功，退款呢？试试 DeClaude 的模拟退款窗口。 #DeClaude" : "Payment successful. Refund? Try the DeClaude refund desk. #DeClaude",
-    url: `${site}/?lang=${lang}`,
-  });
-
+  const [line, punchline, reply, action] = steps[step][lang];
   return (
-    <section className="refund-simulator" id="refund-game" aria-labelledby="refund-heading">
-      <div className="sim-copy">
-        <p className="sim-caption">{zh ? "Claude 用户吐槽社区" : "Independent satire about Claude"}</p>
-        <h1 id="refund-heading">{zh ? "扣款成功，" : "Paid."}<br /><em>{zh ? "退款呢？" : "Refund?"}</em></h1>
-        <p className="sim-description">{zh ? "来模拟客服窗口走一趟，看看这笔钱能走多远。" : "Ask our mock support desk for your money back. Good luck."}</p>
-        <div className="sim-actions">
-          <button type="button" onClick={() => setStep((step + 1) % steps.length)}>{action} <span aria-hidden="true">→</span></button>
-          {step === 0
-            ? <a href="/#wall">{zh ? "去吐槽墙" : "Visit the wall"} ↗</a>
-            : <a href="#refund-cases">{zh ? "别人退到了吗？" : "Did anyone get a refund?"} ↓</a>}
-        </div>
+    <>
+      <h1 key={line} className="kinetic-title">
+        <span><b>{line}</b></span>
+        <span><em>{punchline}</em></span>
+      </h1>
+      <p key={reply}>{reply}</p>
+      <div className="feature-actions" data-step={step}>
+        <button type="button" className="primary" onClick={() => setStep((current) => (current + 1) % steps.length)}>{action} →</button>
+        <a href="#refund-cases">{lang === "zh" ? "别人退到了吗？" : "See user reports"} ↓</a>
       </div>
-      <div className="slip-art">
-        <div className="paper-receipt" aria-live="polite" aria-atomic="true">
-          <div className="receipt-brand">DeClaude <small>{zh ? "模拟小票" : "SIMULATION"}</small></div>
-          <div className="receipt-amount">$250.00</div>
-          <div className="receipt-print" key={step}>
-            <strong>{status}</strong>
-            <p>{reply}</p>
-          </div>
-          <div className="barcode" aria-hidden="true" />
-        </div>
-      </div>
-      {site && <a className="sim-share" target="_blank" rel="noopener noreferrer" href={`https://x.com/intent/tweet?${share}`}>{zh ? "分享到 𝕏" : "Share on 𝕏"} ↗</a>}
-    </section>
+    </>
   );
 }

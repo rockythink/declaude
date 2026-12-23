@@ -102,6 +102,7 @@ export function RefundList({ rows, totals, filters, hasMore }: {
         </div>
         <LedgerTotals totals={totals} />
       </section>
+      {(totals.count > 0 || filters.kind || filters.status) && (
       <form className="refund-filters" method="get">
         <label>{zh ? "问题类型" : "Issue"}
           <select name="kind" defaultValue={filters.kind ?? ""}>
@@ -116,7 +117,9 @@ export function RefundList({ rows, totals, filters, hasMore }: {
           </select>
         </label>
         <button className="btn ghost" type="submit">{zh ? "筛选" : "Filter"}</button>
+        {(filters.kind || filters.status) && <Link href="/refunds">{zh ? "清除筛选" : "Clear filters"}</Link>}
       </form>
+      )}
       <RefundRows rows={rows} filtered={Boolean(filters.kind || filters.status || filters.page > 1)} />
       {filters.page > 1 || hasMore ? (
         <nav className="refund-pages" aria-label={zh ? "页码" : "Pages"}>
@@ -126,7 +129,7 @@ export function RefundList({ rows, totals, filters, hasMore }: {
       ) : null}
       <p className="ledger-reading">
         {zh ? "一笔退款争议，怎样才算说清楚？" : "What would a well-explained refund decision look like?"}{" "}
-        <Link href="/reading#accountability">{zh ? "读本站评论" : "Read our editorial"} ↗</Link>
+        <Link href="/reading#refund-terms">{zh ? "读本站评论" : "Read our editorial"} ↗</Link>
       </p>
     </>
   );

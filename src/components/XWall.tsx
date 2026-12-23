@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { t } from "@/lib/copy";
 import { FEATURED_POSTS } from "@/lib/x-posts";
 import { useLang } from "./LangProvider";
@@ -7,11 +8,12 @@ import { useLang } from "./LangProvider";
 export function XWall() {
   const { lang } = useLang();
   const copy = t(lang);
+  const [limit, setLimit] = useState(2);
   return (
     <section className="x-wall" aria-label={copy.xAria}>
-      <h2>{lang === "zh" ? "公开讨论" : "Public discussion"}</h2>
+      <h2>{copy.xTitle}</h2>
       <div className="x-grid">
-        {FEATURED_POSTS.map((post) => (
+        {FEATURED_POSTS.slice(0, limit).map((post) => (
           <article key={post.url} className="x-card">
             <header>
               <span className="x-avatar" aria-hidden="true">
@@ -41,6 +43,11 @@ export function XWall() {
           </article>
         ))}
       </div>
+      {limit < FEATURED_POSTS.length && (
+        <button className="chip" type="button" onClick={() => setLimit(limit + 2)}>
+          {lang === "zh" ? "再看两条" : "Show more"} ↓
+        </button>
+      )}
     </section>
   );
 }

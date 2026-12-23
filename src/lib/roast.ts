@@ -61,21 +61,21 @@ export type RoastBits = {
 };
 
 const ZH_TEMPLATES = [
-  "达里奥说虐待 Claude 违反条款。付费用户被永封、退款却没下文。我已敲了 {bonks} 下。{risk}{usd} #DeClaude #BoycottAnthropic {url}",
-  "@secfathy 说刚付完 Ultra、白名单刚过，不到 1 小时就永封，而且还拒退。这叫安全？{bonksLine} #DeClaude #BoycottAnthropic {url}",
-  "@errore0：12 月 10 日付钱，11 日封号，拒退之后 Anthropic 还去银行争那 $100。{usd} #DeClaude #BoycottAnthropic {url}",
-  "@DanielDumbrill：订阅刚付完就被停，未用完的订阅和额外 $200 API 余额都不退。{risk} #DeClaude #BoycottAnthropic {url}",
-  "#DeClaude 已经在 X 上烧起来了。@Polymarket 记下了抵制扩散，@thdxr 则喊公司把 Claude 下线。{risk} #BoycottAnthropic {url}",
-  "模拟退款转了人工，Fin 只回「对话已结束」。实退 $0.00。{bonksLine}继续抵制 Anthropic。 #DeClaude #BoycottAnthropic {url}",
+  "我支持暂停续费 Claude。平台决定终止原因，而原因会影响退款。请把规则、账单和复核入口写在一起。{usd} #DeClaude {url}",
+  "同一款模型，默认推理强度也会变。Claude Code 在 2026 年 4 月回滚了这次调整。希望每个任务都能查到当时的设置。#DeClaude {url}",
+  "训练用的书从哪来？读过 Bartz 案裁定，我想看到作者能逐本查询的数据来源记录。#DeClaude {url}",
+  "愿意参与模型改进，也应该能自己选数据保留多久。#DeClaude {url}",
+  "在 DeClaude 的模拟客服窗口，敲了 {bonks} 次，还是没等到人工。{risk} #DeClaude {url}",
+  "模拟退款转了人工，人工下班了。{bonksLine} #DeClaude {url}",
 ];
 
 const EN_TEMPLATES = [
-  "Dario says abusing Claude violates the terms. Paying users get banned and the refund never shows up. I have bonked {bonks} times. {risk}{usd} #DeClaude #BoycottAnthropic {url}",
-  "@secfathy paid for Ultra, got approved, then was permanently banned in under an hour — and refused a refund. Safety? {bonksLine} #DeClaude #BoycottAnthropic {url}",
-  "@errore0 paid Dec 10, got banned Dec 11, was refused a refund, and Anthropic still fought the bank over $100. {usd} #DeClaude #BoycottAnthropic {url}",
-  "@DanielDumbrill: subscription cancelled right after payment, unused plan and $200 in API credits not refunded. {risk} #DeClaude #BoycottAnthropic {url}",
-  "#DeClaude is moving across X. @Polymarket logged the boycott, and @thdxr told companies to get off Claude. {risk} #BoycottAnthropic {url}",
-  "I asked the parody desk for a refund. Fin closed the conversation. Refunded: $0.00. {bonksLine} Still boycotting Anthropic. #DeClaude #BoycottAnthropic {url}",
+  "I support pausing Claude renewals. The reason for termination can affect a refund. Show the rule, the calculation and the review process together. {usd}#DeClaude {url}",
+  "Claude Code reverted a default reasoning change in April 2026. I want a record of the settings used for each task. #DeClaude {url}",
+  "After reading the Bartz order, I want authors to be able to trace how each book got into a training library. #DeClaude {url}",
+  "Let people choose how long their data is kept separately from whether they help train a model. #DeClaude {url}",
+  "I knocked {bonks} times at DeClaude’s parody support desk. Still waiting for a human. {risk}#DeClaude {url}",
+  "I reached a human on the mock refund desk. They clocked out. {bonksLine}#DeClaude {url}",
 ];
 
 export function roastCount(lang: RoastLang) {
