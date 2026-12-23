@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { PaintedQuestions } from "./PaintedQuestions";
 import { usePaperMotion } from "./usePaperMotion";
 import { issues } from "@/lib/boycott";
 import { issuePath } from "@/lib/social-preview";
@@ -77,7 +78,10 @@ export function Charges() {
       <header className="charge-cover">
         <img src="/paint-mark.webp" alt="" width="250" height="250" />
         <h1 id="charge-title">
-          <em>{tr(zh ? "十问" : "Ten Questions")}</em>{" "}
+          <em>
+            {tr(zh ? "十问" : "Ten Questions")}
+            {zh && <PaintedQuestions traditional={locale === "zh-Hant"} />}
+          </em>{" "}
           <span>{tr(zh ? "Anthropic" : "for Anthropic")}</span>
         </h1>
         <p>{zh ? <>{tr("订阅 Claude，扣款倒是痛快。")}<br />{tr("这十个问题，敢不敢也痛快点回答？")}</> : tr("You’re quick to charge us for Claude. How about some straight answers?")}</p>

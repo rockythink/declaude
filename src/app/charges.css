@@ -13,7 +13,13 @@
 .charge-cover h1 span {display:block;font:700 clamp(51px,6.65vw,92px)/1.1 var(--font-editorial);letter-spacing:-.06em;margin-top:12px}
 .charge-cover h1:lang(en) {font:700 clamp(34px,4.6vw,64px)/1 var(--font-editorial);letter-spacing:-.065em}
 .charge-cover em {display:inline-block;position:relative;color:var(--paint);font-style:normal;transform:rotate(-4deg)}
-.charge-cover em::after {
+.charge-cover em:lang(zh) {width:2.12em;color:transparent}
+.painted-questions {position:absolute;inset:-.06em auto auto -.08em;width:2.24em;color:#dc1008;pointer-events:none}
+@media (forced-colors:active) {
+  .charge-cover em:lang(zh) {color:CanvasText}
+  .painted-questions {display:none}
+}
+.charge-cover em:not(:lang(zh))::after {
   content:"";position:absolute;left:0;bottom:-.1em;width:100%;height:.14em;
   background:currentColor;clip-path:polygon(1% 42%,14% 24%,60% 1%,100% 12%,95% 30%,100% 31%,92% 55%,36% 49%,0 95%,4% 65%);
 }
