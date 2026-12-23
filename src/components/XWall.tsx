@@ -12,6 +12,7 @@ export function XWall() {
   return (
     <section className="x-wall" aria-label={copy.xAria}>
       <h2>{copy.xTitle}</h2>
+      <p className="x-source">{copy.xSource}</p>
       <div className="x-grid">
         {FEATURED_POSTS.slice(0, limit).map((post) => (
           <article key={post.url} className="x-card">
