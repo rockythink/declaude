@@ -217,9 +217,25 @@ body { background: var(--beige); }
 
 main .x-wall { padding: 24px 0 0; margin: 0 0 42px; background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; }
 main .x-wall h2 {
-  margin: 0 0 16px;
+  margin: 0 0 8px;
   font: 750 clamp(23px, 3vw, 34px)/1.2 var(--font-editorial);
 }
+.x-wall .x-source { margin: 0 0 8px; color: var(--ink-soft); font-size: 13px; }
+.x-wall .x-count { margin: 0 0 14px; color: var(--ink-soft); font-size: 13px; }
+.x-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin: 0 0 16px; }
+.x-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.x-search { flex: 1 1 220px; }
+.x-search input {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: 9px;
+  background: #fffefa;
+  color: var(--ink);
+}
+.x-empty { margin: 8px 0 0; color: var(--ink-soft); }
+.x-more { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .x-wall .x-card { padding: 17px; border-radius: 4px; background: #fffcf4; }
 .x-wall .x-avatar { flex: 0 0 40px; }
 .x-wall .x-take { font-weight: 600; }
@@ -227,6 +243,8 @@ main .x-wall h2 {
 #report { scroll-margin-top: 20px; }
 
 @media (max-width: 740px) {
+  .x-toolbar { align-items: stretch; }
+  .x-search { flex-basis: 100%; }
   .page { width: calc(100% - 32px); }
   .brand-lockup { font-size: 23px; }
   .campaign-intro { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 24px 0 32px; }
