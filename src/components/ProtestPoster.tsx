@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { downloadCanvas } from "@/lib/share-card";
 import { useLang } from "./LangProvider";
 
-type Member = { username: string; joined: string };
+type Signature = { username: string; reason: string };
 
 async function loadArt(src: string) {
   const image = new Image();
@@ -13,7 +13,7 @@ async function loadArt(src: string) {
   return image;
 }
 
-function drawPoster(canvas: HTMLCanvasElement, member: Member, zh: boolean, logo: HTMLImageElement, wordmark: HTMLImageElement, art: HTMLImageElement) {
+function drawPoster(canvas: HTMLCanvasElement, signatureData: Signature, zh: boolean, logo: HTMLImageElement, wordmark: HTMLImageElement, art: HTMLImageElement) {
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("Canvas unavailable");
   ctx.fillStyle = "#faf8ef";
@@ -23,16 +23,16 @@ function drawPoster(canvas: HTMLCanvasElement, member: Member, zh: boolean, logo
   ctx.drawImage(wordmark, 165, 61, 352, 72);
   ctx.font = "bold 28px monospace";
   ctx.textAlign = "right";
-  ctx.fillText(zh ? "社区会员" : "MEMBER", 1010, 108);
+  ctx.fillText("#DeClaude", 1010, 108);
   ctx.fillRect(68, 184, 944, 3);
   ctx.globalCompositeOperation = "multiply";
   ctx.drawImage(art, 205, 212, 670, 670);
   ctx.globalCompositeOperation = "source-over";
   ctx.textAlign = "center";
   ctx.font = "800 68px system-ui";
-  ctx.fillText(zh ? "扣款成功，退款呢？" : "Paid in full. Refund?", 540, 990, 938);
+  ctx.fillText(zh ? "我选择暂停续费。" : "I QUIT CLAUDE.", 540, 990, 938);
   ctx.fillStyle = "#b03f22";
-  const signature = "@" + member.username;
+  const signature = signatureData.username ? "@" + signatureData.username : "#DeClaude";
   const size = Math.min(66, Math.floor(930 * 68 / ctx.measureText(signature).width));
   ctx.font = `700 ${size}px system-ui`;
   ctx.fillText(signature, 540, 1096, 938);
@@ -40,12 +40,13 @@ function drawPoster(canvas: HTMLCanvasElement, member: Member, zh: boolean, logo
   ctx.fillRect(68, 1170, 944, 3);
   ctx.font = "bold 29px monospace";
   ctx.textAlign = "left";
-  ctx.fillText((zh ? "加入于 " : "MEMBER SINCE ") + member.joined, 68, 1265);
+  ctx.fillText(signatureData.reason, 68, 1265, 690);
   ctx.textAlign = "right";
   ctx.fillText("declaude.wtf", 1010, 1265);
 }
 
-export function MemberPass({ username, joined }: Member) {
+export function ProtestPoster({ reason }: { reason: string }) {
+  const [username, setUsername] = useState("");
   const zh = useLang().lang === "zh";
   const dialog = useRef<HTMLDialogElement>(null);
   const poster = useRef<HTMLCanvasElement>(null);
@@ -57,14 +58,14 @@ export function MemberPass({ username, joined }: Member) {
     Promise.all([loadArt("/paint-mark.webp"), loadArt("/declaude.svg"), loadArt("/receipt.webp")])
       .then(([logo, wordmark, art]) => {
         if (cancelled || !poster.current) return;
-        drawPoster(poster.current, { username, joined }, zh, logo, wordmark, art);
+        drawPoster(poster.current, { username, reason }, zh, logo, wordmark, art);
         setState("ready");
       })
       .catch(() => { if (!cancelled) setState("failed"); });
     return () => { cancelled = true; };
-  }, [state, zh, username, joined]);
+  }, [state, zh, username, reason]);
 
-  const title = zh ? "我的会员海报" : "My member poster";
+  const title = zh ? "制作抗议海报" : "Make a protest poster";
   return (
     <>
       <button className="member-pass" type="button" aria-label={title} title={title} onClick={() => {
@@ -72,15 +73,18 @@ export function MemberPass({ username, joined }: Member) {
         dialog.current?.showModal();
       }}>
         <img src="/paint-mark.webp" alt="" width="23" height="23" />
-        <span>{username}</span>
-        <b>{zh ? "会员卡" : "Member"}</b>
+        <b>{title}</b>
       </button>
       <dialog ref={dialog} className="poster-dialog" aria-labelledby="poster-title" onClose={() => setState("idle")}>
         <header>
           <strong id="poster-title">{title}</strong>
           <button type="button" aria-label={zh ? "关闭" : "Close"} onClick={() => dialog.current?.close()}>×</button>
         </header>
-        <canvas ref={poster} width="1080" height="1350" hidden={state !== "ready"} aria-label={`${username} · ${joined}`} />
+        <input aria-label={zh ? "署名" : "Signature"} placeholder={zh ? "你的 X 用户名（可选）" : "X handle (optional)"} value={username} onChange={event => {
+          setUsername(event.target.value.replace(/[^a-zA-Z0-9_]/g, "").slice(0, 15));
+          setState("loading");
+        }} />
+        <canvas ref={poster} width="1080" height="1350" hidden={state !== "ready"} aria-label={`${username} · ${reason}`} />
         {state === "failed" ? (
           <button type="button" onClick={() => setState("loading")}>{zh ? "图片加载失败，重试" : "Image unavailable. Retry"}</button>
         ) : (

@@ -58,13 +58,13 @@ const articles = [
   },
 ] satisfies { title: string; byline: string; url: string; type: Record<Lang, string>; note: Record<Lang, string> }[];
 
-export function Editorial() {
+export function Editorial({ initialIssue }: { initialIssue?: string }) {
   const { lang } = useLang();
   const zh = lang === "zh";
 
   useEffect(() => {
     function revealIssue() {
-      const target = document.getElementById(location.hash.slice(1));
+      const target = document.getElementById(location.hash.slice(1) || initialIssue || "");
       if (target instanceof HTMLDetailsElement && target.classList.contains("issue-record")) {
         target.open = true;
         target.scrollIntoView();
@@ -73,7 +73,7 @@ export function Editorial() {
     revealIssue();
     window.addEventListener("hashchange", revealIssue);
     return () => window.removeEventListener("hashchange", revealIssue);
-  }, []);
+  }, [initialIssue]);
 
   return (
     <section className="editorial-page">
@@ -82,13 +82,13 @@ export function Editorial() {
         <p>{zh ? "DeClaude 编辑部 · 2026 年 12 月 23 日核对" : "DeClaude editorial · Sources checked December 23, 2026"}</p>
       </header>
       <article className="editorial-opinion">
-        <h2>{zh ? "我们的选择是暂停续费。" : "We’re calling for a pause on renewals."}</h2>
+        <h2>{zh ? "下一笔钱，我们先不付了。" : "You’re not getting our next payment."}</h2>
         <p>{zh
           ? "付费用户承担误判和产品变更的成本，创作者也承担作品被收集的后果。我们主张用停止续费表达反对。评判 Anthropic 是否值得重新付费，要看受影响的人能不能查清发生了什么、对决定提出异议，并在出错时得到补救。"
           : "Subscribers bear the cost of mistakes and product changes. Creators live with the consequences of how their work is collected. We’re asking subscribers to withhold renewal until the people affected can trace decisions, challenge them and get mistakes corrected."}</p>
         <p>{zh
-          ? "首页的 250 美元情节是讽刺。台账由用户自报，无法用来估算所有用户的退款成功率。以下判断依据公开条款、公司复盘和法院文件。"
-          : "The $250 scene is satire. Voluntary reports in our ledger cannot establish an overall refund rate. The case below rests on published terms, company reviews and court records."}</p>
+          ? "“罪状”是本站的批评用语，不代表司法认定。首页的 250 美元情节是讽刺。台账由用户自报，无法用来估算所有用户的退款成功率。以下判断依据公开条款、公司复盘和法院文件。"
+          : "“The Charges” expresses our editorial position, not a legal finding. The $250 scene is satire. Voluntary reports in our ledger cannot establish an overall refund rate. The case below rests on published terms, company reviews and court records."}</p>
       </article>
       <div className="issue-records">
         {issues.map((issue) => {
@@ -105,14 +105,15 @@ export function Editorial() {
               </div>
               <h3>{zh ? "本站评论" : "Our view"}</h3>
               <p>{item.view}</p>
+              <a href={`/#join-${issue.id}`}>{zh ? "用这条写抵制宣言" : "Write a protest about this"} ↗</a>
             </details>
           );
         })}
       </div>
       <p className="editorial-close">{zh
-        ? "什么会让我们重新考虑？能复核的退款决定、可追溯的产品设置、创作者可查询的作品来源，以及可以单独选择的训练数据留存期。我们也欢迎把成功退款和申诉改判记入台账。"
-        : "What would change our minds? Reviewable refund decisions, traceable product settings, a way for authors to check sources, and separate retention choices. Successful refunds and overturned decisions belong in the ledger too."}{" "}
-        <a href="/refunds/new">{zh ? "登记经历" : "File a report"} ↗</a>
+        ? "什么会让我们重新考虑？能复核的退款决定、可追溯的产品设置、创作者可查询的作品来源，以及可以单独选择的训练数据留存期。我们也欢迎把成功退款和申诉改判发到 𝕏 并带上 #DeClaude。"
+        : "What would change our minds? Reviewable refund decisions, traceable product settings, a way for authors to check sources, and separate retention choices. Successful refunds and overturned decisions are welcome on #DeClaude too."}{" "}
+        <a href="/#join">{zh ? "在 𝕏 发声" : "Post on X"} ↗</a>
       </p>
       <h2 id="sources" tabIndex={-1} className="reading-list-heading">{zh ? "推荐阅读与原始文件" : "Recommended reading and primary sources"}</h2>
       <ul className="editorial-list">

@@ -1,7 +1,6 @@
 import { JsonLd } from "@/components/JsonLd";
 import { notFound } from "next/navigation";
 import { RefundDetail } from "@/components/RefundViews";
-import { getCurrentUser } from "@/lib/auth";
 import { refundKinds, refundStatuses } from "@/lib/refund-ledger";
 import { getRefund } from "@/lib/refunds";
 import { absoluteUrl, getRequestLang, pageMetadata } from "@/lib/seo";
@@ -37,9 +36,8 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
 export default async function RefundDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const user = await getCurrentUser();
   const lang = await getRequestLang();
-  const record = await getRefund(id, user?.id ?? null);
+  const record = await getRefund(id, null);
   if (!record) notFound();
   const { refund, entries } = record;
   return (

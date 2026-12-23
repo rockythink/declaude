@@ -68,7 +68,7 @@ export function DefectionPoll({ initial, home = false }: { initial: PollBoard; h
       <div className="roast-head">
         <h2>{title}</h2>
         <p>{home ? (zh ? "投给你的首选。已经换过工具？来聊聊哪一步最麻烦。" : "Vote for your first choice. Already switched? Tell us what was hardest to move.") : copy.pollLead}</p>
-        {home && <a href="#wall">{zh ? "分享换工具的经历" : "Share your experience"} ↗</a>}
+        {home && <a href="#join">{zh ? "分享换工具的经历" : "Share your experience"} ↗</a>}
       </div>
       <div>
         <ul className="poll-list">

@@ -1,21 +1,19 @@
-import { AuthForm } from "@/components/AuthForm";
+import { redirect } from "next/navigation";
 import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata() {
   return pageMetadata({
     path: "/login",
-    title: { zh: "登录", en: "Log in" },
+    title: { zh: "前往 𝕏", en: "Continue on X" },
     description: {
-      zh: "登录 DeClaude 后可以继续发帖、接话和登记退款经历。",
-      en: "Log in to DeClaude to post, reply and file a refund report.",
+      zh: "DeClaude 不再提供站内登录。请到 𝕏 参与讨论。",
+      en: "DeClaude no longer offers on-site login. Continue the discussion on X.",
     },
     index: false,
     follow: false,
   });
 }
 
-export default async function LoginPage({ searchParams }: {
-  searchParams: Promise<{ next?: string | string[] }>;
-}) {
-  return <AuthForm mode="login" returnToRefund={(await searchParams).next === "refund"} />;
+export default function LegacyPage() {
+  redirect("/#join");
 }

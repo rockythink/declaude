@@ -1,21 +1,19 @@
-import { NewRefund } from "@/components/RefundViews";
-import { getCurrentUser } from "@/lib/auth";
+import { redirect } from "next/navigation";
 import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata() {
   return pageMetadata({
     path: "/refunds/new",
-    title: { zh: "登记退款经历", en: "File a refund report" },
+    title: { zh: "前往 𝕏", en: "Continue on X" },
     description: {
-      zh: "登录后登记一笔 Claude 退款争议。请勿填写邮箱、订单号或其他个人信息。",
-      en: "Sign in to file a Claude refund dispute. Leave out email addresses, order numbers and other personal information.",
+      zh: "退款台账现为只读存档。请到 𝕏 分享经历。",
+      en: "The refund ledger is now a read-only archive. Share your experience on X.",
     },
     index: false,
     follow: false,
   });
 }
 
-export default async function NewRefundPage() {
-  const user = await getCurrentUser();
-  return <NewRefund username={user?.username ?? null} />;
+export default function LegacyPage() {
+  redirect("/#join");
 }

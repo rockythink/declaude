@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { xIntent } from "@/lib/x-share";
 import { t } from "@/lib/copy";
 import { FEATURED_POSTS, type FeaturedPost } from "@/lib/x-posts";
 import { useLang } from "./LangProvider";
@@ -125,6 +126,7 @@ export function XWall() {
               <a href={post.url} target="_blank" rel="noopener noreferrer">
                 {copy.openPost}
               </a>
+              {" "}<a href={xIntent("", post.url)} target="_blank" rel="noopener noreferrer">{lang === "zh" ? "带 #DeClaude 分享" : "Share with #DeClaude"} ↗</a>
             </article>
           ))}
         </div>

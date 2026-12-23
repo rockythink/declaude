@@ -1,14 +1,27 @@
 import { headers } from "next/headers";
+import { issues } from "@/lib/boycott";
 import { isRefundKind, isRefundStatus } from "@/lib/refund-ledger";
 import { absoluteUrl, getRequestLang } from "@/lib/seo";
 
 function canonicalPath(pathname: string, search: string) {
-  if (pathname !== "/refunds") return pathname || "/";
   const params = new URLSearchParams(search.startsWith("?") ? search.slice(1) : search);
-  const page = Number(params.get("page"));
-  const filtered = isRefundKind(params.get("kind")) || isRefundStatus(params.get("status"));
-  if (!filtered && Number.isSafeInteger(page) && page > 1) return `/refunds?page=${page}`;
-  return "/refunds";
+  if (pathname === "/refunds") {
+    const page = Number(params.get("page"));
+    const filtered = isRefundKind(params.get("kind")) || isRefundStatus(params.get("status"));
+    if (!filtered && Number.isSafeInteger(page) && page > 1) return `/refunds?page=${page}`;
+    return "/refunds";
+  }
+  if (pathname === "/archive") {
+    const page = Number(params.get("page"));
+    if (Number.isSafeInteger(page) && page > 1) return `/archive?page=${page}`;
+    return "/archive";
+  }
+  if (pathname === "/reading") {
+    const issue = params.get("issue");
+    if (issue && issues.some((item) => item.id === issue)) return `/reading?issue=${issue}`;
+    return "/reading";
+  }
+  return pathname || "/";
 }
 
 export async function SeoHead() {

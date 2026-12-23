@@ -1,27 +1,12 @@
 "use client";
 
-import { MemberPass } from "./MemberPass";
 import Link from "next/link";
 import { t } from "@/lib/copy";
 import { useLang } from "./LangProvider";
 
-type Props = {
-  member: { username: string; joined: string } | null;
-};
-
-export function SiteHeader({ member }: Props) {
+export function SiteHeader() {
   const { lang, setLang } = useLang();
   const copy = t(lang);
-
-  async function logout() {
-    await fetch("/api/auth/logout", {
-      method: "POST",
-      credentials: "same-origin",
-      headers: { "content-type": "application/json" },
-      body: "{}",
-    });
-    window.location.assign("/");
-  }
 
   return (
     <header className="masthead">
@@ -39,21 +24,7 @@ export function SiteHeader({ member }: Props) {
           >
             {lang === "zh" ? "中 / EN" : "EN / 中"}
           </button>
-          {member ? (
-            <>
-              <MemberPass {...member} />
-              <button type="button" className="text-btn" onClick={logout}>
-                {copy.logout}
-              </button>
-            </>
-          ) : (
-            <>
-              <Link href="/login">{lang === "zh" ? "登录" : "Log in"}</Link>
-              <Link href="/register" className="nav-cta">
-                {lang === "zh" ? "注册" : "Sign up"}
-              </Link>
-            </>
-          )}
+          <Link href="/#join" className="nav-cta">{lang === "zh" ? "在 𝕏 发声" : "Post on 𝕏"}</Link>
         </div>
       </div>
 

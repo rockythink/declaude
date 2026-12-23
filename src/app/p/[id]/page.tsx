@@ -1,7 +1,6 @@
 import { JsonLd } from "@/components/JsonLd";
 import { notFound } from "next/navigation";
 import { PostThread } from "@/components/PostThread";
-import { getCurrentUser } from "@/lib/auth";
 import { getPost, listReplies } from "@/lib/posts";
 import { absoluteUrl, getRequestLang, pageMetadata } from "@/lib/seo";
 
@@ -29,8 +28,8 @@ export async function generateMetadata({ params }: Props) {
     path: `/p/${id}`,
     title: excerpt,
     description: {
-      zh: `${post.author} 在 DeClaude 吐槽墙发布：${post.body.replace(/\s+/g, " ").slice(0, 140)}`,
-      en: `${post.author} posted on the DeClaude wall: ${post.body.replace(/\s+/g, " ").slice(0, 140)}`,
+      zh: `${post.author} 在 DeClaude 旧帖存档中的记录：${post.body.replace(/\s+/g, " ").slice(0, 140)}`,
+      en: `${post.author} in the DeClaude past-posts archive: ${post.body.replace(/\s+/g, " ").slice(0, 140)}`,
     },
     type: "article",
   });
@@ -38,11 +37,10 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function PostPage({ params }: Props) {
   const { id } = await params;
-  const user = await getCurrentUser();
   const lang = await getRequestLang();
-  const post = await getPost(id, user?.id ?? null);
+  const post = await getPost(id, null);
   if (!post) notFound();
-  const replies = await listReplies(id, user?.id ?? null);
+  const replies = await listReplies(id, null);
   return (
     <>
       <JsonLd
@@ -58,7 +56,7 @@ export default async function PostPage({ params }: Props) {
           commentCount: replies.length,
         }}
       />
-      <PostThread loggedIn={Boolean(user)} initialPost={post} initialReplies={replies} />
+      <PostThread initialPost={post} initialReplies={replies} />
     </>
   );
 }

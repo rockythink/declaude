@@ -1,10 +1,12 @@
 "use client";
 
+import { XCampaign } from "./XCampaign";
 import { HomeVoices, RefundLetter } from "./HomeVoices";
 import Link from "next/link";
 import { useRef, type ReactNode } from "react";
 import { issues } from "@/lib/boycott";
 import type { RefundCase } from "@/lib/refund-ledger";
+import { xIntent } from "@/lib/x-share";
 import { shareUrl } from "@/lib/social-preview";
 import { useSiteUrl } from "@/lib/use-site-url";
 import { useLang } from "./LangProvider";
@@ -22,7 +24,7 @@ export function HomeStories({ refunds, poll, children }: {
   const site = useSiteUrl();
   const lastPrint = useRef<InkPoint[]>([]);
   const share = new URLSearchParams({
-    text: zh ? "扣款成功，退款呢？ #DeClaude" : "Paid. Now where’s my refund? #DeClaude",
+    text: zh ? "Anthropic，封号你说了算，剩下的钱也你说了算？ #DeClaude" : "Anthropic, you decide who gets cut off. You decide who gets a refund too? #DeClaude",
     url: shareUrl(site, lang),
   });
 
@@ -31,8 +33,8 @@ export function HomeStories({ refunds, poll, children }: {
       <section className="charges" aria-labelledby="charge-title">
         <h1 id="charge-title">Anthropic &amp; Claude <em>{zh ? "罪状清单" : "The Charges"}</em></h1>
         <p>{zh
-          ? "我们为什么暂停续费？逐条查看公开记录、公司回应与本站评论。以下是编辑部的批评，不能视为司法认定。"
-          : "Why pause renewals? Open each item for the record, the company’s response and our view. These are editorial criticisms, not legal findings."}</p>
+          ? "Anthropic，收钱的时候你倒是痛快。这十个问题，敢不敢也痛快点回答？"
+          : "Anthropic, you’re quick to take our money. How about some straight answers?"}</p>
         <ol className="issue-links">
           {issues.map((issue, index) => (
             <li key={issue.id}>
@@ -41,13 +43,35 @@ export function HomeStories({ refunds, poll, children }: {
                 <strong>{issue[lang].title}</strong>
                 <small>{issue[lang].brief}</small>
               </a>
+              <a className="charge-share" target="_blank" rel="noopener noreferrer" href={xIntent(`Anthropic, ${issue[lang].title}`, `https://declaude.wtf/reading?issue=${issue.id}&lang=${lang}#${issue.id}`)} aria-label={zh ? `在 X 发声 · ${issue[lang].title}` : `Post on X · ${issue[lang].title}`}>𝕏</a>
             </li>
           ))}
         </ol>
         <div className="feature-links">
-          <Link href="/reading#accountability">{zh ? "读完整立场" : "Read our case"} ↗</Link>
+          <a href="#join">{zh ? "写我的抵制宣言" : "Write my protest"} ↓</a>
+          <Link href="/reading#accountability">{zh ? "凭什么这么说？看证据" : "Show me the evidence"} ↗</Link>
           <a href="#refund-game">{zh ? "体验模拟退款" : "Try the refund simulator"} ↓</a>
         </div>
+      </section>
+
+      <XCampaign />
+      <HomeVoices />
+
+      <section className="spread" id="refund-cases" tabIndex={-1}>
+        <div className="feature-text">
+          <h2>{zh ? "钱退了吗？" : <>Did they<br />get it back?</>}</h2>
+          <p>{zh ? "一条吐槽往往停在最生气的那天。我们还想知道，后来客服回了吗，钱到账了吗？" : "Most posts end on the angriest day. We follow what happened next, from the first reply to the last dollar."}</p>
+          {refunds.length > 0 && <RefundRows rows={refunds} />}
+          <div className="feature-actions">
+            <Link className="primary" href="/refunds">{zh ? "查看退款台账" : "View reports"} ↗</Link>
+            <Link href="#join">{zh ? "在 𝕏 分享经历" : "Post on 𝕏"}</Link>
+          </div>
+          <div className="feature-links">
+            <a href="#wall">{zh ? "看 𝕏 精选" : "See X highlights"} ↗</a>
+          </div>
+          <RefundLetter />
+        </div>
+        <InkArt art="ledger" lastPrint={lastPrint} />
       </section>
 
       <section className="spread" data-scene="live" id="refund-game">
@@ -61,31 +85,12 @@ export function HomeStories({ refunds, poll, children }: {
         <InkArt art="receipt" lastPrint={lastPrint} />
       </section>
 
-      <HomeVoices />
-
-      <section className="spread" id="refund-cases" tabIndex={-1}>
-        <div className="feature-text">
-          <h2>{zh ? "钱退了吗？" : <>Did they<br />get it back?</>}</h2>
-          <p>{zh ? "一条吐槽往往停在最生气的那天。我们还想知道，后来客服回了吗，钱到账了吗？" : "Most posts end on the angriest day. We follow what happened next, from the first reply to the last dollar."}</p>
-          {refunds.length > 0 && <RefundRows rows={refunds} />}
-          <div className="feature-actions">
-            <Link className="primary" href="/refunds">{zh ? "查看退款台账" : "View reports"} ↗</Link>
-            <Link href="/refunds/new">{zh ? "记录我的经历" : "Share my story"}</Link>
-          </div>
-          <div className="feature-links">
-            <a href="#wall">{zh ? "去吐槽墙聊聊" : "Join the conversation"} ↗</a>
-          </div>
-          <RefundLetter />
-        </div>
-        <InkArt art="ledger" lastPrint={lastPrint} />
-      </section>
-
       <section className="spread" id="after-the-joke" tabIndex={-1}>
         <div className="feature-text">
           <h2>{zh ? <>为什么抵制<br />Claude？</> : <>Why boycott<br />Claude?</>}</h2>
           <p>{zh
-            ? "我们主张暂停续费。平台能决定谁可以使用服务、哪些数据能拿去训练、谁能拿回钱。受影响的人也应该能查到依据、提出异议、得到补救。"
-            : "We’re calling for a pause on renewals. Anthropic decides who gets access, what goes into training and who gets a refund. People affected deserve an explanation, a way to challenge decisions and a remedy."}</p>
+            ? "封号你来判，退款你来算，连我们写的代码算不算跟你抢生意，也要猜你的意思。那下一笔钱付不付，总该我们说了算。先停续费。"
+            : "You decide who gets cut off. You decide who gets a refund. We still get to decide who gets our next payment. Pause your renewal."}</p>
           <div className="feature-actions">
             <Link className="primary" href="/reading#accountability">{zh ? "读完整立场" : "Read our case"} ↗</Link>
             <Link href="/reading#sources">{zh ? "推荐阅读" : "Further reading"}</Link>

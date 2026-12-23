@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { xIntent } from "@/lib/x-share";
 import { t } from "@/lib/copy";
 import { downloadCanvas, drawShareCard } from "@/lib/share-card";
 import { useLang } from "./LangProvider";
@@ -41,7 +42,7 @@ const KINDS: { kind: TargetKind; gold?: boolean }[] = [
 const LIFE_MS = 3400;
 const GOLD_LIFE_MS = 4600;
 
-export function VentGame({ loggedIn }: { loggedIn: boolean }) {
+export function VentGame() {
   const { lang } = useLang();
   const copy = t(lang);
   const [phase, setPhase] = useState<"idle" | "play" | "done">("idle");
@@ -54,7 +55,6 @@ export function VentGame({ loggedIn }: { loggedIn: boolean }) {
   const [floaters, setFloaters] = useState<Floater[]>([]);
   const [bursts, setBursts] = useState<Burst[]>([]);
   const [shake, setShake] = useState(false);
-  const [share, setShare] = useState("");
   const audio = useRef<AudioContext | null>(null);
   const nextId = useRef(1);
   const comboTimer = useRef<number | null>(null);
@@ -111,7 +111,6 @@ export function VentGame({ loggedIn }: { loggedIn: boolean }) {
     setScore(0);
     setHits(0);
     setCombo(1);
-    setShare("");
     setFloaters([]);
     setBursts([]);
     const first = makeTarget(nextId.current++);
@@ -207,24 +206,6 @@ export function VentGame({ loggedIn }: { loggedIn: boolean }) {
     downloadCanvas(canvas, "boycott-game-score.png");
   }
 
-  async function postScore() {
-    setShare(copy.gamePosting);
-    const res = await fetch("/api/posts", {
-      method: "POST",
-      credentials: "same-origin",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        body:
-          lang === "zh"
-            ? `泄愤小游戏战绩：虚拟追回 $${recovered}，暴击拒退官话 ${hits} 次。称号：${title}`
-            : `Vent game score: virtual refund $${recovered}, ${hits} refusal stamps smashed. Title: ${title}`,
-        tag: "纯粹泄愤",
-      }),
-    });
-    const data = (await res.json()) as { error?: string };
-    setShare(res.ok ? copy.gamePosted : (data.error ?? copy.gamePostFail));
-  }
-
   return (
     <section id="game" tabIndex={-1} className="vent-game" aria-label={copy.gameAria}>
       <div className="game-head">
@@ -310,18 +291,13 @@ export function VentGame({ loggedIn }: { loggedIn: boolean }) {
               <button type="button" className="btn ghost" onClick={saveScore}>
                 {copy.gameSave}
               </button>
-              {loggedIn ? (
-                <button type="button" className="btn ghost" onClick={() => void postScore()}>
-                  {copy.gamePost}
-                </button>
-              ) : (
-                <a className="btn ghost" href="/login">
-                  {copy.gameLogin}
-                </a>
-              )}
+              <a className="btn ghost" target="_blank" rel="noopener noreferrer" href={xIntent(lang === "zh"
+                ? `模拟退款战绩：虚拟追回 $${recovered}，打碎了 ${hits} 枚拒退章。`
+                : `Mock refund game: recovered $${recovered} in virtual cash and smashed ${hits} denial stamps.`, "https://declaude.wtf/#roast/game")}>
+                {lang === "zh" ? "战绩发到 𝕏" : "Share score on 𝕏"}
+              </a>
             </>
           ) : null}
-          {share ? <p>{share}</p> : null}
         </div>
       ) : null}
     </section>

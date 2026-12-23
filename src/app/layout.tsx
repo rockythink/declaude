@@ -6,7 +6,6 @@ import { SeoHead } from "@/components/SeoHead";
 import { LangProvider } from "@/components/LangProvider";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { getCurrentUser } from "@/lib/auth";
 import { GITHUB_URL, SITE_NAME } from "@/lib/constants";
 import {
   HOME_DESCRIPTION,
@@ -17,6 +16,7 @@ import {
 } from "@/lib/seo";
 import "./globals.css";
 import "./edition.css";
+import "./campaign.css";
 
 export const dynamic = "force-dynamic";
 
@@ -47,7 +47,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [user, request] = await Promise.all([getCurrentUser(), headers()]);
+  const request = await headers();
   const lang = request.get("x-declaude-lang") === "zh" ? "zh" : "en";
   return (
     <html lang={lang}>
@@ -72,7 +72,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         />
         <LangProvider initialLang={lang}>
           <div className="page">
-            <SiteHeader member={user && { username: user.username, joined: user.joined }} />
+            <SiteHeader />
             <main>{children}</main>
             <SiteFooter />
           </div>
