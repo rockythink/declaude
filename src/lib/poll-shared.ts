@@ -1,5 +1,19 @@
-export const POLL_CHOICES = ["codex", "grok", "cursor", "gemini", "deepseek", "local"] as const;
-export type PollChoice = (typeof POLL_CHOICES)[number];
+export const POLL_LABELS = {
+  chatgpt: "ChatGPT",
+  codex: "Codex",
+  gemini: "Gemini",
+  grok: "Grok",
+  cursor: "Cursor",
+  deepseek: "DeepSeek",
+  qwen: "Qwen",
+  kimi: "Kimi",
+  glm: "GLM",
+  minimax: "MiniMax",
+  mistral: "Mistral",
+  llama: "Llama",
+} as const;
+export type PollChoice = keyof typeof POLL_LABELS;
+export const POLL_CHOICES = Object.keys(POLL_LABELS) as PollChoice[];
 
 export type PollBoard = {
   total: number;

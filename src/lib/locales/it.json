@@ -95,7 +95,6 @@
   "Claw back $250": "Claw indietro $250",
   "Clear filters": "Cancella filtri",
   "Close": "Chiudere",
-  "Codex / ChatGPT": "Codice / ChatGPT",
   "Community charts": "Carte comunitarie",
   "Community rules": "Regole comunitarie",
   "Company policy": "Politica aziendale",
@@ -133,7 +132,6 @@
   "DeClaude · A mock receipt stamped DENIED": "DeClaude · Una ricevuta di mock timbrata DENIED",
   "DeClaude · banned, no refund": "DeClaude · vietato, nessun rimborso",
   "Decided after careful safety review": "Deciso dopo un'attenta revisione di sicurezza",
-  "DeepSeek / other CN models": "DeepSeek / altri modelli CN",
   "Defection poll: where did the Claude money go?": "Bando di disdetta: dove sono finiti i soldi di Claude?",
   "Defection recorded": "Defezione registrata",
   "Defense agreement announcement": "Annuncio d'accordo di difesa",
@@ -228,7 +226,6 @@
   "Load more": "Caricare più",
   "Load post from 𝕏": "Post del carico da X",
   "Loading posts…": "Caricamento in corso...",
-  "Local open models": "Modelli aperti locali",
   "Log in to post": "Accedi per postare",
   "Machine translation": "Traduzione automatica",
   "Major Outage (missing 365+ days)": "Maggiore Outage (mancante 365+ giorni)",
@@ -273,7 +270,6 @@
   "Not requested": "Non richiesto",
   "On July 14, 2025, Anthropic announced a two-year prototype agreement with the US Department of Defense to explore national security uses. The ceiling does not tell us how much was paid.": "Il 14 luglio 2025, Anthropic annunciò un contratto di prototipo biennale con il Dipartimento della Difesa degli Stati Uniti per esplorare gli usi nazionali di sicurezza. Il soffitto non ci dice quanto è stato pagato.",
   "On military use, are we supposed to take your word for it?": "Chi controlla i limiti dell’uso militare?",
-  "One vote. The board starts with display votes, then real votes add on.": "Un voto. Il consiglio inizia con i voti del display, poi i voti reali aggiungono.",
   "Open another ticket": "Aprire un altro biglietto",
   "Open post": "Posto aperto",
   "Operational": "Operazione",
@@ -543,5 +539,6 @@
   "← Back to the wall": "← Torna al muro",
   "← Past posts": "← Messaggi passati",
   "← Previous": "← Precedente",
-  "← Refund ledger": "← Rimborso del registro"
+  "← Refund ledger": "← Rimborso del registro",
+  "Pick one. Each option is counted separately.": "Scegli un’opzione. I voti vengono conteggiati separatamente."
 }

@@ -91,7 +91,6 @@
   "Claw back $250": "Vuốt trả lại 250 đô.",
   "Clear filters": "Xoá bộ lọc",
   "Close": "Đóng",
-  "Codex / ChatGPT": "Cổ bản / ChatGPT",
   "Comic": "Truyện tranh",
   "Community charts": "Sơ đồ cộng đồng",
   "Community rules": "Quy tắc cộng đồng",
@@ -128,7 +127,6 @@
   "DeClaude · A mock receipt stamped DENIED": "DeClaude # Một hóa đơn giả mạo được đóng dấu kháng cáo tố kháng cáo",
   "DeClaude · banned, no refund": "DeClaude· bị cấm, không trả lại",
   "Decided after careful safety review": "Quyết định sau khi xem xét cẩn thận an toàn",
-  "DeepSeek / other CN models": "DeepSek / các mô hình CN khác",
   "Defection poll: where did the Claude money go?": "Thăm dò ý kiến: Tiền Claude đâu rồi?",
   "Defection recorded": "Bị cáo được ghi nhận",
   "Defense agreement announcement": "Thông báo thỏa thuận quốc phòng",
@@ -219,7 +217,6 @@
   "Load more": "Tải thêm",
   "Load post from 𝕏": "Tải bài từ X",
   "Loading posts…": "Đang tải bài...",
-  "Local open models": "Mô hình mở cục bộ",
   "Log in to post": "Đăng nhập vào bài",
   "Machine translation": "Bản dịch máy",
   "Major Outage (missing 365+ days)": "Giải thoát đa số ( mất 365 ngày+)",
@@ -267,7 +264,6 @@
   "Not requested": "Chưa yêu cầu",
   "Noto Sans CJK SC": "Không có SC CJK",
   "On military use, are we supposed to take your word for it?": "Ai giám sát giới hạn sử dụng quân sự?",
-  "One vote. The board starts with display votes, then real votes add on.": "Một phiếu bầu. Ban giám đốc bắt đầu với việc biểu quyết, sau đó tăng phiếu bầu.",
   "Open another ticket": "Mở một vé khác",
   "Open post": "Mở bài",
   "Operational": "Hoạt động",
@@ -530,5 +526,6 @@
   "← Back to the wall": "▪ Trở lại tường thành",
   "← Past posts": "_Các bài trước",
   "← Previous": "▪ Lùi",
-  "← Refund ledger": "Sổ cái _Rund"
+  "← Refund ledger": "Sổ cái _Rund",
+  "Pick one. Each option is counted separately.": "Chọn một phương án. Phiếu cho từng phương án được tính riêng."
 }

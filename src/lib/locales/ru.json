@@ -104,7 +104,6 @@
   "Claw back $250": "Коготь вернул 250 долларов",
   "Clear filters": "Чистые фильтры",
   "Close": "Закрыть",
-  "Codex / ChatGPT": "Кодекс / ChatGPT",
   "Combo": "Комбинация",
   "Comic": "комикс",
   "Community charts": "Графики сообщества",
@@ -144,7 +143,6 @@
   "DeClaude · A mock receipt stamped DENIED": "DeClaude · Имитация квитанции с печатью DENIED",
   "DeClaude · banned, no refund": "DeClaude · Запрещено, возврат невозможен",
   "Decided after careful safety review": "Решено после тщательного анализа безопасности",
-  "DeepSeek / other CN models": "DeepSeek / другие модели CN",
   "Defection recorded": "Зафиксированный дефект",
   "Defense agreement announcement": "Объявление оборонного соглашения",
   "Delete": "Исключить",
@@ -237,7 +235,6 @@
   "Load more": "Загрузить больше",
   "Load post from 𝕏": "Загрузочный пост от X",
   "Loading posts…": "Загрузка постов...",
-  "Local open models": "Открытые локальные модели",
   "Log in to post": "Войти в Post",
   "Machine translation": "Машинный перевод",
   "Major Outage (missing 365+ days)": "Серьезные сбои (пропущено 365+ дней)",
@@ -286,7 +283,6 @@
   "Noto Sans CJK SC": "Компания Noto Sans CJK",
   "On July 14, 2025, Anthropic announced a two-year prototype agreement with the US Department of Defense to explore national security uses. The ceiling does not tell us how much was paid.": "14 июля 2025 года Anthropic объявила о двухлетнем прототипе соглашения с Министерством обороны США для изучения использования национальной безопасности. Потолок не говорит нам, сколько было выплачено.",
   "On military use, are we supposed to take your word for it?": "Кто следит за ограничениями военного применения?",
-  "One vote. The board starts with display votes, then real votes add on.": "Один голос. Совет начинается с показа голосов, затем добавляются реальные голоса.",
   "Open another ticket": "Открыть еще один билет",
   "Open post": "Открытый пост",
   "Operational": "оперативный",
@@ -554,5 +550,6 @@
   "← Back to the wall": "← Назад к стене",
   "← Past posts": "← Прошлые посты",
   "← Previous": "← Предыдущий",
-  "← Refund ledger": "← Рефинансирование реестра"
+  "← Refund ledger": "← Рефинансирование реестра",
+  "Pick one. Each option is counted separately.": "Выберите один вариант. Голоса за каждый вариант считаются отдельно."
 }

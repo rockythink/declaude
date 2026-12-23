@@ -19,7 +19,7 @@
 - Anthropic 封号结业证书：填写昵称、被吞金额、订阅档位和荒诞罪名，预览并下载 PNG，也可复制文案或发到 X。
 - 仿官方 Status Page：扣款和封号显示正常，人工客服与退款显示停摆，并配 30 天状态竖条。
 - 游乐场中的 Fin 退款专员：纯前端官话秒回，聊几轮后自动关单，可重新开单或导出吵架截图。
-- 叛逃投票：Codex / ChatGPT、Grok、Cursor、Gemini、DeepSeek / 国产模型、本地开源模型。新投票会持久化累加，并按人均 $50/月估算本页帮 Anthropic 省下的钱。
+- 叛逃投票：ChatGPT、Codex、Gemini、Grok、Cursor、DeepSeek、Qwen、Kimi、GLM、MiniMax、Mistral、Llama。独立选项从零计票，旧分组数据单独保留。新投票会持久化累加，并按人均 $50/月估算本页帮 Anthropic 省下的钱。
 - 支持 19 种界面语言。优先使用链接中的 `?lang=ja` 等语言参数，其次是手动选择，再按浏览器提供的 `Accept-Language` 匹配，最后回退至英文。选择「跟随系统」可清除手动偏好。X 分享图保留中英文两版。反代部署可用 `SITE_URL` 指定公开站点地址。
 - 语言列表见 `src/lib/lang.ts`，静态译文见 `src/lib/locales`。部分译文由 Argos Translate 的 OPUS-MT 模型辅助生成（Jörg Tiedemann、Santhosh Thottingal，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)），繁体中文使用 OpenCC 辅助转换。未翻译内容沿用源语言，用户原帖保留原文。运行时无需翻译服务。启动后用 `python3 scripts/check-locales.py http://localhost:3271` 检查语言协商。
 - 无需站内账号。用 #DeClaude 在 X 发帖，提交公开链接，生成个人海报。旧帖和回复保留在 /archive。见 [Grok 每日收录与复核接口](docs/x-import.md)。

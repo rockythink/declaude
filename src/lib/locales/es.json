@@ -124,7 +124,6 @@
   "DeClaude · A mock receipt stamped DENIED": "DeClaude · Un recibo de mock estampado",
   "DeClaude · banned, no refund": "DeClaude · prohibido, sin reembolso",
   "Decided after careful safety review": "Decidido después de una cuidadosa revisión de seguridad",
-  "DeepSeek / other CN models": "DeepSeek / otros modelos de CN",
   "Defection poll: where did the Claude money go?": "Encuesta de deserción: ¿dónde fue el dinero de Claude?",
   "Defection recorded": "Defecto registrado",
   "Defense agreement announcement": "Anuncio del acuerdo de defensa",
@@ -212,7 +211,6 @@
   "Load more": "Carga más",
   "Load post from 𝕏": "Carga de correo de X",
   "Loading posts…": "Cargando publicaciones...",
-  "Local open models": "Modelos abiertos locales",
   "Log in to post": "Inicie sesión para publicar",
   "Machine translation": "Traducción automática",
   "Major Outage (missing 365+ days)": "Mayores desembolsos (de los 365 días)",
@@ -255,7 +253,6 @@
   "Not requested": "No solicitado",
   "On July 14, 2025, Anthropic announced a two-year prototype agreement with the US Department of Defense to explore national security uses. The ceiling does not tell us how much was paid.": "El 14 de julio de 2025, Anthropic anunció un acuerdo prototipo de dos años con el Departamento de Defensa de los Estados Unidos para explorar usos de seguridad nacional. El techo no nos dice cuánto se pagó.",
   "On military use, are we supposed to take your word for it?": "¿Quién vigila los límites del uso militar?",
-  "One vote. The board starts with display votes, then real votes add on.": "Un voto. La junta comienza con votos de pantalla, luego los votos reales agregan.",
   "Open another ticket": "Abre otro billete",
   "Open post": "Entrada abierta",
   "Operational": "Operaciones operacionales",
@@ -519,5 +516,6 @@
   "← Back to the wall": "← Volver a la pared",
   "← Past posts": "← Puestos anteriores",
   "← Previous": "← Anterior",
-  "← Refund ledger": "← Ligero de reembolso"
+  "← Refund ledger": "← Ligero de reembolso",
+  "Pick one. Each option is counted separately.": "Elige una opción. Los votos se cuentan por separado."
 }

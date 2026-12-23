@@ -9,6 +9,12 @@ export const languages = {
   vi: "Tiếng Việt", th: "ไทย",
 } as const;
 export type Locale = keyof typeof languages;
+// Representative flags accompany native language names, never used for negotiation.
+export const localeFlags: Record<Locale, string> = {
+  en: "us", zh: "cn", "zh-Hant": "tw", ja: "jp", ko: "kr", es: "es", fr: "fr",
+  de: "de", pt: "pt", it: "it", nl: "nl", pl: "pl", ru: "ru", tr: "tr",
+  ar: "sa", hi: "in", id: "id", vi: "vn", th: "th",
+};
 export type Messages = Record<string, string>;
 export type Translate = (text: string) => string;
 

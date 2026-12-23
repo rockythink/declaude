@@ -89,7 +89,6 @@
   "Claw back $250": "กรงเล็บกลับ $250",
   "Clear filters": "ล้างตัวกรอง",
   "Close": "ปิด",
-  "Codex / ChatGPT": "โค เดก ซ์ / แชตGPT",
   "Combo": "คัมโบ",
   "Comic": "การ์ตูน",
   "Community charts": "ตารางของ ประชาคม",
@@ -123,7 +122,6 @@
   "Custom charge": "ชาร์จกําหนดเอง",
   "Dario doublespeak translator": "ล่ามภาษาสองสีของ Dario",
   "Decided after careful safety review": "ตัดสินใจหลังจากตรวจสอบความปลอดภัยอย่างละเอียด",
-  "DeepSeek / other CN models": "โปรแกรมค้นหาลึก / รุ่น CN อื่นๆ",
   "Defection recorded": "การเลือกตั้งถูกบันทึก",
   "Defense agreement announcement": "ประกาศข้อตกลงป้องกัน",
   "Delete": "ลบ",
@@ -206,7 +204,6 @@
   "Load more": "โหลดเพิ่ม",
   "Load post from 𝕏": "โหลดโพสต์จาก X",
   "Loading posts…": "กําลังโหลดโพสต์...",
-  "Local open models": "รุ่นที่เปิดอยู่ภายในระบบ",
   "Log in to post": "เข้าสู่ระบบโพสต์",
   "Machine translation": "แปลด้วยเครื่อง",
   "Major Outage (missing 365+ days)": "หมดอายุหลัก (ขาด 365+ วัน)",
@@ -255,7 +252,6 @@
   "Not requested": "ไม่ได้ร้องขอ",
   "Noto Sans CJK": "ภาษาโนโตะซานส์ ค.ศ.",
   "On military use, are we supposed to take your word for it?": "ใครตรวจสอบขอบเขตการใช้งานทางทหาร",
-  "One vote. The board starts with display votes, then real votes add on.": "โหวตครั้งเดียวคณะกรรมการเริ่มต้นด้วยการออกเสียงโหวต แล้วลงคะแนนจริงเพิ่ม",
   "Open another ticket": "เปิดอีกใบหนึ่ง",
   "Open post": "เปิดโพสต์",
   "Operational": "ปฏิบัติการ",
@@ -515,5 +511,6 @@
   "← Back to the wall": "○ กลับ ไป ที่ ผนัง",
   "← Past posts": "○ โพสต์ ที่ ผ่าน มา",
   "← Previous": "○ ภาพ หน้า",
-  "← Refund ledger": "○ บัญชี เงิน คืน"
+  "← Refund ledger": "○ บัญชี เงิน คืน",
+  "Pick one. Each option is counted separately.": "เลือกหนึ่งตัวเลือก ระบบจะนับคะแนนแยกกันสำหรับแต่ละตัวเลือก"
 }

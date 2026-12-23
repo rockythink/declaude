@@ -1,29 +1,25 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { PollBoard, PollChoice } from "@/lib/poll-shared";
+import { POLL_LABELS, isPollChoice, type PollBoard, type PollChoice } from "@/lib/poll-shared";
 import { useLang } from "./LangProvider";
 
-const LABELS: Record<PollChoice, { zh: string; en: string }> = {
-  codex: { zh: "Codex / ChatGPT", en: "Codex / ChatGPT" },
-  grok: { zh: "Grok", en: "Grok" },
-  cursor: { zh: "Cursor", en: "Cursor" },
-  gemini: { zh: "Gemini", en: "Gemini" },
-  deepseek: { zh: "DeepSeek / 国产模型", en: "DeepSeek / other CN models" },
-  local: { zh: "本地开源模型", en: "Local open models" },
-};
+const storageKey = "dc_poll_individual";
 
 export function DefectionPoll({ initial, home = false }: { initial: PollBoard; home?: boolean }) {
   const { lang, copy, tr } = useLang();
   const [board, setBoard] = useState(initial);
   const zh = lang === "zh";
-  const [voted, setVoted] = useState(false);
+  const [voted, setVoted] = useState<PollChoice>();
   const [pending, setPending] = useState(true);
   const [failed, setFailed] = useState(false);
   const refresh = useRef<AbortController | null>(null);
 
   useEffect(() => {
-    setVoted(window.localStorage.getItem("bw_poll") === "1");
+    try {
+      const previous = localStorage.getItem(storageKey);
+      if (isPollChoice(previous)) setVoted(previous);
+    } catch { /* Storage may be blocked. */ }
     setPending(false);
     if (home) return;
     const controller = new AbortController();
@@ -51,8 +47,8 @@ export function DefectionPoll({ initial, home = false }: { initial: PollBoard; h
       });
       if (!res.ok) throw new Error("Vote rejected");
       setBoard(await res.json());
-      setVoted(true);
-      window.localStorage.setItem("bw_poll", "1");
+      setVoted(choice);
+      try { localStorage.setItem(storageKey, choice); } catch { /* The server recorded the vote. */ }
     } catch {
       setFailed(true);
     } finally {
@@ -72,8 +68,11 @@ export function DefectionPoll({ initial, home = false }: { initial: PollBoard; h
         <ul className="poll-list">
           {board.choices.map((item) => (
             <li key={item.choice}>
-              <button type="button" className="poll-choice" onClick={() => void vote(item.choice)} disabled={pending || voted}>
-                <span>{tr(LABELS[item.choice][lang])}</span>
+              <button type="button" className="poll-choice" onClick={() => void vote(item.choice)} disabled={pending || !!voted} data-selected={voted === item.choice}>
+                <span className="poll-brand" dir="ltr">
+                  <img src={`/models/${item.choice}.svg`} alt="" width="22" height="22" />
+                  {POLL_LABELS[item.choice]}
+                </span>
                 {!home && <b>{item.pct}% · {item.votes}</b>}
               </button>
               {!home && <i style={{ width: `${Math.max(2, item.pct)}%` }} />}
@@ -82,7 +81,7 @@ export function DefectionPoll({ initial, home = false }: { initial: PollBoard; h
         </ul>
         {!home && <p className="poll-saved">{copy.pollSaved} ${board.savedUsd.toLocaleString("en-US")}{copy.pollMonth}</p>}
         <div role="status">
-          {voted ? <p className="poll-note">{copy.pollVoted}</p> : failed && (
+          {voted ? <p className="poll-note">{copy.pollVoted} · <bdi>{POLL_LABELS[voted]}</bdi></p> : failed && (
             <p className="poll-note">{tr(zh ? "投票未成功，请稍后重试。" : "Vote failed. Please try again later.")}</p>
           )}
         </div>

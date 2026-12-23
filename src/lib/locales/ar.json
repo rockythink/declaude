@@ -84,7 +84,6 @@
   "Claw back $250": "المخلب يعود لـ 250 دولار",
   "Clear filters": "مرشحات واضحة",
   "Close": "اقترب",
-  "Codex / ChatGPT": "Codex/ ChatGT",
   "Comic": "كوميديا",
   "Community charts": "الخرائط المجتمعية",
   "Community rules": "القواعد المجتمعية",
@@ -118,7 +117,6 @@
   "DeClaude editorial · Sources checked December 23, 2026": "DeClaude editorial · Sources check December 23, 2026",
   "DeClaude no longer offers on-site registration. Continue the discussion on X.": "DeClaude no longer offers on-site registration. مواصلة المناقشة بشأن X.",
   "Decided after careful safety review": "تقرر بعد استعراض دقيق للسلامة",
-  "DeepSeek / other CN models": "DeepSeek/ other CN models",
   "Defection recorded": "الإصابة المسجلة",
   "Defense agreement announcement": "إعلان اتفاق الدفاع",
   "Delete": "تحذف",
@@ -201,7 +199,6 @@
   "Load more": "المزيد من المال",
   "Load post from 𝕏": "موقع للشحن من X",
   "Loading posts…": "مواقع النقل...",
-  "Local open models": "النماذج المفتوحة المحلية",
   "Log in to post": "مركب إلى البريد",
   "Machine translation": "ترجمة آلية",
   "Major Outage (missing 365+ days)": "المرحلة الابتدائية (المفقودة 365 يوماً بعد يوم)",
@@ -246,7 +243,6 @@
   "Not requested": "لم يطلب",
   "On July 14, 2025, Anthropic announced a two-year prototype agreement with the US Department of Defense to explore national security uses. The ceiling does not tell us how much was paid.": "On July 14, 2025, Anthropic announced a two-year prototype agreement with the US Department of Defense to explore national security uses. السقف لا يخبرنا كم دفع لنا",
   "On military use, are we supposed to take your word for it?": "من يراقب حدود الاستخدام العسكري؟",
-  "One vote. The board starts with display votes, then real votes add on.": "صوت واحد المجلس يبدأ بأصوات العرض ثم الأصوات الحقيقية تضيف",
   "Open another ticket": "إفتح تذكرة أخرى",
   "Open post": "وظيفة مفتوحة",
   "Operational": "العمليات",
@@ -497,5 +493,6 @@
   "← Back to the wall": "عودوا إلى الحائط",
   "← Past posts": "الوظائف السابقة",
   "← Previous": "♪ سابقا♪",
-  "← Refund ledger": "دفتر حسابات استرداد الأموال"
+  "← Refund ledger": "دفتر حسابات استرداد الأموال",
+  "Pick one. Each option is counted separately.": "اختر خيارًا واحدًا. تُحسب الأصوات لكل خيار على حدة."
 }

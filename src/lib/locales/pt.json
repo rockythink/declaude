@@ -140,7 +140,6 @@
   "DeClaude · A mock receipt stamped DENIED": "DeClaude · Um recibo simulado carimbado NEGADO",
   "DeClaude · banned, no refund": "DeClaude · banido, sem reembolso",
   "Decided after careful safety review": "Decidido após cuidadosa revisão de segurança",
-  "DeepSeek / other CN models": "DeepSeek / outros modelos NC",
   "Defection poll: where did the Claude money go?": "Pesquisa de Deserção: para onde foi o dinheiro do Claude?",
   "Defection recorded": "Defecção registada",
   "Defense agreement announcement": "Anúncio do acordo de defesa",
@@ -237,7 +236,6 @@
   "Load more": "Carregar mais",
   "Load post from 𝕏": "Carregar a mensagem de X",
   "Loading posts…": "A carregar as mensagens...",
-  "Local open models": "Modelos locais abertos",
   "Log in to post": "Entrar para postar",
   "Machine translation": "Tradução automática",
   "Major Outage (missing 365+ days)": "Faltam mais de 365 dias",
@@ -283,7 +281,6 @@
   "Not requested": "Não solicitada",
   "On July 14, 2025, Anthropic announced a two-year prototype agreement with the US Department of Defense to explore national security uses. The ceiling does not tell us how much was paid.": "Em 14 de julho de 2025, Anthropic anunciou um acordo de protótipo de dois anos com o Departamento de Defesa dos EUA para explorar usos de segurança nacional. O tecto não nos diz quanto foi pago.",
   "On military use, are we supposed to take your word for it?": "Quem fiscaliza os limites do uso militar?",
-  "One vote. The board starts with display votes, then real votes add on.": "Um voto. O tabuleiro começa com os votos de exibição, depois os votos reais adicionam.",
   "Open another ticket": "Abrir outro ticket",
   "Open post": "Abrir a publicação",
   "Operational": "Operacional",
@@ -560,5 +557,6 @@
   "← Back to the wall": "← Voltar para a parede",
   "← Past posts": "← Posts anteriores",
   "← Previous": "← Anterior",
-  "← Refund ledger": "← Registo das restituições"
+  "← Refund ledger": "← Registo das restituições",
+  "Pick one. Each option is counted separately.": "Escolha uma opção. Os votos são contados separadamente."
 }

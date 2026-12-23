@@ -100,7 +100,6 @@
   "Claw back $250": "Klaue zurück $ 250",
   "Clear filters": "Klarfilter",
   "Close": "Schließen",
-  "Codex / ChatGPT": "Codex/ChatGPT",
   "Community charts": "Gemeinschaftskarten",
   "Community rules": "Gemeinschaftsvorschriften",
   "Company policy": "Unternehmenspolitik",
@@ -140,7 +139,6 @@
   "DeClaude · A mock receipt stamped DENIED": "DeClaude · Eine Scheinquittung mit dem Stempel DENIED",
   "DeClaude · banned, no refund": "DeClaude · verboten, keine Rückerstattung",
   "Decided after careful safety review": "Beschlossen nach sorgfältiger Sicherheitsüberprüfung",
-  "DeepSeek / other CN models": "DeepSeek / andere CN-Modelle",
   "Defection poll: where did the Claude money go?": "Defection Poll: Wohin ging das Claude-Geld?",
   "Defection recorded": "Aufgezeichneter Defekt",
   "Defense agreement announcement": "Ankündigung des Verteidigungsabkommens",
@@ -234,7 +232,6 @@
   "Load more": "Mehr Ladung",
   "Load post from 𝕏": "Ladepost von X",
   "Loading posts…": "Verladeposten...",
-  "Local open models": "Lokale offene Modelle",
   "Local script. Not connected to Anthropic.": "Lokales Skript. Nicht verbunden mit Anthropic.",
   "Log in to post": "Melden Sie sich bei Post an",
   "Machine translation": "Maschinelle Übersetzung",
@@ -282,7 +279,6 @@
   "Not requested": "Nicht beantragt",
   "On July 14, 2025, Anthropic announced a two-year prototype agreement with the US Department of Defense to explore national security uses. The ceiling does not tell us how much was paid.": "Am 14. Juli 2025 kündigte Anthropic eine zweijährige Prototypvereinbarung mit dem US-Verteidigungsministerium an, um nationale Sicherheitsanwendungen zu erkunden. Die Obergrenze sagt uns nicht, wie viel bezahlt wurde.",
   "On military use, are we supposed to take your word for it?": "Wer kontrolliert die Grenzen der militärischen Nutzung?",
-  "One vote. The board starts with display votes, then real votes add on.": "Eine Stimme. Das Board beginnt mit Display-Stimmen, dann addieren sich echte Stimmen.",
   "Open another ticket": "Eröffne ein weiteres Ticket",
   "Open post": "Offener Posten",
   "Operational": "Betrieblich",
@@ -554,5 +550,6 @@
   "← Back to the refund desk": "← Zurück zum Erstattungsschalter",
   "← Back to the wall": "← Zurück zur Wand",
   "← Past posts": "← Vergangene Posts",
-  "← Refund ledger": "← Refund Ledger"
+  "← Refund ledger": "← Refund Ledger",
+  "Pick one. Each option is counted separately.": "Wähle eine Option. Die Stimmen werden für jede Option einzeln gezählt."
 }

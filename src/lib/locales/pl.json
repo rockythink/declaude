@@ -91,7 +91,6 @@
   "Claw back $250": "Pazur z powrotem $250",
   "Clear filters": "Wyczyść filtry",
   "Close": "Zamknij",
-  "Codex / ChatGPT": "Kodeks / ChatGPT",
   "Community charts": "Wykresy wspólnotowe",
   "Community rules": "Przepisy wspólnotowe",
   "Company policy": "Polityka przedsiębiorstwa",
@@ -129,7 +128,6 @@
   "DeClaude · A mock receipt stamped DENIED": "DeClaude · Maks. paragon oznaczony DENIED",
   "DeClaude · banned, no refund": "DeClaude · zakazane, bez refundacji",
   "Decided after careful safety review": "Decyzja podjęta po starannym przeglądzie bezpieczeństwa",
-  "DeepSeek / other CN models": "DeepSeek / inne modele CN",
   "Defection poll: where did the Claude money go?": "Sondaż na temat defekcji: gdzie poszły pieniądze Claude 'a?",
   "Defection recorded": "Zapisane uszkodzenia",
   "Defense agreement announcement": "Ogłoszenie umowy obronnej",
@@ -222,7 +220,6 @@
   "Load more": "Wczytaj więcej",
   "Load post from 𝕏": "Wczytaj post od X",
   "Loading posts…": "Wczytywanie postów",
-  "Local open models": "Lokalne modele otwarte",
   "Log in to post": "Zaloguj się do wiadomości",
   "Machine translation": "Tłumaczenie maszynowe",
   "Major Outage (missing 365+ days)": "Poważny brak (brak 365 + dni)",
@@ -269,7 +266,6 @@
   "Not requested": "Niewymagane",
   "On July 14, 2025, Anthropic announced a two-year prototype agreement with the US Department of Defense to explore national security uses. The ceiling does not tell us how much was paid.": "14 lipca 2025 roku Anthropic ogłosił dwuletni prototyp umowy z Departamentem Obrony USA w celu zbadania zastosowań bezpieczeństwa narodowego. Sufit nie mówi nam ile zapłacono.",
   "On military use, are we supposed to take your word for it?": "Kto pilnuje granic zastosowań wojskowych?",
-  "One vote. The board starts with display votes, then real votes add on.": "Jeden głos. Zarząd zaczyna od głosów wyświetlanych, a potem realnych głosów dodawanych.",
   "Open another ticket": "Otwórz kolejny bilet",
   "Open post": "Otwarty post",
   "Operational": "Operacyjne",
@@ -537,5 +533,6 @@
   "← Back to the wall": "← Powrót do ściany",
   "← Past posts": "← Poprzednie posty",
   "← Previous": "← Poprzedni",
-  "← Refund ledger": "← Rejestr refundacji"
+  "← Refund ledger": "← Rejestr refundacji",
+  "Pick one. Each option is counted separately.": "Wybierz jedną opcję. Głosy są liczone osobno dla każdej opcji."
 }

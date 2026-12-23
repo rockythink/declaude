@@ -133,7 +133,6 @@
   "DeClaude · A mock receipt stamped DENIED": "DeClaude · Akmak makbul puled DENIED",
   "DeClaude · banned, no refund": "DeClaude · yasaklandı, geri ödeme yok",
   "Decided after careful safety review": "Dikkatli güvenlik incelemesinden sonra karar verildi",
-  "DeepSeek / other CN models": "DeepSeek / diğer CN modelleri",
   "Defection poll: where did the Claude money go?": "Kirli anket: Claude para nereye gitti?",
   "Defection recorded": "Defection kaydedilen",
   "Defense agreement announcement": "Savunma anlaşması duyuru",
@@ -220,7 +219,6 @@
   "Load more": "Daha fazla yükleme",
   "Load post from 𝕏": "x x x x",
   "Loading posts…": "Yükleniyor...",
-  "Local open models": "Yerel açık modeller",
   "Local script. Not connected to Anthropic.": "Yerel senaryo. Anthropic ile bağlantılı değil.",
   "Machine translation": "Makine çevirisi",
   "Major Outage (missing 365+ days)": "Major Outage (hazırda 365+ gün)",
@@ -265,7 +263,6 @@
   "Not requested": "İstememek İstemiyor",
   "On July 14, 2025, Anthropic announced a two-year prototype agreement with the US Department of Defense to explore national security uses. The ceiling does not tell us how much was paid.": "14 Temmuz 2025'te Anthropic, ABD Savunma Bakanlığı ile ulusal güvenlik kullanımlarını araştırmak için iki yıllık bir prototip anlaşması ilan etti. tavan bize ne kadar ödendiğini söylemiyor.",
   "On military use, are we supposed to take your word for it?": "Askerî kullanımın sınırlarını kim denetliyor?",
-  "One vote. The board starts with display votes, then real votes add on.": "Bir oylama. Kurul, ekran oyları ile başlar, sonra gerçek oylama eklenir.",
   "Open another ticket": "Başka bir bilet açın",
   "Open post": "Open post Open post",
   "Operational": "Operasyonel Operasyon",
@@ -521,5 +518,6 @@
   "← Back to the refund desk": "Geri geri ödeme masasına",
   "← Back to the wall": "Duvara Geri Döndü",
   "← Previous": "← Previous Next",
-  "← Refund ledger": "← Refund"
+  "← Refund ledger": "← Refund",
+  "Pick one. Each option is counted separately.": "Bir seçenek seçin. Her seçeneğin oyları ayrı sayılır."
 }

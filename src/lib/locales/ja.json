@@ -98,7 +98,6 @@
   "Claw back $250": "爪の背部 $250",
   "Clear filters": "フィルターをクリアする",
   "Close": "ふるさと",
-  "Codex / ChatGPT": "Codex/チャットGPT",
   "Combo": "コンボ",
   "Comic": "コミック",
   "Community charts": "コミュニティチャート",
@@ -138,7 +137,6 @@
   "DeClaude no longer offers on-site registration. Continue the discussion on X.": "DeClaudeは、サイト登録を行わないものとします。Xに関する議論を続けてください。",
   "DeClaude · banned, no refund": "DeClaude・禁止、返金なし",
   "Decided after careful safety review": "慎重な安全見直し後に決定",
-  "DeepSeek / other CN models": "DeepSeek/その他CNモデル",
   "Defection recorded": "被告記録",
   "Defense agreement announcement": "防衛協定締結のお知らせ",
   "Delete": "削除",
@@ -224,7 +222,6 @@
   "Load more": "もっと詳しく",
   "Load post from 𝕏": "Xからポストを読み込む",
   "Loading posts…": "投稿をロードする...",
-  "Local open models": "ローカルオープンモデル",
   "Log in to post": "投稿する",
   "Machine translation": "機械翻訳",
   "Major Outage (missing 365+ days)": "メジャー・アウトエイジ(365日を追記)",
@@ -540,5 +537,6 @@
   "← Back to the wall": "← 壁に戻る",
   "← Past posts": "← 過去の投稿",
   "← Previous": "← 前へ",
-  "← Refund ledger": "← 返金ledger"
+  "← Refund ledger": "← 返金ledger",
+  "Pick one. Each option is counted separately.": "一つ選んでください。選択肢ごとに集計します。"
 }

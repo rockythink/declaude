@@ -128,7 +128,6 @@
   "DeClaude · A mock receipt stamped DENIED": "DeClaude · Een spotbon met stempel DENIED",
   "DeClaude · banned, no refund": "DeClaude · verboden, geen restitutie",
   "Decided after careful safety review": "Besloten na zorgvuldige veiligheidsbeoordeling",
-  "DeepSeek / other CN models": "DeepSeek / andere GN-modellen",
   "Defection poll: where did the Claude money go?": "Defection poll: waar is het geld van Claude gebleven?",
   "Defection recorded": "Opgeslagen gebreken",
   "Defense agreement announcement": "Mededeling van de defensieovereenkomst",
@@ -220,7 +219,6 @@
   "Load more": "Meer laden",
   "Load post from 𝕏": "Laadpost van X",
   "Loading posts…": "Posten laden...",
-  "Local open models": "Lokale open modellen",
   "Log in to post": "Log in om te posten",
   "Machine translation": "Automatische vertaling",
   "Make a protest poster": "Maak een protestposter",
@@ -265,7 +263,6 @@
   "No-refund script shredder": "No-refund script versnipperaar",
   "Not requested": "Niet gevraagd",
   "On military use, are we supposed to take your word for it?": "Wie bewaakt de grenzen van militair gebruik?",
-  "One vote. The board starts with display votes, then real votes add on.": "Eén stem. Het bord begint met stemmen, dan echte stemmen toevoegen.",
   "Open another ticket": "Open een ander ticket",
   "Operational": "Operationeel",
   "Operational (99.999%)": "Operationeel (99,999%)",
@@ -525,5 +522,6 @@
   "← Back to the wall": "← Terug naar de muur",
   "← Past posts": "← Verleden posten",
   "← Previous": "Vorige",
-  "← Refund ledger": "← Refund grootboek"
+  "← Refund ledger": "← Refund grootboek",
+  "Pick one. Each option is counted separately.": "Kies één optie. De stemmen worden per optie geteld."
 }

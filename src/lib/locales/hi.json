@@ -92,7 +92,6 @@
   "Claw back $250": "वापस $250",
   "Clear filters": "फिल्टर साफ़ करें",
   "Close": "बंद",
-  "Codex / ChatGPT": "कोडेक्स / च्याटGPT",
   "Combo": "कॉम्बो",
   "Comic": "कॉमिक",
   "Community charts": "सामुदायिक चार्ट",
@@ -130,7 +129,6 @@
   "DeClaude · A mock receipt stamped DENIED": "DeClaude · एक नकली रसीद मुद्रित किया गया DENIED",
   "DeClaude · banned, no refund": "DeClaude · प्रतिबंधित, कोई वापसी नहीं",
   "Decided after careful safety review": "सावधानीपूर्वक सुरक्षा समीक्षा के बाद Decided",
-  "DeepSeek / other CN models": "डीपसीक / अन्य सीएन मॉडल",
   "Defection recorded": "डिफेक्शन रिकॉर्ड",
   "Defense agreement announcement": "रक्षा समझौते घोषणा",
   "Delete": "डिलीट",
@@ -215,7 +213,6 @@
   "Load more": "अधिक लोड करें",
   "Load post from 𝕏": "X से लोड पोस्ट",
   "Loading posts…": "पोस्ट लोड हो रहा है...",
-  "Local open models": "स्थानीय ओपन मॉडल",
   "Log in to post": "पोस्ट में लॉग इन करें",
   "Machine translation": "मशीन अनुवाद",
   "Major Outage (missing 365+ days)": "मेजर आउटेज (365+ दिन)",
@@ -262,7 +259,6 @@
   "No-refund script shredder": "No-refund स्क्रिप्ट shredder",
   "Not requested": "अनुरोध नहीं",
   "On military use, are we supposed to take your word for it?": "सैन्य इस्तेमाल की सीमाओं पर नज़र कौन रखेगा?",
-  "One vote. The board starts with display votes, then real votes add on.": "एक वोट बोर्ड प्रदर्शन वोटों के साथ शुरू होता है, फिर वास्तविक वोटों में शामिल होते हैं।",
   "Open another ticket": "अन्य टिकट खोलें",
   "Open post": "पोस्ट",
   "Operational": "परिचालन",
@@ -527,5 +523,6 @@
   "← Back to the wall": "← वापस दीवार पर जाएं",
   "← Past posts": "पोस्ट पोस्ट",
   "← Previous": "पिछला",
-  "← Refund ledger": "← रेफंड लेजर"
+  "← Refund ledger": "← रेफंड लेजर",
+  "Pick one. Each option is counted separately.": "एक विकल्प चुनें। हर विकल्प के वोट अलग गिने जाते हैं।"
 }

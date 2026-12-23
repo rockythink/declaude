@@ -139,7 +139,6 @@
   "DeClaude · A mock receipt stamped DENIED": "DeClaude · Un faux reçu estampillé REFUSÉ",
   "DeClaude · banned, no refund": "DeClaude · interdit, pas de remboursement",
   "Decided after careful safety review": "A décidé après un examen minutieux de la sécurité",
-  "DeepSeek / other CN models": "DeepSeek / autres modèles CN",
   "Defection poll: where did the Claude money go?": "Sondage de contestation : où est passé l'argent de Claude ?",
   "Defection recorded": "Défaut enregistré",
   "Defense agreement announcement": "Annonce de l'accord de défense",
@@ -237,7 +236,6 @@
   "Load more": "Charger plus",
   "Load post from 𝕏": "Charger le poste à partir de X",
   "Loading posts…": "Chargement des messages...",
-  "Local open models": "Modèles locaux ouverts",
   "Local script. Not connected to Anthropic.": "Scénario local. Pas connecté à Anthropic.",
   "Log in to post": "Connectez-vous pour poster",
   "Machine translation": "Traduction automatique",
@@ -288,7 +286,6 @@
   "Noto Sans CJK SC": "Noto Sans CJK SC",
   "On July 14, 2025, Anthropic announced a two-year prototype agreement with the US Department of Defense to explore national security uses. The ceiling does not tell us how much was paid.": "Le 14 juillet 2025, Anthropic a annoncé un accord prototype de deux ans avec le département américain de la Défense pour explorer les utilisations de la sécurité nationale. Le plafond ne nous dit pas combien a été payé.",
   "On military use, are we supposed to take your word for it?": "Qui contrôle les limites de l’usage militaire ?",
-  "One vote. The board starts with display votes, then real votes add on.": "Une voix. Le tableau commence par afficher les votes, puis les votes réels ajouter.",
   "Open another ticket": "Ouvrir un autre ticket",
   "Open post": "Poste ouvert",
   "Operational": "Opérationnel",
@@ -566,5 +563,6 @@
   "← Back to the wall": "← Retour au mur",
   "← Past posts": "← Messages passés",
   "← Previous": "← Précédent",
-  "← Refund ledger": "← Livre des remboursements"
+  "← Refund ledger": "← Livre des remboursements",
+  "Pick one. Each option is counted separately.": "Faites un choix. Les votes sont comptés séparément pour chaque option."
 }
