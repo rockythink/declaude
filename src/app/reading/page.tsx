@@ -20,30 +20,13 @@ export async function generateMetadata({ searchParams }: Props) {
     });
   }
 
-  const lang = await getRequestLang();
-  const { title, brief: description } = entry[lang];
-  const image = {
-    url: `${SITE_ORIGIN}/api/issue-card/${entry.id}`,
-    width: 1200,
-    height: 600,
-    alt: entry.en.title,
-  };
-  return {
-    title,
-    description,
-    openGraph: {
-      title,
-      description,
-      type: "article",
-      images: [image],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [image],
-    },
-  };
+  return pageMetadata({
+    path: `/reading?issue=${entry.id}`,
+    title: { zh: entry.zh.title, en: entry.en.title },
+    description: { zh: entry.zh.brief, en: entry.en.brief },
+    type: "article",
+    issue: entry.id,
+  });
 }
 
 export default async function ReadingPage({ searchParams }: Props) {

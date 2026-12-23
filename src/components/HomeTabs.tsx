@@ -16,7 +16,6 @@ const toolsList = [
   ["badges", "开源徽章", "Badges"],
   ["status", "服务状态", "Service status"],
   ["scenes", "名场面", "Hall of shame"],
-  ["discussion", "X 现场", "On X"],
   ["charts", "社区图表", "Community charts"],
   ["numbers", "讽刺数据榜", "Satire in numbers"],
   ["comic", "四格漫画", "Comic"],
@@ -29,14 +28,19 @@ function useSection() {
   const [hash, setHash] = useState("");
   useEffect(() => {
     function update() {
-      setHash(location.hash.slice(1));
+      const next = location.hash.slice(1);
+      if (["wall", "report", "discussion", "roast/discussion"].includes(next)) {
+        location.replace("/wall" + location.search);
+        return;
+      }
+      setHash(next);
     }
     update();
     window.addEventListener("hashchange", update);
     return () => window.removeEventListener("hashchange", update);
   }, []);
   const tool = toolsList.find(([id]) => hash === "roast/" + id || hash === id)?.[0];
-  const section = tool || hash === "roast" ? "roast" : hash === "wall" || hash === "report" ? "wall" : "live";
+  const section = tool || hash === "roast" ? "roast" : "live";
   return { section, tool: tool ?? "game", hash };
 }
 
@@ -44,11 +48,11 @@ type Props = {
   refunds: RefundCase[];
   poll: PollBoard;
   cards: ReactNode;
-  wall: ReactNode;
+  voices: ReactNode;
   tools: Record<Tool, ReactNode>;
 };
 
-export function HomeTabs({ refunds, poll, cards, tools, wall }: Props) {
+export function HomeTabs({ refunds, poll, cards, tools, voices }: Props) {
   const { section, tool, hash } = useSection();
   const zh = useLang().lang === "zh";
   const [visited, setVisited] = useState(new Set<string>());
@@ -58,7 +62,7 @@ export function HomeTabs({ refunds, poll, cards, tools, wall }: Props) {
     if (active !== "live") {
       setVisited((previous) => previous.has(active) ? previous : new Set(previous).add(active));
     }
-    if (["join", "voices", "report", "refund-cases", "after-the-joke", "refund-game"].includes(hash)) {
+    if (["join", "voices", "refund-cases", "after-the-joke", "refund-game"].includes(hash)) {
       const target = document.getElementById(hash);
       target?.focus({ preventScroll: true });
       target?.scrollIntoView();
@@ -71,7 +75,7 @@ export function HomeTabs({ refunds, poll, cards, tools, wall }: Props) {
   const next = toolsList[(index + 1) % toolsList.length];
   return (
     <>
-      <div hidden={section !== "live"}><HomeStories refunds={refunds} poll={section === "live" && <DefectionPoll initial={poll} home />}>{cards}</HomeStories></div>
+      <div hidden={section !== "live"}><HomeStories voices={voices} refunds={refunds} poll={section === "live" && <DefectionPoll initial={poll} home />}>{cards}</HomeStories></div>
       <div hidden={section !== "roast"}>
         <a className="return-to-story" href="#refund-game">{zh ? "← 返回模拟退款" : "← Back to the refund desk"}</a>
         <header className="tool-index">
@@ -90,15 +94,10 @@ export function HomeTabs({ refunds, poll, cards, tools, wall }: Props) {
         {toolsList.map(([id]) => {
           // Keep drafts when switching activities. Unmount timers and live dashboards.
           const keepDraft = id === "certificate" || id === "ammo" || id === "badges" || id === "chat";
-          const keepMounted = id === "discussion" || (keepDraft && visited.has(id));
+          const keepMounted = keepDraft && visited.has(id);
           if (active !== id && !keepMounted) return null;
           return <div key={id} hidden={active !== id}>{tools[id]}</div>;
         })}
-      </div>
-      <div hidden={section !== "wall"} id="report" tabIndex={-1}>
-        <a className="return-to-story" href="#refund-cases">{zh ? "← 返回用户经历" : "← Back to user reports"}</a>
-        <h2 className="wall-title">{zh ? "𝕏 精选" : "From X"}</h2>
-        {wall}
       </div>
     </>
   );

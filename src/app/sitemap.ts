@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { issues } from "@/lib/boycott";
 import { listPostSitemapEntries } from "@/lib/posts";
 import { listRefundSitemapEntries } from "@/lib/refunds";
+import { wallPages, wallPath } from "@/lib/wall";
 import { absoluteUrl } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -19,39 +20,22 @@ function xmlEscape(value: string) {
     .replaceAll("'", "&apos;");
 }
 
-function entry(path: string, lastModified?: Date): MetadataRoute.Sitemap[number] {
-  const url = absoluteUrl(path);
-  return {
-    url: xmlEscape(url),
-    lastModified,
-    alternates: {
-      languages: {
-        en: xmlEscape(url),
-        zh: xmlEscape(absoluteUrl(path, "zh")),
-      },
-    },
+function entries(path: string, lastModified?: Date): MetadataRoute.Sitemap {
+  const languages = {
+    en: xmlEscape(absoluteUrl(path)),
+    zh: xmlEscape(absoluteUrl(path, "zh")),
   };
-}
-
-async function safeEntries<T>(load: () => Promise<T[]>): Promise<T[]> {
-  try {
-    return await load();
-  } catch {
-    return [];
-  }
+  return Object.values(languages).map(url => ({ url, lastModified, alternates: { languages } }));
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [refunds, posts] = await Promise.all([
-    safeEntries(listRefundSitemapEntries),
-    safeEntries(listPostSitemapEntries),
-  ]);
-
+  const [refunds, posts] = await Promise.all([listRefundSitemapEntries(), listPostSitemapEntries()]);
   return [
-    ...publicPaths.map((path) => entry(path)),
-    ...issues.map((issue) => entry(`/reading?issue=${issue.id}`)),
-    ...refunds.map((row) => entry(`/refunds/${row.id}`, asDate(row.updatedAt))),
-    ...posts.map((row) => entry(`/p/${row.id}`, asDate(row.createdAt))),
+    ...publicPaths.flatMap(path => entries(path)),
+    ...Array.from({ length: wallPages }, (_, i) => wallPath(i + 1)).flatMap(path => entries(path)),
+    ...issues.flatMap(issue => entries(`/reading?issue=${issue.id}`)),
+    ...refunds.flatMap(row => entries(`/refunds/${row.id}`, asDate(row.updatedAt))),
+    ...posts.flatMap(row => entries(`/p/${row.id}`, asDate(row.createdAt))),
   ];
 }
 

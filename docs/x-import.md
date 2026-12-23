@@ -32,3 +32,7 @@ Grok 在站外发现公开帖子。网站仅接受链接，向 X 官方 oEmbed �
 - 合并最新 main 到 SEO 工作分支，保留首页 XCampaign、十个议题的 /reading?issue=...&lang=...、/api/issue-card/[id] 以及页面级分享元数据。保留 /archive 和存量退款只读页。/register、/login、/refunds/new 均重定向到 /#join，不列入 sitemap。不要恢复账户或发帖写接口。
 - 保留 009、010 两个迁移，确保 SEO 脚本不重复提供同一路径的 robots.txt。允许 Twitterbot 获取页面和卡片。
 - 先运行 node scripts/check-x-import.cjs，再隔离运行 npm run build（构建脚本会在已配置数据库时执行迁移）。部署后检查 GET /api/x/posts 及标签核验，禁止用模拟帖子填充生产库。
+
+## 站点侧定时复核
+
+主分支的 GitHub Actions 每小时第 23 分钟检查待复核队列，每轮最多 12 次单条请求，遇空停止。只复核已收录链接，不会搜索新帖。Grok 仍负责每日发现新帖，通过导入接口提交，并在量大时通过授权批量接口处理积压。临时失败会令工作流标红，下一轮按原复核时间重新检查。可在 Actions 手动运行 Recheck indexed X links 验证链路。

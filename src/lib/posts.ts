@@ -214,7 +214,7 @@ export async function listPosts(input: {
 
 export async function listPostSitemapEntries() {
   return sql<{ id: string; createdAt: string }>(
-    `select id, created_at::text as "createdAt" from posts order by created_at desc limit 5000`,
+    `select id, created_at::text as "createdAt" from posts where is_pinned = false order by created_at desc limit 5000`,
   );
 }
 

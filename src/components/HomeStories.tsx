@@ -1,20 +1,21 @@
 "use client";
 
 import { XCampaign } from "./XCampaign";
-import { HomeVoices, RefundLetter } from "./HomeVoices";
+import { RefundLetter } from "./HomeVoices";
 import Link from "next/link";
 import { useRef, type ReactNode } from "react";
 import { issues } from "@/lib/boycott";
 import type { RefundCase } from "@/lib/refund-ledger";
 import { xIntent } from "@/lib/x-share";
-import { shareUrl } from "@/lib/social-preview";
+import { issuePath, shareUrl } from "@/lib/social-preview";
 import { useSiteUrl } from "@/lib/use-site-url";
 import { useLang } from "./LangProvider";
 import { RefundRows } from "./RefundViews";
 import { InkArt, type InkPoint } from "./InkArt";
 import { RefundSimulator } from "./RefundSimulator";
 
-export function HomeStories({ refunds, poll, children }: {
+export function HomeStories({ refunds, poll, children, voices }: {
+  voices: ReactNode;
   refunds: RefundCase[];
   poll: ReactNode;
   children: ReactNode;
@@ -38,12 +39,12 @@ export function HomeStories({ refunds, poll, children }: {
         <ol className="issue-links">
           {issues.map((issue, index) => (
             <li key={issue.id}>
-              <a href={`/reading#${issue.id}`}>
+              <a href={issuePath(issue.id, lang)}>
                 <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
                 <strong>{issue[lang].title}</strong>
                 <small>{issue[lang].brief}</small>
               </a>
-              <a className="charge-share" target="_blank" rel="noopener noreferrer" href={xIntent(`Anthropic, ${issue[lang].title}`, `https://declaude.wtf/reading?issue=${issue.id}&lang=${lang}#${issue.id}`)} aria-label={zh ? `在 X 发声 · ${issue[lang].title}` : `Post on X · ${issue[lang].title}`}>𝕏</a>
+              <a className="charge-share" target="_blank" rel="noopener noreferrer" href={xIntent(`Anthropic, ${issue[lang].title}`, `https://declaude.wtf${issuePath(issue.id, lang)}`)} aria-label={zh ? `在 X 发声 · ${issue[lang].title}` : `Post on X · ${issue[lang].title}`}>𝕏</a>
             </li>
           ))}
         </ol>
@@ -55,7 +56,7 @@ export function HomeStories({ refunds, poll, children }: {
       </section>
 
       <XCampaign />
-      <HomeVoices />
+      {voices}
 
       <section className="spread" id="refund-cases" tabIndex={-1}>
         <div className="feature-text">
@@ -67,7 +68,7 @@ export function HomeStories({ refunds, poll, children }: {
             <Link href="#join">{zh ? "在 𝕏 分享经历" : "Post on 𝕏"}</Link>
           </div>
           <div className="feature-links">
-            <a href="#wall">{zh ? "看 𝕏 精选" : "See X highlights"} ↗</a>
+            <a href="/wall">{zh ? "看 𝕏 精选" : "See X highlights"} ↗</a>
           </div>
           <RefundLetter />
         </div>

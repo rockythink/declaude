@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import { issuePath } from "@/lib/social-preview";
 import { issues } from "@/lib/boycott";
 import { xIntent } from "@/lib/x-share";
 import { useLang } from "./LangProvider";
@@ -38,7 +39,7 @@ export function XCampaign() {
   const [error, setError] = useState(false);
   const issue = issues[index];
   const item = issue[lang];
-  const link = `https://declaude.wtf/reading?issue=${issue.id}&lang=${lang}#${issue.id}`;
+  const link = `https://declaude.wtf${issuePath(issue.id, lang)}`;
   const text = [
     zh ? `谢谢 Anthropic 又给我上了一课。总算知道该问什么了。\n${item.title}` : `Thanks for the lesson, Anthropic. One quick question.\n${item.title}`,
     zh ? `Anthropic，${item.title} 给个痛快话！` : `Anthropic, ${item.title} Give us a straight answer.`,
@@ -149,7 +150,7 @@ export function XCampaign() {
         {offset > 0 && <button className="chip" onClick={() => setOffset(n => n - 6)}>← {zh ? "上一页" : "Previous"}</button>}
         <div className="feature-links">
           <a target="_blank" rel="noopener noreferrer" href="https://x.com/search?q=%23DeClaude&f=live">{zh ? "在 𝕏 看最新讨论" : "Latest on 𝕏"} ↗</a>
-          <a href="#wall">{zh ? "查看全部编辑精选" : "Browse editorial picks"} ↗</a>
+          <a href="/wall">{zh ? "查看全部编辑精选" : "Browse editorial picks"} ↗</a>
         </div>
       </div>
     </section>

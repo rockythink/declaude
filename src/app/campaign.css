@@ -40,3 +40,10 @@
 }
 .campaign-x .member-pass b {display:inline;font-size:15px}
 .indexed-grid article {min-width:0;align-content:start;overflow-wrap:anywhere}
+
+.x-wall .x-search {display:flex;gap:8px;min-width:0}
+.x-wall .x-search input {min-width:0}
+.x-wall .x-card header div {min-width:0;overflow-wrap:anywhere}
+.x-wall .x-card blockquote {overflow-wrap:anywhere}
+.x-wall .chip {display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.x-wall h1 {font-size:clamp(24px,4vw,46px);line-height:1.15;margin:8px 0}

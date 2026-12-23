@@ -13,12 +13,12 @@ import { KpiStrip } from "@/components/KpiStrip";
 import { RoastAmmo } from "@/components/RoastAmmo";
 import { StatusPage } from "@/components/StatusPage";
 import { VentGame } from "@/components/VentGame";
-import { XWall } from "@/components/XWall";
 import { getBonkBoard } from "@/lib/bonk";
 import { getPollBoard } from "@/lib/poll";
 import { getStats } from "@/lib/posts";
 import { listRefunds } from "@/lib/refunds";
-import { FEATURED_POSTS } from "@/lib/x-posts";
+import { VoicePicks } from "@/components/VoicePicks";
+import { issues } from "@/lib/boycott";
 import { HOME_DESCRIPTION, HOME_TITLE, SITE_ORIGIN, absoluteUrl, getRequestLang, pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -44,6 +44,12 @@ export default async function HomePage() {
 
   return (
     <>
+      {/* Next 15 drops query parameters on root URLs. Keep these tags page-scoped. */}
+      <link rel="canonical" href={absoluteUrl("/", lang)} />
+      <link rel="alternate" hrefLang="en" href={absoluteUrl("/")} />
+      <link rel="alternate" hrefLang="zh" href={absoluteUrl("/", "zh")} />
+      <link rel="alternate" hrefLang="x-default" href={absoluteUrl("/")} />
+      <meta property="og:url" content={absoluteUrl("/", lang)} />
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -55,19 +61,20 @@ export default async function HomePage() {
           isPartOf: { "@type": "WebSite", name: "DeClaude", url: SITE_ORIGIN },
           mainEntity: {
             "@type": "ItemList",
-            name: lang === "zh" ? "X 现场 · 个人陈述与评论" : "Public commentary on X",
-            numberOfItems: FEATURED_POSTS.length,
-            itemListElement: FEATURED_POSTS.map((post, index) => ({
+            name: lang === "zh" ? "Anthropic 与 Claude 罪状清单" : "The charges against Anthropic and Claude",
+            numberOfItems: issues.length,
+            itemListElement: issues.map((issue, index) => ({
               "@type": "ListItem",
               position: index + 1,
-              url: post.url,
-              name: `@${post.handle}`,
-              description: post.quote,
+              url: absoluteUrl(`/reading?issue=${issue.id}`, lang),
+              name: issue[lang].title,
+              description: issue[lang].brief,
             })),
           },
         }}
       />
       <HomeTabs
+        voices={<VoicePicks lang={lang} />}
         refunds={refunds.slice(0, 2)}
         poll={poll}
         cards={<DoublespeakCards />}
@@ -80,13 +87,11 @@ export default async function HomePage() {
           badges: <BadgeMaker />,
           status: <StatusPage />,
           scenes: <HallOfShame />,
-          discussion: <XWall />,
           charts: <Charts initial={stats} />,
           numbers: <KpiStrip initial={stats} />,
           comic: <FlowComic />,
           poll: <DefectionPoll initial={poll} />,
         }}
-        wall={<XWall />}
       />
     </>
   );

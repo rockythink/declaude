@@ -128,7 +128,7 @@ export function RefundList({ rows, totals, filters, hasMore }: {
       ) : null}
       <p className="ledger-reading">
         {zh ? "一笔退款争议，怎样才算说清楚？" : "What would a well-explained refund decision look like?"}{" "}
-        <Link href="/reading#refund-terms">{zh ? "读本站评论" : "Read our editorial"} ↗</Link>
+        <Link href="/reading?issue=refund-terms#refund-terms">{zh ? "读本站评论" : "Read our editorial"} ↗</Link>
       </p>
     </>
   );

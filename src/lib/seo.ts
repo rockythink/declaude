@@ -47,11 +47,16 @@ export async function pageMetadata(input: {
   follow?: boolean;
   type?: "website" | "article";
   absoluteTitle?: boolean;
+  issue?: string;
 }): Promise<Metadata> {
   const lang = await getRequestLang();
   const title = typeof input.title === "string" ? input.title : input.title[lang];
   const description = input.description[lang];
-  const image = shareImage(lang);
+  const canonical = absoluteUrl(input.path, lang);
+  const image = input.issue ? {
+    url: absoluteUrl("/api/issue-card/" + input.issue), width: 1200, height: 600,
+    type: "image/png", alt: typeof input.title === "string" ? input.title : input.title.en,
+  } : shareImage(lang);
   const index = input.index !== false;
   const follow = input.follow ?? index;
   const socialTitle = input.absoluteTitle || title.includes(SITE_NAME) ? title : `${title} · ${SITE_NAME}`;
@@ -60,7 +65,12 @@ export async function pageMetadata(input: {
     title: input.absoluteTitle ? { absolute: title } : title,
     description,
     robots: { index, follow },
+    alternates: input.path === "/" ? undefined : {
+      canonical,
+      languages: { en: absoluteUrl(input.path), zh: absoluteUrl(input.path, "zh"), "x-default": absoluteUrl(input.path) },
+    },
     openGraph: {
+      url: input.path === "/" ? undefined : canonical,
       title: socialTitle,
       description,
       siteName: SITE_NAME,

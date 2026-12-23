@@ -2,7 +2,6 @@ import { headers } from "next/headers";
 import type { Metadata } from "next";
 import { HammerCursor } from "@/components/HammerCursor";
 import { JsonLd } from "@/components/JsonLd";
-import { SeoHead } from "@/components/SeoHead";
 import { LangProvider } from "@/components/LangProvider";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -52,7 +51,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang={lang}>
       <body>
-        <SeoHead />
         <JsonLd
           data={{
             "@context": "https://schema.org",

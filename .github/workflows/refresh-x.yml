@@ -1,0 +1,36 @@
+name: Recheck indexed X links
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency: declaude-refresh-x
+jobs:
+  refresh:
+    if: github.repository == 'rockythink/declaude' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Refresh due links through the public endpoint
+        run: |
+          python3 - <<'PY'
+          import collections
+          import json
+          import urllib.request
+
+          counts = collections.Counter()
+          for _ in range(12):
+              request = urllib.request.Request(
+                  "https://declaude.wtf/api/x/import",
+                  data=b'{"refresh":true}',
+                  headers={"Content-Type": "application/json"},
+              )
+              with urllib.request.urlopen(request, timeout=15) as response:
+                  results = json.load(response)["results"]
+              if not results:
+                  break
+              counts.update(row["status"] for row in results)
+          print("Recheck results", dict(counts))
+          if counts["retry"]:
+              raise SystemExit("X verification incomplete. Temporary failures will be retried next run.")
+          PY

@@ -14,11 +14,9 @@ export function middleware(request: NextRequest) {
   const lang = isLang(explicit) ? explicit : isLang(saved) ? saved : languages[0]?.code ?? "en";
   const headers = new Headers(request.headers);
   headers.set("x-declaude-lang", lang);
-  headers.set("x-declaude-path", request.nextUrl.pathname);
-  headers.set("x-declaude-search", request.nextUrl.search);
   return NextResponse.next({ request: { headers } });
 }
 
 export const config = {
-  matcher: ["/", "/archive", "/reading", "/refunds/:path*", "/p/:path*", "/rules", "/login", "/register"],
+  matcher: ["/", "/archive", "/wall", "/reading", "/refunds/:path*", "/p/:path*", "/rules", "/login", "/register"],
 };

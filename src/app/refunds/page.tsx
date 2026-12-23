@@ -44,7 +44,7 @@ export default async function RefundsPage({ searchParams }: {
           "@context": "https://schema.org",
           "@type": "CollectionPage",
           name: lang === "zh" ? "退款台账" : "Refund ledger",
-          url: absoluteUrl("/refunds", lang === "zh" ? "zh" : undefined),
+          url: absoluteUrl(filters.page > 1 && !filters.kind && !filters.status ? `/refunds?page=${filters.page}` : "/refunds", lang),
           inLanguage: lang,
           description: lang === "zh"
             ? "查阅 Claude 账号停用、订阅与扣费争议的处理进展。每条记录对应一笔由用户登记的退款争议。"

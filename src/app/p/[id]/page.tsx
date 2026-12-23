@@ -27,6 +27,7 @@ export async function generateMetadata({ params }: Props) {
   return pageMetadata({
     path: `/p/${id}`,
     title: excerpt,
+    index: !post.pinned,
     description: {
       zh: `${post.author} 在 DeClaude 旧帖存档中的记录：${post.body.replace(/\s+/g, " ").slice(0, 140)}`,
       en: `${post.author} in the DeClaude past-posts archive: ${post.body.replace(/\s+/g, " ").slice(0, 140)}`,
