@@ -58,7 +58,7 @@ export function HomeTabs({ refunds, poll, cards, tools, wall }: Props) {
     if (active !== "live") {
       setVisited((previous) => previous.has(active) ? previous : new Set(previous).add(active));
     }
-    if (["report", "refund-cases", "after-the-joke", "refund-game"].includes(hash)) {
+    if (["join", "voices", "report", "refund-cases", "after-the-joke", "refund-game"].includes(hash)) {
       const target = document.getElementById(hash);
       target?.focus({ preventScroll: true });
       target?.scrollIntoView();
@@ -96,7 +96,7 @@ export function HomeTabs({ refunds, poll, cards, tools, wall }: Props) {
       </div>
       <div hidden={section !== "wall"} id="report" tabIndex={-1}>
         <a className="return-to-story" href="#refund-cases">{zh ? "← 返回用户经历" : "← Back to user reports"}</a>
-        <h1 className="wall-title">{zh ? "吐槽墙" : "The wall"}</h1>
+        <h1 className="wall-title">{zh ? "𝕏 精选" : "From X"}</h1>
         {(visited.has("wall") || section === "wall") && wall}
       </div>
     </>

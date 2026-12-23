@@ -1,7 +1,5 @@
-import { AuthForm } from "@/components/AuthForm";
+import { redirect } from "next/navigation";
 
-export default async function LoginPage({ searchParams }: {
-  searchParams: Promise<{ next?: string | string[] }>;
-}) {
-  return <AuthForm mode="login" returnToRefund={(await searchParams).next === "refund"} />;
+export default function LegacyPage() {
+  redirect("/#join");
 }

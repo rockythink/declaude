@@ -1,0 +1,42 @@
+.feature .issue-links li {display:grid;grid-template-columns:minmax(0,1fr) 40px;align-items:center;gap:12px}
+.feature .issue-links .charge-share {display:grid;place-items:center;align-content:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);padding:0;font:600 17px system-ui}
+.feature .charge-share::after {display:none}
+.feature .charge-share:hover,.feature .x-options [aria-pressed=true] {background:var(--ink);color:white}
+.campaign-x {padding:clamp(26px,4vw,52px) 2%;scroll-margin:18px}
+.campaign-split {display:grid;grid-template-columns:1fr 1.12fr;align-items:center;gap:6%}
+.campaign-split>div {min-width:0}
+.campaign-x h2 {font:700 clamp(30px,3.7vw,58px)/1.1 var(--font-sans);letter-spacing:-.04em;margin:0;text-wrap:balance}
+.campaign-x em {color:var(--red);font:italic 700 1.15em/1.25 var(--font-editorial)}
+.campaign-x p {margin:14px 0;line-height:1.6;color:var(--ink-soft);font-size:16px}
+.campaign-x .member-pass {display:inline-flex;gap:8px;align-items:center;border:none;background:none;padding:10px 0}
+.campaign-x .member-pass:hover,.x-draft b {color:var(--red)}
+.x-draft {background:#f1efe7;padding:clamp(16px,2.2vw,30px);border-radius:16px}
+.campaign-x :is(select,input) {font:500 16px/1.4 var(--font-sans);max-width:100%;min-width:0;width:100%;padding:11px;color:var(--ink);background:var(--beige);border:1px solid #cecabe;border-radius:9px}
+.x-options {display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.feature .x-options button {background:transparent;border:1px solid #ccc8be;border-radius:22px;font-size:14px;padding:8px 13px}
+.feature .x-options button:hover {border-color:var(--ink)}
+.x-draft p {white-space:pre-line;color:var(--ink);font-size:18px;line-height:1.5}
+.feature .x-post-btn {display:inline-flex;min-height:46px;align-items:center;justify-content:center;border-radius:30px;background:var(--ink);padding:0 22px;color:white;white-space:nowrap;border:0}
+.feature .x-post-btn:hover {background:var(--red);color:white}
+.x-index {border-top:1px solid var(--line);margin-top:36px;padding-top:34px}
+.x-index h2 {font-size:clamp(24px,3vw,38px)}
+.x-index form {display:flex;gap:8px;max-width:680px}
+.x-index [role=status] {font-size:15px;color:var(--red);margin-top:10px}
+.indexed-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:20px;margin-bottom:18px}
+.indexed-grid article {border-top:2px solid var(--red);padding:12px 0;display:grid;gap:8px}
+.indexed-grid small {color:var(--ink-soft)}
+.indexed-grid article>a:last-child {color:var(--red);font-size:14px}
+.campaign-x .poster-dialog {max-height:94svh;overflow:auto}
+.poster-dialog input {margin-bottom:10px}
+@media(max-width:740px){
+  .campaign-x {padding-inline:0}
+  .campaign-split {grid-template-columns:100%;gap:18px}
+  .feature .issue-links li {gap:4px}
+  .feature .issue-links a:not(.charge-share)::after {display:none}
+  .feature .issue-links strong {grid-column:2/-1}
+  .feature .x-options button {padding:8px 10px;font-size:13px}
+  .feature .x-post-btn {padding:0 15px}
+  .campaign-x p {font-size:15px}
+}
+.campaign-x .member-pass b {display:inline;font-size:15px}
+.indexed-grid article {min-width:0;align-content:start;overflow-wrap:anywhere}
