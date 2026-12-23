@@ -39,6 +39,12 @@ export async function getRefundTotals(): Promise<RefundTotals> {
   return { count: row?.count ?? 0, amountCount: row?.amountCount ?? 0, outstandingCents: Number(row?.outstanding ?? 0) };
 }
 
+export async function listRefundSitemapEntries() {
+  return sql<{ id: string; updatedAt: string }>(
+    `select id, updated_at::text as "updatedAt" from refund_cases order by updated_at desc limit 5000`,
+  );
+}
+
 export async function getRefund(id: string, viewerId: string | null) {
   // Read the current snapshot and its history together so a concurrent update
   // cannot show an entry newer than the page's status or outstanding balance.

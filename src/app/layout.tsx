@@ -1,11 +1,19 @@
 import { headers } from "next/headers";
 import type { Metadata } from "next";
 import { HammerCursor } from "@/components/HammerCursor";
+import { JsonLd } from "@/components/JsonLd";
+import { SeoHead } from "@/components/SeoHead";
 import { LangProvider } from "@/components/LangProvider";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { posterUrl } from "@/lib/social-preview";
-import { SITE_NAME } from "@/lib/constants";
+import { GITHUB_URL, SITE_NAME } from "@/lib/constants";
+import {
+  HOME_DESCRIPTION,
+  HOME_TITLE,
+  SITE_ORIGIN,
+  getRequestLang,
+  shareImage,
+} from "@/lib/seo";
 import "./globals.css";
 import "./edition.css";
 import "./campaign.css";
@@ -13,26 +21,28 @@ import "./campaign.css";
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const request = await headers();
-  const host = request.get("x-forwarded-host")?.split(",")[0].trim() || request.get("host");
-  const protocol = request.get("x-forwarded-proto")?.split(",")[0].trim() === "http" ? "http" : "https";
-  const origin = new URL(process.env.SITE_URL || `${protocol}://${host}`);
-  const zh = request.get("x-declaude-lang") === "zh";
-  const title = zh ? "DeClaude · 扣款成功，退款呢？" : "DeClaude · Paid. Now where’s my refund?";
-  const description = zh ? "试试模拟退款，看看 Claude 用户的亲身经历，再读读 Anthropic 的政策与争议。独立讽刺与评论社区。"
-    : "Try the parody refund desk, follow Claude users’ refund reports and read independent commentary on Anthropic.";
-  const poster = {
-    url: posterUrl(origin, zh ? "zh" : "en"),
-    width: 1200,
-    height: 600,
-    alt: zh ? "DeClaude · 盖着 DENIED 印章的模拟小票" : "DeClaude · A mock receipt stamped DENIED",
-  };
+  const lang = await getRequestLang();
+  const title = HOME_TITLE[lang];
+  const description = HOME_DESCRIPTION[lang];
+  const image = shareImage(lang);
   return {
-    metadataBase: origin,
-    title,
+    metadataBase: new URL(SITE_ORIGIN),
+    title: {
+      default: title,
+      template: `%s · ${SITE_NAME}`,
+    },
     description,
-    openGraph: { title, description, siteName: SITE_NAME, type: "website", images: [{ ...poster, type: "image/jpeg" }] },
-    twitter: { card: "summary_large_image", title, description, images: [poster] },
+    applicationName: SITE_NAME,
+    openGraph: {
+      title,
+      description,
+      siteName: SITE_NAME,
+      type: "website",
+      locale: lang === "zh" ? "zh_CN" : "en_US",
+      alternateLocale: lang === "zh" ? ["en_US"] : ["zh_CN"],
+      images: [image],
+    },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }
 
@@ -42,6 +52,24 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang={lang}>
       <body>
+        <SeoHead />
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: SITE_NAME,
+            url: SITE_ORIGIN,
+            description: HOME_DESCRIPTION[lang],
+            inLanguage: ["zh", "en"],
+            publisher: {
+              "@type": "Organization",
+              name: SITE_NAME,
+              url: SITE_ORIGIN,
+              logo: `${SITE_ORIGIN}/icon.png`,
+              sameAs: [GITHUB_URL],
+            },
+          }}
+        />
         <LangProvider initialLang={lang}>
           <div className="page">
             <SiteHeader />

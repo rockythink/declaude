@@ -13,7 +13,7 @@ export function PostThread({ initialPost: post, initialReplies }: { initialPost:
       <Link href="/archive">{lang === "zh" ? "← 旧帖存档" : "← Past posts"}</Link>
       <div className="slip">
         <div className="slip-meta">{post.author} · {formatTime(post.createdAt, lang)}</div>
-        <p className="slip-body">{post.body}</p>
+        <h1 className="slip-body">{post.body}</h1>
         <ReceiptCard post={post} />
       </div>
       {initialReplies.map(reply => (
