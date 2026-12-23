@@ -23,7 +23,10 @@ jobs:
               request = urllib.request.Request(
                   "https://declaude.wtf/api/x/import",
                   data=b'{"refresh":true}',
-                  headers={"Content-Type": "application/json"},
+                  headers={
+                      "Content-Type": "application/json",
+                      "User-Agent": "DeClaude-Refresh/1.0 (+https://github.com/rockythink/declaude)",
+                  },
               )
               with urllib.request.urlopen(request, timeout=15) as response:
                   results = json.load(response)["results"]

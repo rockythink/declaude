@@ -4,7 +4,7 @@ Grok 在站外发现公开帖子。网站仅接受链接，向 X 官方 oEmbed �
 
 ## 调用
 
-向 https://declaude.wtf/api/x/import 发送 POST，使用 Content-Type: application/json。单条公开入口无需账号或密钥，每个来源 IP 每小时最多 12 次，包含复核请求。勿绕过限流。
+向 https://declaude.wtf/api/x/import 发送 POST，使用 Content-Type: application/json。自动化客户端请设置能标识自身的 User-Agent（例如 DeClaude-Grok/1.0），默认 Python-urllib 请求实测会触发 Cloudflare 1010。单条公开入口无需账号或密钥，每个来源 IP 每小时最多 12 次，包含复核请求。勿绕过限流。
 
 ```json
 {"urls":["https://x.com/作者用户名/status/真实数字ID"]}
