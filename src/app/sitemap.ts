@@ -8,14 +8,26 @@ export const dynamic = "force-dynamic";
 
 const publicPaths = ["/", "/reading", "/refunds", "/archive", "/rules"] as const;
 
+// Next.js resolveSitemap interpolates loc and hreflang hrefs into XML as-is.
+// Query strings such as ?issue=refund-terms&lang=zh must escape & before that write.
+function xmlEscape(value: string) {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&apos;");
+}
+
 function entry(path: string, lastModified?: Date): MetadataRoute.Sitemap[number] {
+  const url = absoluteUrl(path);
   return {
-    url: absoluteUrl(path),
+    url: xmlEscape(url),
     lastModified,
     alternates: {
       languages: {
-        en: absoluteUrl(path),
-        zh: absoluteUrl(path, "zh"),
+        en: xmlEscape(url),
+        zh: xmlEscape(absoluteUrl(path, "zh")),
       },
     },
   };
