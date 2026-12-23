@@ -13,15 +13,14 @@ async function loadArt(src: string) {
   return image;
 }
 
-function drawPoster(canvas: HTMLCanvasElement, member: Member, zh: boolean, logo: HTMLImageElement, art: HTMLImageElement) {
+function drawPoster(canvas: HTMLCanvasElement, member: Member, zh: boolean, logo: HTMLImageElement, wordmark: HTMLImageElement, art: HTMLImageElement) {
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("Canvas unavailable");
   ctx.fillStyle = "#faf8ef";
   ctx.fillRect(0, 0, 1080, 1350);
   ctx.drawImage(logo, 60, 52, 94, 94);
   ctx.fillStyle = "#211f1c";
-  ctx.font = "800 58px system-ui";
-  ctx.fillText("DeClaude", 168, 120);
+  ctx.drawImage(wordmark, 165, 61, 352, 72);
   ctx.font = "bold 28px monospace";
   ctx.textAlign = "right";
   ctx.fillText(zh ? "社区会员" : "MEMBER", 1010, 108);
@@ -55,10 +54,10 @@ export function MemberPass({ username, joined }: Member) {
   useEffect(() => {
     if (state !== "loading") return;
     let cancelled = false;
-    Promise.all([loadArt("/paint-mark.webp"), loadArt("/receipt.webp")])
-      .then(([logo, art]) => {
+    Promise.all([loadArt("/paint-mark.webp"), loadArt("/declaude.svg"), loadArt("/receipt.webp")])
+      .then(([logo, wordmark, art]) => {
         if (cancelled || !poster.current) return;
-        drawPoster(poster.current, { username, joined }, zh, logo, art);
+        drawPoster(poster.current, { username, joined }, zh, logo, wordmark, art);
         setState("ready");
       })
       .catch(() => { if (!cancelled) setState("failed"); });

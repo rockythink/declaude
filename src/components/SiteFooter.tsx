@@ -10,7 +10,7 @@ export function SiteFooter() {
   const copy = t(lang);
   return (
     <footer className="site-footer">
-      <p className="footer-brand">{copy.siteName}</p>
+      <img className="footer-brand" src="/declaude.svg" width="98" height="20" alt={copy.siteName} />
       <p>{copy.disclaimer}</p>
       <p className="footer-links">
         <Link href="/refunds">{lang === "zh" ? "退款台账" : "Refund ledger"}</Link>

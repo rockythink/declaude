@@ -1,5 +1,6 @@
 "use client";
 
+import { HomeVoices, RefundLetter } from "./HomeVoices";
 import Link from "next/link";
 import { useRef, type ReactNode } from "react";
 import { issues } from "@/lib/boycott";
@@ -10,8 +11,9 @@ import { RefundRows } from "./RefundViews";
 import { InkArt, type InkPoint } from "./InkArt";
 import { RefundSimulator } from "./RefundSimulator";
 
-export function HomeStories({ refunds, children }: {
+export function HomeStories({ refunds, poll, children }: {
   refunds: RefundCase[];
+  poll: ReactNode;
   children: ReactNode;
 }) {
   const { lang } = useLang();
@@ -36,6 +38,8 @@ export function HomeStories({ refunds, children }: {
         <InkArt art="receipt" lastPrint={lastPrint} />
       </section>
 
+      <HomeVoices />
+
       <section className="spread" id="refund-cases" tabIndex={-1}>
         <div className="feature-text">
           <h2>{zh ? "钱退了吗？" : <>Did they<br />get it back?</>}</h2>
@@ -48,6 +52,7 @@ export function HomeStories({ refunds, children }: {
           <div className="feature-links">
             <a href="#wall">{zh ? "去吐槽墙聊聊" : "Join the conversation"} ↗</a>
           </div>
+          <RefundLetter />
         </div>
         <InkArt art="ledger" lastPrint={lastPrint} />
       </section>
@@ -56,11 +61,15 @@ export function HomeStories({ refunds, children }: {
         <div className="feature-text">
           <h2>{zh ? <>为什么抵制<br />Claude？</> : <>Why boycott<br />Claude?</>}</h2>
           <p>{zh
-            ? "我们主张暂停续费。一个具体原因是，按 Anthropic 的消费者条款，终止原因可能决定剩余订阅费能否退回。我们认为，用户有权看到理由和计算过程。"
-            : "We’re asking subscribers to pause renewals. Under Anthropic’s consumer terms, the reason it ends access can determine whether unused fees come back. We want a clear explanation and an itemized decision."}</p>
+            ? "我们主张暂停续费。除了账单，我们还想追问产品改动、作品来源和隐私选择。"
+            : "We’re calling for a pause on renewals. Our concerns extend from billing to product changes, authors’ rights and privacy."}</p>
           <div className="issue-links">
             {issues.map((issue) => (
-              <a key={issue.id} href={`/reading#${issue.id}`}>{issue[lang].title}<span aria-hidden="true">↗</span></a>
+              <article key={issue.id}>
+                <h3><a href={`/reading#${issue.id}`}>{issue[lang].title} <span aria-hidden="true">↗</span></a></h3>
+                <p>{issue[lang].brief}</p>
+                <a target="_blank" rel="noopener noreferrer" href={issue.sources[0].url}>{issue.sources[0][lang]} ↗</a>
+              </article>
             ))}
           </div>
           <div className="feature-actions">
@@ -71,6 +80,7 @@ export function HomeStories({ refunds, children }: {
         </div>
         <InkArt art="phone" lastPrint={lastPrint} />
       </section>
+      {poll}
     </div>
   );
 }

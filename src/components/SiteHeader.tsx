@@ -28,7 +28,7 @@ export function SiteHeader({ member }: Props) {
       <div className="masthead-top">
         <a href="/#live" className="brand-lockup">
           <img src="/paint-mark.webp" width="36" height="36" alt="" />
-          {copy.siteName}
+          <img className="wordmark" src="/declaude.svg" width="147" height="30" alt={copy.siteName} />
         </a>
         <div className="masthead-nav">
           <button

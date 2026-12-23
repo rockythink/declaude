@@ -35,6 +35,7 @@ export default async function HomePage() {
   return (
     <HomeTabs
       refunds={refunds.slice(0, 2)}
+      poll={poll}
       cards={<DoublespeakCards />}
       tools={{
         game: <VentGame loggedIn={Boolean(user)} />,

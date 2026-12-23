@@ -416,7 +416,8 @@ main .tool-index button:hover {background:var(--ink)}
 .masthead {border:0;margin:0 0 24px}
 .masthead-top {min-height:94px}
 .brand-lockup {font-size:24px;font-weight:750;letter-spacing:-.055em;gap:8px}
-.brand-lockup img {width:36px;height:36px;flex-shrink:0}
+.brand-lockup .wordmark {height:1.2em;width:auto;display:block}
+.brand-lockup img:first-child {width:36px;height:36px;flex-shrink:0}
 .masthead-nav {font-weight:550}
 .masthead-nav .nav-cta {border-radius:100px;font-weight:550}
 .feature {
@@ -508,8 +509,8 @@ main .tool-index button:hover {background:var(--ink)}
 @media(max-width:740px) {
   .page {width:calc(100% - 36px)}
   .masthead {margin-bottom:15px}
-  .brand-lockup {font-size:21px;gap:6px}
-.brand-lockup img {width:30px;height:30px;flex-shrink:0}
+  .brand-lockup {font-size:19px;gap:5px}
+.brand-lockup img:first-child {width:30px;height:30px;flex-shrink:0}
   .spread {display:flex;flex-direction:column-reverse;justify-content:center;gap:20px;padding:32px 0}
   .ink-stage {width:min(100%,clamp(136px,32svh,345px))}
   .feature-text {width:100%;max-width:450px}
@@ -543,11 +544,11 @@ main .tool-index button:hover {background:var(--ink)}
   .feature-actions {gap:9px}
   .feature-actions .primary {padding-inline:12px}
 }
-@media(max-width:375px) {
+@media(max-width:389px) {
   .page {width:calc(100% - 28px)}
-  .brand-lockup {font-size:18px;gap:4px}
-.brand-lockup img {width:25px;height:25px;flex-shrink:0}
-  .masthead-nav {flex-wrap:nowrap}
+  .brand-lockup {font-size:16px;gap:3px}
+.brand-lockup img:first-child {width:25px;height:25px;flex-shrink:0}
+  .masthead-nav {flex-wrap:nowrap;font-size:12px}
   .masthead-nav .lang-switch,.masthead-nav a {padding-inline:5px;white-space:nowrap}
   .masthead-nav .nav-cta {padding-inline:8px}
 }
@@ -614,7 +615,7 @@ body:has(.poster-dialog[open]) {overflow:hidden}
   .member-pass img {transition:transform .25s var(--ink-out)}
 }
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-  .brand-lockup:hover img,.member-pass:hover img {transform:rotate(-16deg) scale(1.14)}
+  .brand-lockup:hover img:first-child,.member-pass:hover img {transform:rotate(-16deg) scale(1.14)}
   .feature-actions .primary:hover {transform:translateY(-3px)}
   .feature-actions .primary:active {transform:scale(.96)}
 }
@@ -624,7 +625,6 @@ body:has(.poster-dialog[open]) {overflow:hidden}
 }
 
 .issue-links {margin:0 0 22px;border-top:1px solid var(--line)}
-.feature .issue-links a {display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);min-height:46px}
 .issue-links span,.editorial-references a,.editorial-close a {color:var(--red)}
 .editorial-page {max-width:980px;margin:auto}
 .issue-records {margin:26px 0;border-top:1px solid var(--line)}
@@ -641,4 +641,45 @@ body:has(.poster-dialog[open]) {overflow:hidden}
 @media(max-width:740px) {
   .feature .issue-links a {font-size:14px}
   .issue-record p,.editorial-close {font-size:15px}
+}
+
+.home-voices, main .feature .defection-poll {
+  border:solid var(--line);
+  border-width:1px 0;
+  padding:36px 2%;
+  background:none;
+  box-shadow:none;
+  border-radius:0;
+  margin:0;
+}
+.home-voices header {display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+.home-voices header a {flex:none}
+.home-voices h2,main .feature .defection-poll h2 {margin:0;font:680 clamp(24px,3vw,44px)/1.14 var(--font-sans);letter-spacing:-.035em}
+.home-voices>p,.home-voices time {color:var(--ink-soft);font-size:13px}
+.home-voices>div {display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-top:24px}
+.home-voices article {border-top:2px solid var(--red);display:flex;flex-wrap:wrap;align-content:space-between;align-items:baseline;gap:4px 12px}
+.home-voices article p {width:100%;font:520 clamp(17px,1.45vw,21px)/1.5 var(--font-editorial);margin:14px 0}
+.home-voices article a,.feature .issue-links article>a {color:var(--red);font-size:14px}
+.home-voices article a:hover,.feature .issue-links article>a:hover {text-decoration:underline}
+.refund-letter {border-top:1px solid var(--line);margin-top:14px;font-size:15px;line-height:1.6}
+.refund-letter summary {padding:14px 0;font-weight:600}
+.refund-letter p {margin:0 0 12px}
+.refund-letter p[lang] {border-left:2px solid var(--red);padding-left:14px;user-select:all}
+.issue-links article {padding:14px 0;border-bottom:1px solid var(--line)}
+.issue-links h3 {margin:0;line-height:1.25}
+.feature .issue-links h3 a {font-size:18px;font-weight:650}
+.issue-links p {margin:6px 0;color:var(--ink-soft);font-size:15px;line-height:1.5}
+main .feature .defection-poll {display:grid;grid-template-columns:1.02fr 1fr;gap:4%;align-items:center}
+.feature .defection-poll .roast-head {display:block;margin:0}
+.feature .defection-poll .roast-head p {margin:14px 0;font-size:16px;color:var(--ink-soft)}
+.feature .defection-poll .roast-head a {color:var(--red)}
+.feature .poll-list {grid-template-columns:repeat(2,1fr)}
+.feature .poll-choice {background:none;justify-content:center;text-align:center;padding:8px;border-radius:24px;line-height:1.3;height:100%}
+.feature .poll-choice:enabled:hover {background:var(--ink);color:white}
+.feature .poll-choice:disabled {opacity:.65}
+@media(max-width:740px) {
+  .home-voices,main .feature .defection-poll {max-width:450px;margin:auto;padding:24px 0}
+  .home-voices>div,main .feature .defection-poll {grid-template-columns:1fr;gap:18px}
+  .home-voices article p {margin:9px 0 3px;font-size:16px}
+  .home-voices header a,.feature .poll-choice {font-size:14px}
 }

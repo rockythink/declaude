@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
+import type { PollBoard } from "@/lib/poll-shared";
+import { DefectionPoll } from "./DefectionPoll";
 import { HomeStories } from "./HomeStories";
 import type { RefundCase } from "@/lib/refund-ledger";
 import { useLang } from "./LangProvider";
@@ -40,12 +42,13 @@ function useSection() {
 
 type Props = {
   refunds: RefundCase[];
+  poll: PollBoard;
   cards: ReactNode;
   wall: ReactNode;
   tools: Record<Tool, ReactNode>;
 };
 
-export function HomeTabs({ refunds, cards, tools, wall }: Props) {
+export function HomeTabs({ refunds, poll, cards, tools, wall }: Props) {
   const { section, tool, hash } = useSection();
   const zh = useLang().lang === "zh";
   const [visited, setVisited] = useState(new Set<string>());
@@ -68,7 +71,7 @@ export function HomeTabs({ refunds, cards, tools, wall }: Props) {
   const next = toolsList[(index + 1) % toolsList.length];
   return (
     <>
-      <div hidden={section !== "live"}><HomeStories refunds={refunds}>{cards}</HomeStories></div>
+      <div hidden={section !== "live"}><HomeStories refunds={refunds} poll={section === "live" && <DefectionPoll initial={poll} home />}>{cards}</HomeStories></div>
       <div hidden={section !== "roast"}>
         <a className="return-to-story" href="#refund-game">{zh ? "← 返回模拟退款" : "← Back to the refund desk"}</a>
         <header className="tool-index">
