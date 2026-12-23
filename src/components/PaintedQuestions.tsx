@@ -2,12 +2,7 @@
 export function PaintedQuestions({ traditional }: { traditional: boolean }) {
   return (
     <svg className="painted-questions" aria-hidden="true" viewBox="0 0 236 132" fill="currentColor">
-      <defs>
-        <filter id="brush-grain" x="-5%" y="-6%" width="110%" height="112%" colorInterpolationFilters="sRGB">
-          <feTurbulence type="fractalNoise" baseFrequency=".42" numOctaves="3" seed="9" result="grain" />
-          <feDisplacementMap in="SourceGraphic" in2="grain" scale="4.2" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-      </defs>
+      <BrushGrain />
       <g filter="url(#brush-grain)">
         {/* 十 */}
         <path d="M10 48Q39 46 105 39L101 42L111 41L106 44L109 52L104 53L110 55Q64 56 7 66L11 63L5 64L8 60L6 52L17 49Z" />
@@ -35,6 +30,28 @@ export function PaintedQuestions({ traditional }: { traditional: boolean }) {
         <circle cx="222" cy="28" r="2"/><circle cx="229" cy="23" r="1.1"/>
         <circle cx="225" cy="34" r=".7"/><circle cx="107" cy="100" r="1.4"/>
       </g>
+    </svg>
+  );
+}
+
+// Keep translated glyphs in the browser's shaping engine, including joined scripts.
+function BrushGrain({ scale = 4.2 }: { scale?: number }) {
+  return (
+    <defs>
+      <filter id="brush-grain" x="-10%" y="-30%" width="120%" height="160%" colorInterpolationFilters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".42" numOctaves="3" seed="9" result="grain" />
+        <feDisplacementMap in="SourceGraphic" in2="grain" scale={scale} xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  );
+}
+
+export function PaintStroke() {
+  return (
+    <svg className="paint-stroke" aria-hidden="true" viewBox="0 0 236 18" preserveAspectRatio="none" fill="currentColor">
+      <BrushGrain scale={2.6} />
+      <path d="M4 12Q61 -1 231 4L210 6L226 8Q86 7 16 17L19 14L1 16L13 12Z" />
+      <path d="M2 10Q85 -2 214 2Q80 1 2 10M28 17Q111 7 207 10Q111 9 28 17" />
     </svg>
   );
 }

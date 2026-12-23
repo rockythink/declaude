@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { PaintedQuestions } from "./PaintedQuestions";
+import { PaintedQuestions, PaintStroke } from "./PaintedQuestions";
 import { usePaperMotion } from "./usePaperMotion";
 import { issues } from "@/lib/boycott";
 import { issuePath } from "@/lib/social-preview";
@@ -80,7 +80,7 @@ export function Charges() {
         <h1 id="charge-title">
           <em>
             {tr(zh ? "十问" : "Ten Questions")}
-            {zh && <PaintedQuestions traditional={locale === "zh-Hant"} />}
+            {zh ? <PaintedQuestions traditional={locale === "zh-Hant"} /> : <PaintStroke />}
           </em>{" "}
           <span>{tr(zh ? "Anthropic" : "for Anthropic")}</span>
         </h1>
