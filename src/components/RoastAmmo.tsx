@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { shareUrl } from "@/lib/social-preview";
 import { useSiteUrl } from "@/lib/use-site-url";
-import { t } from "@/lib/copy";
 import { buildRoast, roastCount, type RoastLang } from "@/lib/roast";
 import { useLang } from "./LangProvider";
 
@@ -21,8 +20,7 @@ function readRisk() {
 
 export function RoastAmmo() {
   const siteUrl = useSiteUrl();
-  const { lang: siteLang } = useLang();
-  const copy = t(siteLang);
+  const { lang: siteLang, copy } = useLang();
   const [lang, setLang] = useState<RoastLang>(siteLang);
   const [index, setIndex] = useState(0);
   const [usd, setUsd] = useState("");

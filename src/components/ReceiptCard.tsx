@@ -1,12 +1,11 @@
 "use client";
 
-import { t } from "@/lib/copy";
 import { formatUsd } from "@/lib/format";
 import type { PostCard } from "@/lib/types";
 import { useLang } from "./LangProvider";
 
 export function ReceiptCard({ post }: { post: PostCard }) {
-  const copy = t(useLang().lang);
+  const { copy } = useLang();
   const show = post.lostCents != null || post.unusedDays != null || post.tag === "封号不退钱";
   if (!show || post.pinned) return null;
 

@@ -7,10 +7,10 @@ import { useLang } from "./LangProvider";
 import { ReceiptCard } from "./ReceiptCard";
 
 export function PostThread({ initialPost: post, initialReplies }: { initialPost: PostCard; initialReplies: ReplyCard[] }) {
-  const { lang } = useLang();
+  const { lang, tr } = useLang();
   return (
     <article className="thread">
-      <Link href="/archive">{lang === "zh" ? "← 旧帖存档" : "← Past posts"}</Link>
+      <Link href="/archive">{tr(lang === "zh" ? "← 旧帖存档" : "← Past posts")}</Link>
       <div className="slip">
         <div className="slip-meta">{post.author} · {formatTime(post.createdAt, lang)}</div>
         <h1 className="slip-body">{post.body}</h1>
@@ -22,7 +22,7 @@ export function PostThread({ initialPost: post, initialReplies }: { initialPost:
           <p className="slip-body">{reply.body}</p>
         </div>
       ))}
-      <Link href="/#join">{lang === "zh" ? "去 𝕏 继续讨论" : "Continue on 𝕏"} ↗</Link>
+      <Link href="/#join">{tr(lang === "zh" ? "去 𝕏 继续讨论" : "Continue on 𝕏")} ↗</Link>
     </article>
   );
 }

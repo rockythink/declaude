@@ -1,7 +1,4 @@
-.feature .issue-links li {display:grid;grid-template-columns:minmax(0,1fr) 40px;align-items:center;gap:12px}
-.feature .issue-links .charge-share {display:grid;place-items:center;align-content:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);padding:0;font:600 17px system-ui}
-.feature .charge-share::after {display:none}
-.feature .charge-share:hover,.feature .x-options [aria-pressed=true] {background:var(--ink);color:white}
+.feature .x-options [aria-pressed=true] {background:var(--ink);color:white}
 .campaign-x {padding:clamp(26px,4vw,52px) 2%;scroll-margin:18px}
 .campaign-split {display:grid;grid-template-columns:1fr 1.12fr;align-items:center;gap:6%}
 .campaign-split>div {min-width:0}
@@ -31,9 +28,6 @@
 @media(max-width:740px){
   .campaign-x {padding-inline:0}
   .campaign-split {grid-template-columns:100%;gap:18px}
-  .feature .issue-links li {gap:4px}
-  .feature .issue-links a:not(.charge-share)::after {display:none}
-  .feature .issue-links strong {grid-column:2/-1}
   .feature .x-options button {padding:8px 10px;font-size:13px}
   .feature .x-post-btn {padding:0 15px}
   .campaign-x p {font-size:15px}
@@ -47,3 +41,5 @@
 .x-wall .x-card blockquote {overflow-wrap:anywhere}
 .x-wall .chip {display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .x-wall h1 {font-size:clamp(24px,4vw,46px);line-height:1.15;margin:8px 0}
+.campaign-x {position:relative}
+.join-anchor {position:absolute;top:0;scroll-margin-top:18px}

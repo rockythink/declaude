@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { t } from "@/lib/copy";
 import { downloadCanvas, drawShareCard } from "@/lib/share-card";
 
 import { useLang } from "./LangProvider";
@@ -26,8 +25,7 @@ const SIGNAL_EN: Record<string, string> = {
 export function RiskScanner() {
   const [result, setResult] = useState<Result | null>(null);
   const [scanning, setScanning] = useState(false);
-  const { lang } = useLang();
-  const copy = t(lang);
+  const { lang, copy, tr } = useLang();
 
   function scan() {
     setScanning(true);
@@ -59,7 +57,7 @@ export function RiskScanner() {
   return (
     <section className="scanner" aria-label={copy.scanAria}>
       <div className="scanner-head">
-        <h2><svg width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" fill="none" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6M1 12h22"/></svg>{lang === "zh" ? "封号风险检测" : "Ban risk scanner"}</h2>
+        <h2><svg width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" fill="none" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6M1 12h22"/></svg>{tr(lang === "zh" ? "封号风险检测" : "Ban risk scanner")}</h2>
         <div className="scanner-note">
           <p>{copy.scanLocal}</p>
 
@@ -74,7 +72,7 @@ export function RiskScanner() {
           </svg>
           <div>
             <p>{copy.scanTitle}</p>
-            <small>{lang === "zh" ? "根据浏览器信号打分，仅供娱乐。" : "A just-for-fun score from your browser."}</small>
+            <small>{tr(lang === "zh" ? "根据浏览器信号打分，仅供娱乐。" : "A just-for-fun score from your browser.")}</small>
             <button type="button" className="btn" onClick={scan} disabled={scanning}>
           {scanning ? copy.scanBusy : copy.scanStart + " →"}
             </button>

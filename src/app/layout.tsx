@@ -1,4 +1,5 @@
-import { headers } from "next/headers";
+import { getLocale } from "@/lib/locale-server";
+import { languages } from "@/lib/lang";
 import type { Metadata } from "next";
 import { HammerCursor } from "@/components/HammerCursor";
 import { JsonLd } from "@/components/JsonLd";
@@ -10,19 +11,20 @@ import {
   HOME_DESCRIPTION,
   HOME_TITLE,
   SITE_ORIGIN,
-  getRequestLang,
   shareImage,
 } from "@/lib/seo";
 import "./globals.css";
 import "./edition.css";
 import "./campaign.css";
+import "./charges.css";
+import "./languages.css";
 
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const lang = await getRequestLang();
-  const title = HOME_TITLE[lang];
-  const description = HOME_DESCRIPTION[lang];
+  const { lang, locale, tr } = await getLocale();
+  const title = tr(HOME_TITLE[lang]);
+  const description = tr(HOME_DESCRIPTION[lang]);
   const image = shareImage(lang);
   return {
     metadataBase: new URL(SITE_ORIGIN),
@@ -37,7 +39,7 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       siteName: SITE_NAME,
       type: "website",
-      locale: lang === "zh" ? "zh_CN" : "en_US",
+      locale: locale.replace("-", "_"),
       alternateLocale: lang === "zh" ? ["en_US"] : ["zh_CN"],
       images: [image],
     },
@@ -46,10 +48,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const request = await headers();
-  const lang = request.get("x-declaude-lang") === "zh" ? "zh" : "en";
+  const { lang, locale, messages, manual, tr } = await getLocale();
   return (
-    <html lang={lang}>
+    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
       <body>
         <JsonLd
           data={{
@@ -57,8 +58,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             "@type": "WebSite",
             name: SITE_NAME,
             url: SITE_ORIGIN,
-            description: HOME_DESCRIPTION[lang],
-            inLanguage: ["zh", "en"],
+            description: tr(HOME_DESCRIPTION[lang]),
+            inLanguage: Object.keys(languages),
             publisher: {
               "@type": "Organization",
               name: SITE_NAME,
@@ -68,7 +69,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             },
           }}
         />
-        <LangProvider initialLang={lang}>
+        <LangProvider locale={locale} messages={messages} manual={manual}>
           <div className="page">
             <SiteHeader />
             <main>{children}</main>

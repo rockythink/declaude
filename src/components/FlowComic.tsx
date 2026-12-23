@@ -1,6 +1,5 @@
 "use client";
 
-import { t } from "@/lib/copy";
 import { useLang } from "./LangProvider";
 
 const STEPS = [
@@ -11,7 +10,7 @@ const STEPS = [
 ] as const;
 
 export function FlowComic() {
-  const copy = t(useLang().lang);
+  const { copy } = useLang();
   return (
     <section className="flow-comic" aria-label={copy.flowAria}>
       <h2>{copy.flowTitle}</h2>

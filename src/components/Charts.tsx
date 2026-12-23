@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { TAG_LABEL, t } from "@/lib/copy";
+import { TAG_LABEL } from "@/lib/copy";
 import { formatUsd } from "@/lib/format";
 import type { Tag } from "@/lib/constants";
 import type { Stats } from "@/lib/types";
@@ -38,18 +38,17 @@ export function Charts({ initial }: { initial: Stats }) {
   const lossMax = Math.max(1, ...buckets.map((item) => item.cents));
   const lostPosts = buckets.reduce((sum, item) => sum + item.count, 0);
   const fills = ["#1b1612", "#8a3b12", "#c4160c", "#d97757", "#191918"];
-  const { lang } = useLang();
-  const copy = t(lang);
+  const { lang, copy, tr } = useLang();
 
   return (
     <section className="charts" aria-label={copy.tagsTitle}>
       <article>
         <h2>{copy.tagsTitle}</h2>
-        <small>{lang === "zh" ? "两张图表均含开站展示基数" : "Both charts include launch presets."}</small>
+        <small>{tr(lang === "zh" ? "两张图表均含开站展示基数" : "Both charts include launch presets.")}</small>
         <ul className="bar-chart">
           {tags.map((item) => (
             <li key={item.tag}>
-              <span>{TAG_LABEL[lang][item.tag as Tag] ?? item.tag}</span>
+              <span>{tr(TAG_LABEL[lang][item.tag as Tag] ?? item.tag)}</span>
               <i style={{ width: `${(item.count / tagMax) * 100}%` }} />
               <b>{item.count}</b>
             </li>

@@ -1,7 +1,8 @@
+import { getLocale } from "@/lib/locale-server";
 import { Editorial } from "@/components/Editorial";
 import { JsonLd } from "@/components/JsonLd";
 import { issues } from "@/lib/boycott";
-import { SITE_ORIGIN, absoluteUrl, getRequestLang, pageMetadata } from "@/lib/seo";
+import { SITE_ORIGIN, absoluteUrl, pageMetadata } from "@/lib/seo";
 
 type Props = { searchParams: Promise<{ issue?: string }> };
 
@@ -31,7 +32,7 @@ export async function generateMetadata({ searchParams }: Props) {
 
 export default async function ReadingPage({ searchParams }: Props) {
   const { issue } = await searchParams;
-  const lang = await getRequestLang();
+  const { lang, locale, tr } = await getLocale();
   const entry = issues.find((item) => item.id === issue);
   const headline = entry ? entry[lang].title : lang === "zh" ? "为什么抵制 Claude？" : "Why boycott Claude?";
   const description = entry
@@ -47,13 +48,13 @@ export default async function ReadingPage({ searchParams }: Props) {
         data={{
           "@context": "https://schema.org",
           "@type": "Article",
-          headline,
+          headline: tr(headline),
           dateModified: "2026-12-23",
-          inLanguage: lang,
+          inLanguage: locale,
           author: { "@type": "Organization", name: "DeClaude", url: SITE_ORIGIN },
           publisher: { "@type": "Organization", name: "DeClaude", url: SITE_ORIGIN },
-          mainEntityOfPage: absoluteUrl(pagePath, lang === "zh" ? "zh" : undefined),
-          description,
+          mainEntityOfPage: absoluteUrl(pagePath, locale),
+          description: tr(description),
         }}
       />
       <Editorial initialIssue={entry?.id} />

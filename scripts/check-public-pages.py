@@ -47,7 +47,7 @@ def verify(url):
     parsed = urlsplit(url)
     issue = parse_qs(parsed.query).get("issue")
     if issue:
-        assert image == public + "/api/issue-card/" + issue[0], url
+        assert image.split("?")[0] == public + "/api/issue-card/" + issue[0], url
     if parsed.path == "/wall":
         assert 1 <= page.cards <= 12, url
     elif parsed.path == "/":

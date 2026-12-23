@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { t } from "@/lib/copy";
 import { FAKE_SUPPORT_REPLY, FAKE_SUPPORT_REPLY_EN, nextOfficialese, OFFICIALESE, OFFICIALESE_EN } from "@/lib/parody";
 import { useLang } from "./LangProvider";
 
@@ -11,8 +10,7 @@ type Props = {
 };
 
 export function ParodyDesk({ stampMode, onToggleStamp }: Props) {
-  const { lang } = useLang();
-  const copy = t(lang);
+  const { lang, copy } = useLang();
   const [line, setLine] = useState<string>(lang === "en" ? OFFICIALESE_EN[0] : OFFICIALESE[0]);
   const [copied, setCopied] = useState(false);
 

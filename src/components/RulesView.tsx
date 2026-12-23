@@ -1,10 +1,9 @@
 "use client";
 
-import { t } from "@/lib/copy";
 import { useLang } from "./LangProvider";
 
 export function RulesView() {
-  const copy = t(useLang().lang);
+  const { copy } = useLang();
   return (
     <article className="rules-page">
       <p className="desk-kicker">{copy.rulesKicker}</p>

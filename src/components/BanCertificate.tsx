@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { shareUrl } from "@/lib/social-preview";
 import { useSiteUrl } from "@/lib/use-site-url";
-import { t } from "@/lib/copy";
 import { downloadCanvas } from "@/lib/share-card";
 import { useLang } from "./LangProvider";
 
@@ -39,8 +38,7 @@ const CHARGES = {
 
 export function BanCertificate() {
   const siteUrl = useSiteUrl();
-  const { lang } = useLang();
-  const copy = t(lang);
+  const { lang, copy } = useLang();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [name, setName] = useState("banned-dev");
   const [usd, setUsd] = useState("250");

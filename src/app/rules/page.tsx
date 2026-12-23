@@ -1,7 +1,8 @@
+import { getLocale } from "@/lib/locale-server";
 import { JsonLd } from "@/components/JsonLd";
 import { RulesView } from "@/components/RulesView";
 import { t } from "@/lib/copy";
-import { absoluteUrl, getRequestLang, pageMetadata } from "@/lib/seo";
+import { absoluteUrl, pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata() {
   return pageMetadata({
@@ -15,7 +16,7 @@ export async function generateMetadata() {
 }
 
 export default async function RulesPage() {
-  const lang = await getRequestLang();
+  const { lang, locale, tr } = await getLocale();
   const copy = t(lang);
   return (
     <>
@@ -23,10 +24,10 @@ export default async function RulesPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "WebPage",
-          name: copy.rulesTitle,
-          url: absoluteUrl("/rules", lang === "zh" ? "zh" : undefined),
-          inLanguage: lang,
-          description: [copy.rule1, copy.rule2, copy.rule3, copy.rule4].join(" "),
+          name: tr(copy.rulesTitle),
+          url: absoluteUrl("/rules", locale),
+          inLanguage: locale,
+          description: [copy.rule1, copy.rule2, copy.rule3, copy.rule4].map(tr).join(" "),
         }}
       />
       <RulesView />

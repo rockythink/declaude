@@ -1,8 +1,9 @@
+import { getLocale } from "@/lib/locale-server";
 import { JsonLd } from "@/components/JsonLd";
 import { RefundList } from "@/components/RefundViews";
 import { isRefundKind, isRefundStatus, refundKinds } from "@/lib/refund-ledger";
 import { getRefundTotals, listRefunds, refundPageSize } from "@/lib/refunds";
-import { absoluteUrl, getRequestLang, pageMetadata } from "@/lib/seo";
+import { absoluteUrl, pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ searchParams }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -34,7 +35,7 @@ export default async function RefundsPage({ searchParams }: {
     status: isRefundStatus(params.status) ? params.status : null,
     page: Number.isSafeInteger(page) && page > 0 && page <= 1_000_000 ? page : 1,
   };
-  const lang = await getRequestLang();
+  const { lang, locale, tr } = await getLocale();
   const [rows, totals] = await Promise.all([listRefunds(filters), getRefundTotals()]);
   const visible = rows.slice(0, refundPageSize);
   return (
@@ -44,8 +45,8 @@ export default async function RefundsPage({ searchParams }: {
           "@context": "https://schema.org",
           "@type": "CollectionPage",
           name: lang === "zh" ? "退款台账" : "Refund ledger",
-          url: absoluteUrl(filters.page > 1 && !filters.kind && !filters.status ? `/refunds?page=${filters.page}` : "/refunds", lang),
-          inLanguage: lang,
+          url: absoluteUrl(filters.page > 1 && !filters.kind && !filters.status ? `/refunds?page=${filters.page}` : "/refunds", locale),
+          inLanguage: locale,
           description: lang === "zh"
             ? "查阅 Claude 账号停用、订阅与扣费争议的处理进展。每条记录对应一笔由用户登记的退款争议。"
             : "Follow refund disputes over Claude account suspensions, subscriptions and charges. Each case is a report filed by a user.",

@@ -13,7 +13,7 @@ async function loadArt(src: string) {
   return image;
 }
 
-function drawPoster(canvas: HTMLCanvasElement, signatureData: Signature, zh: boolean, logo: HTMLImageElement, wordmark: HTMLImageElement, art: HTMLImageElement) {
+function drawPoster(canvas: HTMLCanvasElement, signatureData: Signature, heading: string, logo: HTMLImageElement, wordmark: HTMLImageElement, art: HTMLImageElement) {
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("Canvas unavailable");
   ctx.fillStyle = "#faf8ef";
@@ -30,7 +30,7 @@ function drawPoster(canvas: HTMLCanvasElement, signatureData: Signature, zh: boo
   ctx.globalCompositeOperation = "source-over";
   ctx.textAlign = "center";
   ctx.font = "800 68px system-ui";
-  ctx.fillText(zh ? "我选择暂停续费。" : "I QUIT CLAUDE.", 540, 990, 938);
+  ctx.fillText(heading, 540, 990, 938);
   ctx.fillStyle = "#b03f22";
   const signature = signatureData.username ? "@" + signatureData.username : "#DeClaude";
   const size = Math.min(66, Math.floor(930 * 68 / ctx.measureText(signature).width));
@@ -47,7 +47,8 @@ function drawPoster(canvas: HTMLCanvasElement, signatureData: Signature, zh: boo
 
 export function ProtestPoster({ reason }: { reason: string }) {
   const [username, setUsername] = useState("");
-  const zh = useLang().lang === "zh";
+  const { lang, tr } = useLang();
+  const zh = lang === "zh";
   const dialog = useRef<HTMLDialogElement>(null);
   const poster = useRef<HTMLCanvasElement>(null);
   const [state, setState] = useState<"idle" | "loading" | "ready" | "failed">("idle");
@@ -58,14 +59,14 @@ export function ProtestPoster({ reason }: { reason: string }) {
     Promise.all([loadArt("/paint-mark.webp"), loadArt("/declaude.svg"), loadArt("/receipt.webp")])
       .then(([logo, wordmark, art]) => {
         if (cancelled || !poster.current) return;
-        drawPoster(poster.current, { username, reason }, zh, logo, wordmark, art);
+        drawPoster(poster.current, { username, reason }, tr(zh ? "我选择暂停续费。" : "I QUIT CLAUDE."), logo, wordmark, art);
         setState("ready");
       })
       .catch(() => { if (!cancelled) setState("failed"); });
     return () => { cancelled = true; };
-  }, [state, zh, username, reason]);
+  }, [state, zh, username, reason, tr]);
 
-  const title = zh ? "制作抗议海报" : "Make a protest poster";
+  const title = tr(zh ? "制作抗议海报" : "Make a protest poster");
   return (
     <>
       <button className="member-pass" type="button" aria-label={title} title={title} onClick={() => {
@@ -78,19 +79,19 @@ export function ProtestPoster({ reason }: { reason: string }) {
       <dialog ref={dialog} className="poster-dialog" aria-labelledby="poster-title" onClose={() => setState("idle")}>
         <header>
           <strong id="poster-title">{title}</strong>
-          <button type="button" aria-label={zh ? "关闭" : "Close"} onClick={() => dialog.current?.close()}>×</button>
+          <button type="button" aria-label={tr(zh ? "关闭" : "Close")} onClick={() => dialog.current?.close()}>×</button>
         </header>
-        <input aria-label={zh ? "署名" : "Signature"} placeholder={zh ? "你的 X 用户名（可选）" : "X handle (optional)"} value={username} onChange={event => {
+        <input aria-label={tr(zh ? "署名" : "Signature")} placeholder={tr(zh ? "你的 X 用户名（可选）" : "X handle (optional)")} value={username} onChange={event => {
           setUsername(event.target.value.replace(/[^a-zA-Z0-9_]/g, "").slice(0, 15));
           setState("loading");
         }} />
         <canvas ref={poster} width="1080" height="1350" hidden={state !== "ready"} aria-label={`${username} · ${reason}`} />
         {state === "failed" ? (
-          <button type="button" onClick={() => setState("loading")}>{zh ? "图片加载失败，重试" : "Image unavailable. Retry"}</button>
+          <button type="button" onClick={() => setState("loading")}>{tr(zh ? "图片加载失败，重试" : "Image unavailable. Retry")}</button>
         ) : (
           <button type="button" disabled={state !== "ready"} onClick={() => {
             if (poster.current) downloadCanvas(poster.current, `DeClaude-${username}.png`);
-          }}>{zh ? "下载签名海报" : "Download poster"} ↓</button>
+          }}>{tr(zh ? "下载签名海报" : "Download poster")} ↓</button>
         )}
       </dialog>
     </>

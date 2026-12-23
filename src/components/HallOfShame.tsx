@@ -1,12 +1,10 @@
 "use client";
 
-import { t } from "@/lib/copy";
 import { SHAME_CARDS } from "@/lib/roast";
 import { useLang } from "./LangProvider";
 
 export function HallOfShame() {
-  const { lang } = useLang();
-  const copy = t(lang);
+  const { lang, copy, tr } = useLang();
   return (
     <section className="hall-shame" aria-label={copy.shameTitle}>
       <div className="roast-head">
@@ -20,7 +18,7 @@ export function HallOfShame() {
               {card.mark}
             </span>
             <b>@{card.handle}</b>
-            <span>{lang === "en" ? card.en : card.line}</span>
+            <span>{tr(lang === "en" ? card.en : card.line)}</span>
             <em>{copy.openPost} ↗</em>
           </a>
         ))}

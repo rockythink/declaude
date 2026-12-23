@@ -2,14 +2,13 @@
 
 import { useState } from "react";
 import { useSiteUrl } from "@/lib/use-site-url";
-import { t } from "@/lib/copy";
 import { useLang } from "./LangProvider";
 
 const TYPES = ["no-claude", "declaude", "no-refund", "boycott"] as const;
 
 export function BadgeMaker() {
   const siteUrl = useSiteUrl();
-  const copy = t(useLang().lang);
+  const { copy } = useLang();
   const [copied, setCopied] = useState("");
 
   async function copyMarkdown(type: string) {

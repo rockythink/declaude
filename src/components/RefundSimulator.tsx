@@ -19,9 +19,9 @@ const steps = [
 ];
 
 export function RefundSimulator() {
-  const { lang } = useLang();
+  const { lang, tr } = useLang();
   const [step, setStep] = useState(0);
-  const [line, punchline, reply, action] = steps[step][lang];
+  const [line, punchline, reply, action] = steps[step][lang].map(tr);
   return (
     <>
       <h2 key={line} className="kinetic-title">
@@ -31,7 +31,7 @@ export function RefundSimulator() {
       <p key={reply}>{reply}</p>
       <div className="feature-actions" data-step={step}>
         <button type="button" className="primary" onClick={() => setStep((current) => (current + 1) % steps.length)}>{action} →</button>
-        <a href="#refund-cases">{lang === "zh" ? "别人退到了吗？" : "See user reports"} ↓</a>
+        <a href="#refund-cases">{tr(lang === "zh" ? "别人退到了吗？" : "See user reports")} ↓</a>
       </div>
     </>
   );

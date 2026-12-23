@@ -1,14 +1,14 @@
-import { headers } from "next/headers";
+import { getLocale } from "./locale-server";
 import type { Metadata } from "next";
 import { SITE_NAME } from "./constants";
-import type { Lang } from "./lang";
+import type { Lang, Locale } from "./lang";
 import { posterUrl } from "./social-preview";
 
 export const SITE_ORIGIN = (process.env.SITE_URL?.trim() || "https://declaude.wtf").replace(/\/$/, "");
 
 export const HOME_TITLE = {
-  zh: "DeClaude · 扣款成功，退款呢？",
-  en: "DeClaude · Paid. Now where’s my refund?",
+  zh: "十问 Anthropic · DeClaude",
+  en: "Ten Questions for Anthropic · DeClaude",
 } as const;
 
 export const HOME_DESCRIPTION = {
@@ -18,13 +18,9 @@ export const HOME_DESCRIPTION = {
 
 type Localized = { zh: string; en: string };
 
-export async function getRequestLang(): Promise<Lang> {
-  return (await headers()).get("x-declaude-lang") === "zh" ? "zh" : "en";
-}
-
-export function absoluteUrl(path: string, lang?: Lang) {
+export function absoluteUrl(path: string, lang?: Locale) {
   const url = new URL(path, `${SITE_ORIGIN}/`);
-  if (lang === "zh") url.searchParams.set("lang", "zh");
+  if (lang && lang !== "en") url.searchParams.set("lang", lang);
   return url.toString();
 }
 
@@ -49,12 +45,12 @@ export async function pageMetadata(input: {
   absoluteTitle?: boolean;
   issue?: string;
 }): Promise<Metadata> {
-  const lang = await getRequestLang();
-  const title = typeof input.title === "string" ? input.title : input.title[lang];
-  const description = input.description[lang];
-  const canonical = absoluteUrl(input.path, lang);
+  const { lang, locale, tr } = await getLocale();
+  const title = typeof input.title === "string" ? input.title : tr(input.title[lang]);
+  const description = tr(input.description[lang]);
+  const canonical = absoluteUrl(input.path, locale);
   const image = input.issue ? {
-    url: absoluteUrl("/api/issue-card/" + input.issue), width: 1200, height: 600,
+    url: absoluteUrl("/api/issue-card/" + input.issue + "?v=2"), width: 1200, height: 600,
     type: "image/png", alt: typeof input.title === "string" ? input.title : input.title.en,
   } : shareImage(lang);
   const index = input.index !== false;
@@ -75,7 +71,7 @@ export async function pageMetadata(input: {
       description,
       siteName: SITE_NAME,
       type: input.type ?? "website",
-      locale: lang === "zh" ? "zh_CN" : "en_US",
+      locale: locale.replace("-", "_"),
       alternateLocale: lang === "zh" ? ["en_US"] : ["zh_CN"],
       images: [image],
     },

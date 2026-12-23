@@ -16,35 +16,35 @@ function displayDate(value: string) {
 }
 
 export function LedgerTotals({ totals }: { totals: RefundTotals }) {
-  const { lang } = useLang();
+  const { lang, tr } = useLang();
   const zh = lang === "zh";
   return (
-    <aside className="campaign-ledger" aria-label={zh ? "台账汇总" : "Ledger totals"}>
-      <p className="ledger-heading">{zh ? "退款台账" : "Refund ledger"}</p>
+    <aside className="campaign-ledger" aria-label={tr(zh ? "台账汇总" : "Ledger totals")}>
+      <p className="ledger-heading">{tr(zh ? "退款台账" : "Refund ledger")}</p>
       <dl>
         <div className="ledger-total">
-          <dt>{zh ? "归档时未退 · USD" : "At last update · USD"}</dt>
+          <dt>{tr(zh ? "归档时未退 · USD" : "At last update · USD")}</dt>
           <dd>{totals.amountCount === 0 ? "—" : formatUsd(totals.outstandingCents)}</dd>
         </div>
         <div className="ledger-count">
-          <dt>{zh ? "已登记记录" : "Reports filed"}</dt>
+          <dt>{tr(zh ? "已登记记录" : "Reports filed")}</dt>
           <dd>{totals.count.toLocaleString("en-US")}</dd>
         </div>
       </dl>
       <p className="ledger-note">
-        {zh ? `${totals.amountCount} 条记录填写了金额。数据由用户自报。` : `${totals.amountCount} reports specify an amount. Figures are self-reported.`}
+        {zh ? `${totals.amountCount} 条记录填写了金额。数据由用户自报。` : `${totals.amountCount} · ${tr("Reports with an amount. Figures are self-reported.")}`}
       </p>
     </aside>
   );
 }
 
 export function RefundRows({ rows, filtered = false }: { rows: RefundCase[]; filtered?: boolean }) {
-  const { lang } = useLang();
+  const { lang, tr } = useLang();
   const zh = lang === "zh";
   if (rows.length === 0) {
     return <p className="refund-empty">{filtered
-      ? (zh ? "没有符合筛选条件的记录。" : "No reports match these filters.")
-      : (zh ? "台账还没有公开记录。" : "No public reports yet.")}</p>;
+      ? (tr(zh ? "没有符合筛选条件的记录。" : "No reports match these filters."))
+      : (tr(zh ? "台账还没有公开记录。" : "No public reports yet."))}</p>;
   }
   return (
     <ul className="refund-rows">
@@ -54,14 +54,14 @@ export function RefundRows({ rows, filtered = false }: { rows: RefundCase[]; fil
           <li key={refund.id}>
             <Link href={`/refunds/${refund.id}`} className="refund-row">
               <div>
-                <span className="refund-kind">{refundKinds[refund.kind][lang]}</span>
+                <span className="refund-kind">{tr(refundKinds[refund.kind][lang])}</span>
                 <p>{refund.latest.body}</p>
-                <small>{refund.author} · {zh ? "更新于" : "Updated"} {displayDate(refund.updatedAt)}</small>
+                <small>{refund.author} · {tr(zh ? "更新于" : "Updated")} {displayDate(refund.updatedAt)}</small>
               </div>
               <div className="refund-row-data">
-                <span className={`refund-status status-${refund.latest.status}`}>{refundStatuses[refund.latest.status][lang]}</span>
+                <span className={`refund-status status-${refund.latest.status}`}>{tr(refundStatuses[refund.latest.status][lang])}</span>
                 <strong>{outstanding === null ? "—" : formatUsd(outstanding)}</strong>
-                <small>{zh ? "归档时未退" : "Outstanding"}</small>
+                <small>{tr(zh ? "归档时未退" : "Outstanding")}</small>
               </div>
             </Link>
           </li>
@@ -79,7 +79,7 @@ export function RefundList({ rows, totals, filters, hasMore }: {
   filters: Filters;
   hasMore: boolean;
 }) {
-  const { lang } = useLang();
+  const { lang, tr } = useLang();
   const zh = lang === "zh";
   function pageHref(page: number) {
     const params = new URLSearchParams({ page: String(page) });
@@ -91,66 +91,66 @@ export function RefundList({ rows, totals, filters, hasMore }: {
     <>
       <section className="campaign-intro ledger-intro">
         <div className="campaign-copy">
-          <h1>{zh ? "退款台账" : "Refund ledger"}</h1>
+          <h1>{tr(zh ? "退款台账" : "Refund ledger")}</h1>
           <p className="campaign-description">
-            {zh ? "查阅 Claude 账号停用、订阅与扣费争议的处理进展。历史台账只读。新的经历请在 𝕏 带上 #DeClaude，跟进时回复原帖并保留标签。" : "Follow refund disputes over Claude account suspensions, subscriptions and charges. This archive is read-only. Post updates as replies on X with #DeClaude."}
+            {tr(zh ? "查阅 Claude 账号停用、订阅与扣费争议的处理进展。历史台账只读。新的经历请在 𝕏 带上 #DeClaude，跟进时回复原帖并保留标签。" : "Follow refund disputes over Claude account suspensions, subscriptions and charges. This archive is read-only. Post updates as replies on X with #DeClaude.")}
           </p>
           <div className="campaign-actions">
-            <Link href={registerPath} className="btn">{zh ? "在 𝕏 分享退款经历" : "Share a refund story on X"} ↗</Link>
+            <Link href={registerPath} className="btn">{tr(zh ? "在 𝕏 分享退款经历" : "Share a refund story on X")} ↗</Link>
           </div>
         </div>
         <LedgerTotals totals={totals} />
       </section>
       {(totals.count > 0 || filters.kind || filters.status) && (
       <form className="refund-filters" method="get">
-        <label>{zh ? "问题类型" : "Issue"}
+        <label>{tr(zh ? "问题类型" : "Issue")}
           <select name="kind" defaultValue={filters.kind ?? ""}>
-            <option value="">{zh ? "全部类型" : "All issues"}</option>
-            {Object.entries(refundKinds).map(([key, labels]) => <option key={key} value={key}>{labels[lang]}</option>)}
+            <option value="">{tr(zh ? "全部类型" : "All issues")}</option>
+            {Object.entries(refundKinds).map(([key, labels]) => <option key={key} value={key}>{tr(labels[lang])}</option>)}
           </select>
         </label>
-        <label>{zh ? "退款状态" : "Refund status"}
+        <label>{tr(zh ? "退款状态" : "Refund status")}
           <select name="status" defaultValue={filters.status ?? ""}>
-            <option value="">{zh ? "全部状态" : "All statuses"}</option>
-            {Object.entries(refundStatuses).map(([key, labels]) => <option key={key} value={key}>{labels[lang]}</option>)}
+            <option value="">{tr(zh ? "全部状态" : "All statuses")}</option>
+            {Object.entries(refundStatuses).map(([key, labels]) => <option key={key} value={key}>{tr(labels[lang])}</option>)}
           </select>
         </label>
-        <button className="btn ghost" type="submit">{zh ? "筛选" : "Filter"}</button>
-        {(filters.kind || filters.status) && <Link href="/refunds">{zh ? "清除筛选" : "Clear filters"}</Link>}
+        <button className="btn ghost" type="submit">{tr(zh ? "筛选" : "Filter")}</button>
+        {(filters.kind || filters.status) && <Link href="/refunds">{tr(zh ? "清除筛选" : "Clear filters")}</Link>}
       </form>
       )}
       <RefundRows rows={rows} filtered={Boolean(filters.kind || filters.status || filters.page > 1)} />
       {filters.page > 1 || hasMore ? (
-        <nav className="refund-pages" aria-label={zh ? "页码" : "Pages"}>
-          {filters.page > 1 && <Link href={pageHref(filters.page - 1)}>{zh ? "← 上一页" : "← Previous"}</Link>}
-          {hasMore && <Link href={pageHref(filters.page + 1)}>{zh ? "下一页 →" : "Next →"}</Link>}
+        <nav className="refund-pages" aria-label={tr(zh ? "页码" : "Pages")}>
+          {filters.page > 1 && <Link href={pageHref(filters.page - 1)}>{tr(zh ? "← 上一页" : "← Previous")}</Link>}
+          {hasMore && <Link href={pageHref(filters.page + 1)}>{tr(zh ? "下一页 →" : "Next →")}</Link>}
         </nav>
       ) : null}
       <p className="ledger-reading">
-        {zh ? "一笔退款争议，怎样才算说清楚？" : "What would a well-explained refund decision look like?"}{" "}
-        <Link href="/reading?issue=refund-terms#refund-terms">{zh ? "读本站评论" : "Read our editorial"} ↗</Link>
+        {tr(zh ? "一笔退款争议，怎样才算说清楚？" : "What would a well-explained refund decision look like?")}{" "}
+        <Link href="/reading?issue=refund-terms#refund-terms">{tr(zh ? "读本站评论" : "Read our editorial")} ↗</Link>
       </p>
     </>
   );
 }
 
 export function RefundDetail({ refund, entries }: { refund: RefundCase; entries: RefundEntry[] }) {
-  const { lang } = useLang();
+  const { lang, tr } = useLang();
   const zh = lang === "zh";
   const [copied, setCopied] = useState(false);
   const outstanding = outstandingCents(refund);
   return (
     <div className="refund-content">
-      <Link className="refund-back" href="/refunds">{zh ? "← 退款台账" : "← Refund ledger"}</Link>
+      <Link className="refund-back" href="/refunds">{tr(zh ? "← 退款台账" : "← Refund ledger")}</Link>
       <header className="refund-detail-head">
-        <p className="refund-kind">{refund.author} · {zh ? "发生于" : "Issue date"} {refund.occurredOn}</p>
-        <h1>{refundKinds[refund.kind][lang]}</h1>
-        <span className={`refund-status status-${refund.latest.status}`}>{refundStatuses[refund.latest.status][lang]}</span>
+        <p className="refund-kind">{refund.author} · {tr(zh ? "发生于" : "Issue date")} {refund.occurredOn}</p>
+        <h1>{tr(refundKinds[refund.kind][lang])}</h1>
+        <span className={`refund-status status-${refund.latest.status}`}>{tr(refundStatuses[refund.latest.status][lang])}</span>
         <dl className="refund-breakdown">
           {[
-            [zh ? "申请退款" : "Requested", refund.requestedCents],
-            [zh ? "累计已退" : "Refunded", refund.latest.refundedCents],
-            [zh ? "归档时未退" : "Outstanding", outstanding],
+            [tr(zh ? "申请退款" : "Requested"), refund.requestedCents],
+            [tr(zh ? "累计已退" : "Refunded"), refund.latest.refundedCents],
+            [tr(zh ? "归档时未退" : "Outstanding"), outstanding],
           ].map(([label, amount]) => (
             <div key={label}><dt>{label}</dt><dd>{typeof amount === "number" ? formatUsd(amount) : "—"}</dd></div>
           ))}
@@ -160,17 +160,17 @@ export function RefundDetail({ refund, entries }: { refund: RefundCase; entries:
             await navigator.clipboard.writeText(location.href);
             setCopied(true);
           } catch {
-            window.prompt(zh ? "复制记录链接" : "Copy report link", location.href);
+            window.prompt(tr(zh ? "复制记录链接" : "Copy report link"), location.href);
           }
-        }}>{copied ? (zh ? "已复制链接" : "Link copied") : (zh ? "复制记录链接" : "Copy report link")}</button>
+        }}>{copied ? (tr(zh ? "已复制链接" : "Link copied")) : (tr(zh ? "复制记录链接" : "Copy report link"))}</button>
       </header>
       <section className="editorial-section">
-        <h2>{zh ? "处理时间线" : "Case timeline"}</h2>
+        <h2>{tr(zh ? "处理时间线" : "Case timeline")}</h2>
         <ol className="refund-timeline">
           {entries.map((entry) => (
             <li key={entry.version}>
-              <p className="refund-kind"><time dateTime={entry.createdAt}>{displayDate(entry.createdAt)}</time> · {refundStatuses[entry.status][lang]}
-                {entry.refundedCents !== null && entry.refundedCents > 0 ? ` · ${zh ? "累计已退" : "Refunded"} ${formatUsd(entry.refundedCents)}` : ""}
+              <p className="refund-kind"><time dateTime={entry.createdAt}>{displayDate(entry.createdAt)}</time> · {tr(refundStatuses[entry.status][lang])}
+                {entry.refundedCents !== null && entry.refundedCents > 0 ? ` · ${tr(zh ? "累计已退" : "Refunded")} ${formatUsd(entry.refundedCents)}` : ""}
               </p>
               <p className="refund-body">{entry.body}</p>
             </li>

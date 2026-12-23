@@ -1,8 +1,9 @@
+import { getLocale } from "@/lib/locale-server";
 import { JsonLd } from "@/components/JsonLd";
 import { notFound } from "next/navigation";
 import { PostThread } from "@/components/PostThread";
 import { getPost, listReplies } from "@/lib/posts";
-import { absoluteUrl, getRequestLang, pageMetadata } from "@/lib/seo";
+import { absoluteUrl, pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -38,7 +39,7 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function PostPage({ params }: Props) {
   const { id } = await params;
-  const lang = await getRequestLang();
+  const { locale } = await getLocale();
   const post = await getPost(id, null);
   if (!post) notFound();
   const replies = await listReplies(id, null);
@@ -51,9 +52,9 @@ export default async function PostPage({ params }: Props) {
           headline: post.body.replace(/\s+/g, " ").slice(0, 110),
           articleBody: post.body,
           datePublished: post.createdAt,
-          inLanguage: lang,
+          inLanguage: locale,
           author: { "@type": "Person", name: post.author },
-          url: absoluteUrl(`/p/${post.id}`, lang === "zh" ? "zh" : undefined),
+          url: absoluteUrl(`/p/${post.id}`, locale),
           commentCount: replies.length,
         }}
       />

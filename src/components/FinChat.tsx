@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { t } from "@/lib/copy";
 import { downloadCanvas, drawShareCard } from "@/lib/share-card";
 import { useLang } from "./LangProvider";
 
@@ -31,8 +30,7 @@ const RULES: { keys: string[]; zh: string; en: string }[] = [
 ];
 
 export function FinChat() {
-  const { lang } = useLang();
-  const copy = t(lang);
+  const { lang, copy, tr } = useLang();
   const [draft, setDraft] = useState("");
   const [lines, setLines] = useState<Line[]>([]);
   const [closed, setClosed] = useState(false);
@@ -46,19 +44,19 @@ export function FinChat() {
 
   const greeting = useMemo(
     () =>
-      lang === "zh"
+      tr(lang === "zh"
         ? "您好，我是 Fin。退款、封号和申诉都可以问我，然后我会礼貌地结束对话。"
-        : "Hi, I'm Fin. Ask about refunds, bans, or appeals, and I will politely close the conversation.",
-    [lang],
+        : "Hi, I'm Fin. Ask about refunds, bans, or appeals, and I will politely close the conversation."),
+    [lang, tr],
   );
 
   function replyFor(text: string) {
     const lower = text.toLowerCase();
     const hit = RULES.find((rule) => rule.keys.some((key) => lower.includes(key)));
-    if (hit) return lang === "zh" ? hit.zh : hit.en;
-    return lang === "zh"
+    if (hit) return tr(lang === "zh" ? hit.zh : hit.en);
+    return tr(lang === "zh"
       ? "您的请求已记录。根据当前政策，我们无法提供进一步说明。"
-      : "Your request is recorded. Under the current policy, we cannot provide further detail.";
+      : "Your request is recorded. Under the current policy, we cannot provide further detail.");
   }
 
   function send() {

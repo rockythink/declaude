@@ -19,22 +19,22 @@ import { getStats } from "@/lib/posts";
 import { listRefunds } from "@/lib/refunds";
 import { VoicePicks } from "@/components/VoicePicks";
 import { issues } from "@/lib/boycott";
-import { HOME_DESCRIPTION, HOME_TITLE, SITE_ORIGIN, absoluteUrl, getRequestLang, pageMetadata } from "@/lib/seo";
+import { getLocale } from "@/lib/locale-server";
+import { HOME_DESCRIPTION, HOME_TITLE, SITE_ORIGIN, absoluteUrl, pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata() {
-  const lang = await getRequestLang();
   return pageMetadata({
     path: "/",
-    title: HOME_TITLE[lang],
+    title: HOME_TITLE,
     description: HOME_DESCRIPTION,
     absoluteTitle: true,
   });
 }
 
 export default async function HomePage() {
-  const lang = await getRequestLang();
+  const { lang, locale, tr } = await getLocale();
   const [stats, bonks, poll, refunds] = await Promise.all([
     getStats(),
     getBonkBoard(),
@@ -45,36 +45,36 @@ export default async function HomePage() {
   return (
     <>
       {/* Next 15 drops query parameters on root URLs. Keep these tags page-scoped. */}
-      <link rel="canonical" href={absoluteUrl("/", lang)} />
+      <link rel="canonical" href={absoluteUrl("/", locale)} />
       <link rel="alternate" hrefLang="en" href={absoluteUrl("/")} />
       <link rel="alternate" hrefLang="zh" href={absoluteUrl("/", "zh")} />
       <link rel="alternate" hrefLang="x-default" href={absoluteUrl("/")} />
-      <meta property="og:url" content={absoluteUrl("/", lang)} />
+      <meta property="og:url" content={absoluteUrl("/", locale)} />
       <JsonLd
         data={{
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          name: HOME_TITLE[lang],
-          url: absoluteUrl("/", lang === "zh" ? "zh" : undefined),
-          description: HOME_DESCRIPTION[lang],
-          inLanguage: lang,
+          name: tr(HOME_TITLE[lang]),
+          url: absoluteUrl("/", locale),
+          description: tr(HOME_DESCRIPTION[lang]),
+          inLanguage: locale,
           isPartOf: { "@type": "WebSite", name: "DeClaude", url: SITE_ORIGIN },
           mainEntity: {
             "@type": "ItemList",
-            name: lang === "zh" ? "Anthropic 与 Claude 罪状清单" : "The charges against Anthropic and Claude",
+            name: tr(lang === "zh" ? "十问 Anthropic" : "Ten Questions for Anthropic"),
             numberOfItems: issues.length,
             itemListElement: issues.map((issue, index) => ({
               "@type": "ListItem",
               position: index + 1,
-              url: absoluteUrl(`/reading?issue=${issue.id}`, lang),
-              name: issue[lang].title,
-              description: issue[lang].brief,
+              url: absoluteUrl(`/reading?issue=${issue.id}`, locale),
+              name: tr(issue[lang].title),
+              description: tr(issue[lang].brief),
             })),
           },
         }}
       />
       <HomeTabs
-        voices={<VoicePicks lang={lang} />}
+        voices={<VoicePicks lang={lang} tr={tr} />}
         refunds={refunds.slice(0, 2)}
         poll={poll}
         cards={<DoublespeakCards />}

@@ -4,14 +4,12 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { xIntent } from "@/lib/x-share";
-import { t } from "@/lib/copy";
 import type { wallPage } from "@/lib/wall";
 import { useLang } from "./LangProvider";
 
 export function XWall({ page, pages, posts, matched, total, query, filter }: ReturnType<typeof wallPage>) {
-  const { lang } = useLang();
+  const { lang, locale, copy, tr } = useLang();
   const zh = lang === "zh";
-  const copy = t(lang);
   const router = useRouter();
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -28,13 +26,13 @@ export function XWall({ page, pages, posts, matched, total, query, filter }: Ret
     if (n > 1) params.set("page", String(n));
     if (selected !== "all") params.set("filter", selected);
     if (text) params.set("q", text);
-    if (zh) params.set("lang", "zh");
+    if (locale !== "en") params.set("lang", locale);
     return "/wall" + (params.size ? "?" + params : "");
   }
 
   return (
     <section className="x-wall" aria-label={copy.xAria}>
-      <a className="return-to-story" href="/#voices">{zh ? "← 返回发声现场" : "← Back to #DeClaude"}</a>
+      <a className="return-to-story" href="/#voices">{tr(zh ? "← 返回发声现场" : "← Back to #DeClaude")}</a>
       <h1>{copy.xTitle}</h1>
       <p className="x-source">{copy.xSource}</p>
       <p className="x-count" role="status">
@@ -50,14 +48,14 @@ export function XWall({ page, pages, posts, matched, total, query, filter }: Ret
         </div>
         <form className="x-search" action="/wall" role="search" onSubmit={() => { if (timer.current) clearTimeout(timer.current); }}>
           {filter !== "all" && <input type="hidden" name="filter" value={filter} />}
-          <input type="hidden" name="lang" value={lang} />
+          <input type="hidden" name="lang" value={locale} />
           <input ref={input} type="search" name="q" maxLength={100} defaultValue={query} placeholder={copy.xSearch} aria-label={copy.xSearch}
             onChange={event => {
               const text = event.target.value.trim();
               if (timer.current) clearTimeout(timer.current);
               timer.current = setTimeout(() => router.replace(href(1, filter, text), { scroll: false }), 350);
             }} />
-          <button type="submit" className="chip">{zh ? "搜索" : "Search"}</button>
+          <button type="submit" className="chip">{tr(zh ? "搜索" : "Search")}</button>
         </form>
       </div>
       {posts.length === 0 ? <p className="x-empty">{copy.xEmpty}</p> : (
@@ -79,7 +77,7 @@ export function XWall({ page, pages, posts, matched, total, query, filter }: Ret
                   </span>
                 </div>
               </header>
-              <blockquote>{post.quote}</blockquote>
+              <blockquote dir="auto">{post.quote}</blockquote>
               <p className="x-take">{lang === "en" ? post.takeawayEn : post.takeaway}</p>
               <p className="x-metrics">
                 <span>♥ {post.likes}</span>
@@ -89,14 +87,14 @@ export function XWall({ page, pages, posts, matched, total, query, filter }: Ret
               <a href={post.url} target="_blank" rel="noopener noreferrer">
                 {copy.openPost}
               </a>
-              {" "}<a href={xIntent("", post.url)} target="_blank" rel="noopener noreferrer">{lang === "zh" ? "带 #DeClaude 分享" : "Share with #DeClaude"} ↗</a>
+              {" "}<a href={xIntent("", post.url)} target="_blank" rel="noopener noreferrer">{tr(lang === "zh" ? "带 #DeClaude 分享" : "Share with #DeClaude")} ↗</a>
             </article>
           ))}
         </div>
       )}
-      <nav className="x-more" aria-label={zh ? "帖子分页" : "Post pages"}>
-        {page > 1 && <Link className="chip" href={href(page - 1)}>← {zh ? "上一页" : "Previous"}</Link>}
-        {page < pages && <Link className="chip" href={href(page + 1)}>{zh ? "下一页" : "Next"} →</Link>}
+      <nav className="x-more" aria-label={tr(zh ? "帖子分页" : "Post pages")}>
+        {page > 1 && <Link className="chip" href={href(page - 1)}>← {tr(zh ? "上一页" : "Previous")}</Link>}
+        {page < pages && <Link className="chip" href={href(page + 1)}>{tr(zh ? "下一页" : "Next")} →</Link>}
       </nav>
     </section>
   );

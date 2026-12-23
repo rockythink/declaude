@@ -1,9 +1,10 @@
+import { getLocale } from "@/lib/locale-server";
 import { JsonLd } from "@/components/JsonLd";
 import { notFound } from "next/navigation";
 import { RefundDetail } from "@/components/RefundViews";
 import { refundKinds, refundStatuses } from "@/lib/refund-ledger";
 import { getRefund } from "@/lib/refunds";
-import { absoluteUrl, getRequestLang, pageMetadata } from "@/lib/seo";
+import { absoluteUrl, pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -20,8 +21,8 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
       follow: true,
     });
   }
-  const lang = await getRequestLang();
-  const kind = refundKinds[record.refund.kind][lang];
+  const { lang, tr } = await getLocale();
+  const kind = tr(refundKinds[record.refund.kind][lang]);
   const excerpt = record.refund.latest.body.replace(/\s+/g, " ").slice(0, 140);
   return pageMetadata({
     path: `/refunds/${id}`,
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
 export default async function RefundDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const lang = await getRequestLang();
+  const { lang, locale, tr } = await getLocale();
   const record = await getRefund(id, null);
   if (!record) notFound();
   const { refund, entries } = record;
@@ -46,13 +47,13 @@ export default async function RefundDetailPage({ params }: { params: Promise<{ i
         data={{
           "@context": "https://schema.org",
           "@type": "Article",
-          headline: refundKinds[refund.kind][lang],
+          headline: tr(refundKinds[refund.kind][lang]),
           dateModified: refund.updatedAt,
-          inLanguage: lang,
+          inLanguage: locale,
           author: { "@type": "Person", name: refund.author },
           description: refund.latest.body,
-          mainEntityOfPage: absoluteUrl(`/refunds/${refund.id}`, lang === "zh" ? "zh" : undefined),
-          about: refundStatuses[refund.latest.status][lang],
+          mainEntityOfPage: absoluteUrl(`/refunds/${refund.id}`, locale),
+          about: tr(refundStatuses[refund.latest.status][lang]),
           articleBody: entries.map((entry) => entry.body).join("\n\n"),
         }}
       />

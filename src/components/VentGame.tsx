@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { xIntent } from "@/lib/x-share";
-import { t } from "@/lib/copy";
 import { downloadCanvas, drawShareCard } from "@/lib/share-card";
 import { useLang } from "./LangProvider";
 
@@ -43,8 +42,7 @@ const LIFE_MS = 3400;
 const GOLD_LIFE_MS = 4600;
 
 export function VentGame() {
-  const { lang } = useLang();
-  const copy = t(lang);
+  const { lang, copy, tr } = useLang();
   const [phase, setPhase] = useState<"idle" | "play" | "done">("idle");
   const [left, setLeft] = useState(30);
   const [score, setScore] = useState(0);
@@ -294,7 +292,7 @@ export function VentGame() {
               <a className="btn ghost" target="_blank" rel="noopener noreferrer" href={xIntent(lang === "zh"
                 ? `模拟退款战绩：虚拟追回 $${recovered}，打碎了 ${hits} 枚拒退章。`
                 : `Mock refund game: recovered $${recovered} in virtual cash and smashed ${hits} denial stamps.`, "https://declaude.wtf/#roast/game")}>
-                {lang === "zh" ? "战绩发到 𝕏" : "Share score on 𝕏"}
+                {tr(lang === "zh" ? "战绩发到 𝕏" : "Share score on 𝕏")}
               </a>
             </>
           ) : null}

@@ -1,20 +1,17 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { isLang, LANG_KEY } from "@/lib/lang";
+import { deviceLocale, matchLocale, LANG_KEY, sourceLang } from "./lib/lang";
 
 export function middleware(request: NextRequest) {
-  const explicit = request.nextUrl.searchParams.get("lang");
-  const saved = request.cookies.get(LANG_KEY)?.value ?? null;
-  const languages = (request.headers.get("accept-language") || "").toLowerCase().split(",")
-    .map((item) => {
-      const [tag, weight] = item.trim().split(/;\s*q=/);
-      return { code: tag.split("-")[0], weight: Number(weight ?? 1) };
-    })
-    .filter(({ code, weight }) => isLang(code) && weight > 0)
-    .sort((a, b) => b.weight - a.weight);
-  const lang = isLang(explicit) ? explicit : isLang(saved) ? saved : languages[0]?.code ?? "en";
+  const explicit = matchLocale(request.nextUrl.searchParams.get("lang"));
+  const saved = matchLocale(request.cookies.get(LANG_KEY)?.value);
+  const locale = explicit ?? saved ?? deviceLocale(request.headers.get("accept-language") ?? "");
   const headers = new Headers(request.headers);
-  headers.set("x-declaude-lang", lang);
-  return NextResponse.next({ request: { headers } });
+  headers.set("x-declaude-locale", locale);
+  headers.set("x-declaude-lang", sourceLang(locale));
+  headers.set("x-declaude-manual", saved || explicit ? "1" : "0");
+  const response = NextResponse.next({ request: { headers } });
+  response.headers.set("Content-Language", locale);
+  return response;
 }
 
 export const config = {

@@ -1,0 +1,51 @@
+.language-menu {
+  display:flex;align-items:center;gap:7px;min-height:44px;position:relative;
+  white-space:nowrap;cursor:pointer;font-size:14px;
+}
+.language-menu:focus-within {outline:2px solid var(--red);outline-offset:3px;border-radius:6px}
+.language-menu:hover {color:var(--red)}
+.masthead-nav .language-menu .lang-switch {position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:16px}
+.translation-note {color:var(--ink-soft);font-size:14px;line-height:1.5}
+.translation-note a {color:var(--red);text-decoration:underline}
+html:not(:lang(zh)):not(:lang(en)) .charge-cover h1 {
+  font:700 clamp(31px,4.15vw,58px)/1.1 var(--font-editorial);letter-spacing:-.04em;
+}
+html:not(:lang(zh)):not(:lang(en)) .charge-cover h1 span {font-size:1em}
+html:not(:lang(zh)):not(:lang(en)) .charge-cover em {max-width:100%;text-wrap:balance}
+html:not(:lang(zh)):not(:lang(en)) .issue-links strong {font-size:clamp(20px,1.82vw,28px)}
+html:not(:lang(zh)):not(:lang(en)) .charge-proof blockquote {font-size:17px}
+html:not(:lang(zh)):not(:lang(en)) .feature-text :is(h1,h2) {font-size:clamp(32px,4.3vw,64px)}
+:where(.charges, .feature-text, .x-index, .campaign-split, .translation-note, .tool-index, .editorial-page, .ledger-intro, .site-footer) {overflow-wrap:anywhere}
+.charge-cover,.paper-tools>a,.issue-links li,.x-options button,.paper-controls button,.poll-list li {min-width:0}
+.paper-tools {gap:10px}
+.paper-tools>a:not(.charge-share) {line-height:1.35}
+.paper-controls {flex-wrap:wrap}
+.x-index form input {flex:1}
+.x-index form button.x-post-btn {white-space:normal;max-width:45%;line-height:1.35}
+html[dir=rtl] .brand-lockup,html[dir=rtl] .paper-heading,html[dir=rtl] .charge-share {direction:ltr}
+html[dir=rtl] .paper-tools .charge-share {margin-left:0;margin-right:auto}
+html[dir=rtl] .masthead-top {direction:ltr}
+html[dir=rtl] .issue-links strong,html[dir=rtl] .charge-cover h1 {letter-spacing:normal!important;line-height:1.4!important}
+html[dir=rtl] input[type=url],html[dir=rtl] .indexed-grid article a:first-child {direction:ltr;text-align:right}
+@media(max-width:740px) {
+  .masthead-nav {gap:9px}
+  .masthead-nav .nav-cta {padding-inline:12px;font-size:13px}
+  .language-menu {font-size:13px;gap:4px}
+  html:not(:lang(zh)):not(:lang(en)) .charge-cover h1 {font-size:clamp(24px,7vw,39px);max-width:68%}
+  html:not(:lang(zh)):not(:lang(en)) .charge-cover img {width:24%}
+  html:not(:lang(zh)):not(:lang(en)) .charge-cover p {clear:both;margin-top:20px}
+  html:not(:lang(zh)):not(:lang(en)) .charge-cover {display:flow-root}
+  html:not(:lang(zh)):not(:lang(en)) .charge-cover img {position:static;float:right}
+  html:not(:lang(zh)):not(:lang(en)) .charge-proof blockquote {font-size:15px}
+  html:not(:lang(zh)):not(:lang(en)) .paper-tools {gap:7px}
+  .charge-actions {row-gap:6px}
+  .issue-links[data-spread=true] li strong {font-size:14px!important}
+  .feature .paper-controls button {max-width:36%}
+  .feature .paper-controls button:last-child {padding-inline:8px}
+}
+@media(max-width:560px) {
+  .language-menu>span:first-of-type {display:none}
+  .masthead-nav .language-menu {min-width:36px;justify-content:center}
+  .masthead-nav .nav-cta {max-width:31vw;white-space:normal;text-align:center;line-height:1.25;padding:4px 7px}
+  .site-footer .footer-links {flex-wrap:wrap}
+}

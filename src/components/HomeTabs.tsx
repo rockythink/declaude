@@ -54,7 +54,8 @@ type Props = {
 
 export function HomeTabs({ refunds, poll, cards, tools, voices }: Props) {
   const { section, tool, hash } = useSection();
-  const zh = useLang().lang === "zh";
+  const { lang, tr } = useLang();
+  const zh = lang === "zh";
   const [visited, setVisited] = useState(new Set<string>());
   const active = section === "roast" ? tool : section;
 
@@ -77,19 +78,19 @@ export function HomeTabs({ refunds, poll, cards, tools, voices }: Props) {
     <>
       <div hidden={section !== "live"}><HomeStories voices={voices} refunds={refunds} poll={section === "live" && <DefectionPoll initial={poll} home />}>{cards}</HomeStories></div>
       <div hidden={section !== "roast"}>
-        <a className="return-to-story" href="#refund-game">{zh ? "← 返回模拟退款" : "← Back to the refund desk"}</a>
+        <a className="return-to-story" href="#refund-game">{tr(zh ? "← 返回模拟退款" : "← Back to the refund desk")}</a>
         <header className="tool-index">
-          <h2>{zh ? "游乐场" : "Play"}</h2>
+          <h2>{tr(zh ? "游乐场" : "Play")}</h2>
           <select
-            aria-label={zh ? "选择玩法" : "Choose an activity"}
+            aria-label={tr(zh ? "选择玩法" : "Choose an activity")}
             value={tool}
             onChange={(event) => { location.hash = "roast/" + event.target.value; }}
           >
             {toolsList.map(([id, title, english]) => (
-              <option key={id} value={id}>{zh ? title : english}</option>
+              <option key={id} value={id}>{tr(zh ? title : english)}</option>
             ))}
           </select>
-          <a href={"#roast/" + next[0]}>{zh ? "下一个" : "Next"} →</a>
+          <a href={"#roast/" + next[0]}>{tr(zh ? "下一个" : "Next")} →</a>
         </header>
         {toolsList.map(([id]) => {
           // Keep drafts when switching activities. Unmount timers and live dashboards.

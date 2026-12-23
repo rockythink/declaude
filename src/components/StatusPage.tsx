@@ -1,6 +1,5 @@
 "use client";
 
-import { t } from "@/lib/copy";
 import { useLang } from "./LangProvider";
 
 const ROWS = [
@@ -12,8 +11,7 @@ const ROWS = [
 ] as const;
 
 export function StatusPage() {
-  const { lang } = useLang();
-  const copy = t(lang);
+  const { lang, copy, tr } = useLang();
   return (
     <section className="status-page" aria-label={copy.statusTitle}>
       <div className="roast-head">
@@ -25,8 +23,8 @@ export function StatusPage() {
           <li key={row.en}>
             <div>
               <i className={row.state === "ok" ? "status-dot ok" : "status-dot bad"} aria-hidden="true" />
-              <b>{lang === "zh" ? row.zh : row.en}</b>
-              <span>{lang === "zh" ? row.zhState : row.enState}</span>
+              <b>{tr(lang === "zh" ? row.zh : row.en)}</b>
+              <span>{tr(lang === "zh" ? row.zhState : row.enState)}</span>
             </div>
             <i className={row.state === "ok" ? "status-bars ok" : "status-bars bad"} aria-hidden="true">
               {Array.from({ length: 30 }, (_, index) => (

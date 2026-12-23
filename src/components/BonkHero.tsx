@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { countryFromTimeZone } from "@/lib/region";
 import { countryLabel } from "@/lib/countries";
-import { t } from "@/lib/copy";
 import { RiskScanner } from "./RiskScanner";
 import { useLang } from "./LangProvider";
 
@@ -23,8 +22,7 @@ export function BonkHero({ initial }: { initial: Board }) {
   const timeZone = useRef("");
   const audio = useRef<AudioContext | null>(null);
   const bonkTimer = useRef<number | null>(null);
-  const { lang } = useLang();
-  const copy = t(lang);
+  const { lang, copy, tr } = useLang();
 
   useEffect(() => {
     const saved = Number(window.localStorage.getItem("bw_bonks") || "0");
@@ -117,14 +115,14 @@ export function BonkHero({ initial }: { initial: Board }) {
     <section className="bonk" aria-label={copy.globalTaps}>
       <div className="bonk-stage">
         <div className="cover-copy">
-          <h2>{zh ? "有人在吗？" : "Anybody there?"}</h2>
-          <p role="status">{bonked ? (zh ? "收到。已为您转接另一扇窗。" : "Transferring you to another window.") : (zh ? "人工客服窗口 · 休息中" : "Support desk · On break")}</p>
+          <h2>{tr(zh ? "有人在吗？" : "Anybody there?")}</h2>
+          <p role="status">{bonked ? (tr(zh ? "收到。已为您转接另一扇窗。" : "Transferring you to another window.")) : (tr(zh ? "人工客服窗口 · 休息中" : "Support desk · On break"))}</p>
           <div className="tap-actions">
             <button className="smash" type="button" onClick={bonk}>
               <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" aria-hidden="true">
                 <path d="m6 8 6-6 13 13-6 6zM12 14 2 24l3 2 10-10M3 5l-2-2M2 12H0M18 3l1-3"/>
               </svg>
-              {zh ? "敲敲窗口" : "Knock"}
+              {tr(zh ? "敲敲窗口" : "Knock")}
             </button>
             <button className="audio-switch" type="button" title={muted ? copy.soundOff : copy.soundOn} aria-label={copy.soundOn} aria-pressed={!muted} onClick={() => setMuted(!muted)}>
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -145,10 +143,10 @@ export function BonkHero({ initial }: { initial: Board }) {
             <svg width="26" height="26" viewBox="0 0 24 24" fill="#ffcf43" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
               <path d="M7 5H2q0 7 7 7M17 5h5q0 7-7 7M6 3h12q0 12-6 12T6 3ZM12 15v5M7 21h10"/>
             </svg>
-            {zh ? "全球敲击榜" : "Global leaderboard"}
+            {tr(zh ? "全球敲击榜" : "Global leaderboard")}
           </h2>
           <button type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
-            {expanded ? (zh ? "收起 ↑" : "Less ↑") : (zh ? "查看全部 ↗" : "View all ↗")}
+            {expanded ? (tr(zh ? "收起 ↑" : "Less ↑")) : (tr(zh ? "查看全部 ↗" : "View all ↗"))}
           </button>
         </header>
         <ol className="ranking">
@@ -161,7 +159,7 @@ export function BonkHero({ initial }: { initial: Board }) {
             </li>
           ))}
         </ol>
-        <small>{zh ? "全球敲击数及排行含开站展示基数" : "Global counts and ranks include launch presets."}</small>
+        <small>{tr(zh ? "全球敲击数及排行含开站展示基数" : "Global counts and ranks include launch presets.")}</small>
       </aside>
       <RiskScanner />
     </section>
