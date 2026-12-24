@@ -1,5 +1,6 @@
 "use client";
 
+import { ShareX } from "@/components/ShareX";
 import { useEffect, useState, type FormEvent } from "react";
 import { issuePath } from "@/lib/social-preview";
 import { issues } from "@/lib/boycott";
@@ -128,7 +129,7 @@ export function XCampaign() {
         <div>
           <h2>{tr(zh ? "有话，直接说。" : "Say it on 𝕏.")}<br /><em>#DeClaude</em></h2>
           <p>{tr(zh ? "这里不用注册。选个问题，带标签在 𝕏 公开发帖。发布前可以改成自己的话。" : "No signup here. Pick a question and post publicly on X. Make the words yours before sending.")}</p>
-          <ProtestPoster reason={item.title} />
+          <div className="module-actions"><ProtestPoster reason={item.title} /><ShareX card="join" /></div>
         </div>
         <div className="x-draft">
           <select aria-label={tr(zh ? "选择问题" : "Choose a question")} value={index} onChange={e => selectIssue(Number(e.target.value))}>
@@ -143,7 +144,7 @@ export function XCampaign() {
         </div>
       </div>
       <div id="voices" tabIndex={-1} className="x-index">
-        <h2>{tr(zh ? "全球发声现场" : "Voices around the world")}</h2>
+        <div className="module-actions"><h2>{tr(zh ? "全球发声现场" : "Voices around the world")}</h2><ShareX card="voices" /></div>
         <p>{tr(zh ? "发过了？贴上公开链接，核验标签后立即收录。只核对原帖和标签，不核实个人主张。请隐去订单号和联系方式。" : "Already posted? Paste the public link. We check the post and tag, not the claims. Keep order IDs and contact details private.")}</p>
         <form onSubmit={submit}>
           <input aria-label={tr(zh ? "帖子链接" : "X post URL")} required maxLength={1024} type="url" placeholder="https://x.com/…/status/…" value={input} onChange={e => { setInput(e.target.value); setStatus(undefined); }} disabled={busy} />

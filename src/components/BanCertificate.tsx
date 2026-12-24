@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { shareUrl } from "@/lib/social-preview";
+import { modulePath } from "@/lib/share-catalog";
 import { useSiteUrl } from "@/lib/use-site-url";
 import { downloadCanvas } from "@/lib/share-card";
 import { useLang } from "./LangProvider";
@@ -38,7 +38,7 @@ const CHARGES = {
 
 export function BanCertificate() {
   const siteUrl = useSiteUrl();
-  const { lang, copy } = useLang();
+  const { lang, locale, copy } = useLang();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [name, setName] = useState("banned-dev");
   const [usd, setUsd] = useState("250");
@@ -53,8 +53,8 @@ export function BanCertificate() {
   const planLabel = PLANS.find((item) => item.id === plan)?.[lang] ?? plan;
   const text =
     lang === "zh"
-      ? `${name} 获颁 Anthropic 封号结业证书。档位 ${planLabel}，被吞 $${usd || "0"}，罪名：${chosen}。NO REFUND · CASE CLOSED。#DeClaude ${shareUrl(siteUrl, lang)}`
-      : `${name} earned an Anthropic ban certificate. Plan ${planLabel}, kept $${usd || "0"}, charge: ${chosen}. NO REFUND · CASE CLOSED. #DeClaude ${shareUrl(siteUrl, lang)}`;
+      ? `${name} 获颁 Anthropic 封号结业证书。档位 ${planLabel}，被吞 $${usd || "0"}，罪名：${chosen}。NO REFUND · CASE CLOSED。#DeClaude ${siteUrl + modulePath("certificate", locale)}`
+      : `${name} earned an Anthropic ban certificate. Plan ${planLabel}, kept $${usd || "0"}, charge: ${chosen}. NO REFUND · CASE CLOSED. #DeClaude ${siteUrl + modulePath("certificate", locale)}`;
 
   useEffect(() => {
     if (!(charges as readonly string[]).includes(charge) && !custom) setCharge(charges[0]);

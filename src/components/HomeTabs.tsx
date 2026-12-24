@@ -1,5 +1,6 @@
 "use client";
 
+import { ShareX } from "@/components/ShareX";
 import { useEffect, useState, type ReactNode } from "react";
 import type { PollBoard } from "@/lib/poll-shared";
 import { DefectionPoll } from "./DefectionPoll";
@@ -24,11 +25,11 @@ const toolsList = [
 
 type Tool = (typeof toolsList)[number][0];
 
-function useSection() {
-  const [hash, setHash] = useState("");
+function useSection(initial: string) {
+  const [hash, setHash] = useState(initial);
   useEffect(() => {
     function update() {
-      const next = location.hash.slice(1);
+      const next = location.hash.slice(1) || initial;
       if (["wall", "report", "discussion", "roast/discussion"].includes(next)) {
         location.replace("/wall" + location.search);
         return;
@@ -38,13 +39,14 @@ function useSection() {
     update();
     window.addEventListener("hashchange", update);
     return () => window.removeEventListener("hashchange", update);
-  }, []);
-  const tool = toolsList.find(([id]) => hash === "roast/" + id || hash === id)?.[0];
+  }, [initial]);
+  const tool = hash === "risk" ? "desk" : toolsList.find(([id]) => hash === "roast/" + id || hash === id)?.[0];
   const section = tool || hash === "roast" ? "roast" : "live";
   return { section, tool: tool ?? "game", hash };
 }
 
 type Props = {
+  initialHash: string;
   refunds: RefundCase[];
   poll: PollBoard;
   cards: ReactNode;
@@ -52,8 +54,8 @@ type Props = {
   tools: Record<Tool, ReactNode>;
 };
 
-export function HomeTabs({ refunds, poll, cards, tools, voices }: Props) {
-  const { section, tool, hash } = useSection();
+export function HomeTabs({ initialHash, refunds, poll, cards, tools, voices }: Props) {
+  const { section, tool, hash } = useSection(initialHash);
   const { lang, tr } = useLang();
   const zh = lang === "zh";
   const [visited, setVisited] = useState(new Set<string>());
@@ -63,8 +65,9 @@ export function HomeTabs({ refunds, poll, cards, tools, voices }: Props) {
     if (active !== "live") {
       setVisited((previous) => previous.has(active) ? previous : new Set(previous).add(active));
     }
-    if (["join", "voices", "refund-cases", "after-the-joke", "refund-game"].includes(hash)) {
+    if (["join", "voices", "risk", "poster", "letter", "translation", "picks", "alternatives", "refund-cases", "after-the-joke", "refund-game"].includes(hash)) {
       const target = document.getElementById(hash);
+      if (target instanceof HTMLDetailsElement) target.open = true;
       target?.focus({ preventScroll: true });
       target?.scrollIntoView();
     } else if (hash === "live" || active !== "live") {
@@ -76,9 +79,17 @@ export function HomeTabs({ refunds, poll, cards, tools, voices }: Props) {
   const next = toolsList[(index + 1) % toolsList.length];
   return (
     <>
-      <div hidden={section !== "live"}><HomeStories voices={voices} refunds={refunds} poll={section === "live" && <DefectionPoll initial={poll} home />}>{cards}</HomeStories></div>
+      <div hidden={section !== "live"}>
+        <HomeStories voices={voices} refunds={refunds} showAllQuestions={initialHash === "live"}
+          poll={section === "live" && <DefectionPoll initial={poll} home />}>
+          {cards}
+        </HomeStories>
+      </div>
       <div hidden={section !== "roast"}>
-        <a className="return-to-story" href="#refund-game">{tr(zh ? "← 返回模拟退款" : "← Back to the refund desk")}</a>
+        <div className="module-actions">
+          <a className="return-to-story" href="#refund-game">{tr(zh ? "← 返回模拟退款" : "← Back to the refund desk")}</a>
+          <ShareX card={tool} />
+        </div>
         <header className="tool-index">
           <h2>{tr(zh ? "游乐场" : "Play")}</h2>
           <select

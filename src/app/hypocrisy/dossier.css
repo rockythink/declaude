@@ -117,3 +117,11 @@
   .file-excerpt blockquote {font-size:16px}
 }
 .file-reel section[id] {scroll-margin:0}
+.file-controls div {position:relative;flex:1;max-width:720px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.file-controls div button {flex:1 0 26px}
+@media(max-width:650px) {
+  .file-controls {gap:6px}
+  .file-controls div {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));overflow:visible}
+  .file-controls div button {width:100%;min-height:26px}
+  .file-controls output {font-size:12px}
+}

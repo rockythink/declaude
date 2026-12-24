@@ -24,13 +24,22 @@ export function Deck({ children, titles }: { children: ReactNode; titles: string
       const card = cards[next];
       card.dataset.current = "true";
       setIndex(next);
-      history.replaceState(history.state, "", "#" + card.id);
+      const button = screen.nextElementSibling?.querySelectorAll("div button")[next];
+      if (button instanceof HTMLElement && button.parentElement) {
+        const track = button.parentElement;
+        track.scrollLeft = button.offsetLeft - (track.clientWidth - button.offsetWidth) / 2;
+      }
+      const url = new URL(location.href);
+      url.searchParams.set("file", card.id);
+      url.hash = card.id;
+      history.replaceState(history.state, "", url);
     }
     function sync() {
       if (!frame) frame = requestAnimationFrame(update);
     }
     function fromLink() {
-      const card = cards.find(card => "#" + card.id === location.hash);
+      const id = location.hash.slice(1) || new URL(location.href).searchParams.get("file");
+      const card = cards.find(card => card.id === id);
       screen.scrollTop = card?.offsetTop ?? 0;
       update();
     }

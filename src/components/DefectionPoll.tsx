@@ -1,5 +1,6 @@
 "use client";
 
+import { ShareX } from "@/components/ShareX";
 import { useEffect, useRef, useState } from "react";
 import { POLL_LABELS, isPollChoice, type PollBoard, type PollChoice } from "@/lib/poll-shared";
 import { useLang } from "./LangProvider";
@@ -91,11 +92,11 @@ export function DefectionPoll({ initial, home = false }: { initial: PollBoard; h
   const label = (choice: PollChoice) => choice === "other" ? tr(zh ? "其他工具" : "Other tools") : POLL_LABELS[choice];
   const title = home ? (tr(zh ? "不用 Claude，你用什么？" : "What would you use instead?")) : copy.pollTitle;
   return (
-    <section ref={panel} className="defection-poll" aria-label={title}>
+    <section id={home ? "alternatives" : undefined} ref={panel} className="defection-poll" aria-label={title}>
       <div className="roast-head">
         <h2>{title}</h2>
         <p>{home ? (tr(zh ? "投给你的首选。已经换过工具？来聊聊哪一步最麻烦。" : "Vote for your first choice. Already switched? Tell us what was hardest to move.")) : copy.pollLead}</p>
-        {home && <a href="#join">{tr(zh ? "分享换工具的经历" : "Share your experience")} ↗</a>}
+        {home && <div className="module-actions"><a href="#join">{tr(zh ? "分享换工具的经历" : "Share your experience")} ↗</a><ShareX card="vote" /></div>}
       </div>
       <div>
         <div className="poll-summary">

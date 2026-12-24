@@ -1,5 +1,6 @@
 "use client";
 
+import { ShareX } from "@/components/ShareX";
 import { useState } from "react";
 import { downloadCanvas, drawShareCard } from "@/lib/share-card";
 
@@ -55,7 +56,7 @@ export function RiskScanner() {
 
 
   return (
-    <section className="scanner" aria-label={copy.scanAria}>
+    <section id="risk" className="scanner" aria-label={copy.scanAria}>
       <div className="scanner-head">
         <h2><svg width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" fill="none" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6M1 12h22"/></svg>{tr(lang === "zh" ? "封号风险检测" : "Ban risk scanner")}</h2>
         <div className="scanner-note">
@@ -121,6 +122,7 @@ export function RiskScanner() {
           </div>
         </div>
       )}
+      <ShareX card="risk" />
     </section>
   );
 }

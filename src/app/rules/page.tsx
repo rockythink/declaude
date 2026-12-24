@@ -6,6 +6,7 @@ import { absoluteUrl, pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata() {
   return pageMetadata({
+    poster: "rules",
     path: "/rules",
     title: { zh: "社区规则", en: "Community rules" },
     description: {

@@ -14,6 +14,7 @@ export async function generateMetadata({ searchParams }: {
   const filtered = isRefundKind(params.kind) || isRefundStatus(params.status);
   const path = !filtered && safePage > 1 ? `/refunds?page=${safePage}` : "/refunds";
   return pageMetadata({
+    poster: "refunds",
     path,
     title: { zh: "退款台账", en: "Refund ledger" },
     description: {

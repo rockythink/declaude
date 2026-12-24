@@ -34,6 +34,7 @@ export async function generateMetadata({ params }: Props) {
       en: `${post.author} in the DeClaude past-posts archive: ${post.body.replace(/\s+/g, " ").slice(0, 140)}`,
     },
     type: "article",
+    poster: `post-${id}`,
   });
 }
 

@@ -1,3 +1,4 @@
+import { ShareX } from "@/components/ShareX";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { PaintedQuestions, PaintStroke } from "./PaintedQuestions";
 import { usePaperMotion } from "./usePaperMotion";
@@ -48,11 +49,11 @@ function scatter() {
   return sheets;
 }
 
-export function Charges() {
+export function Charges({ initialSpread = false }: { initialSpread?: boolean }) {
   const { lang, locale, tr } = useLang();
   const zh = lang === "zh";
   const [front, setFront] = useState(0);
-  const [spread, setSpread] = useState(false);
+  const [spread, setSpread] = useState(initialSpread);
   const [layout, setLayout] = useState(positions);
   const deck = useRef<HTMLDivElement>(null);
   const { prepare, events } = usePaperMotion(front, spread, pick);
@@ -64,7 +65,6 @@ export function Charges() {
     if (spread) {
       setSpread(false);
       deck.current?.focus({ preventScroll: true });
-      requestAnimationFrame(() => deck.current?.scrollIntoView({block: "nearest"}));
     }
   }
 
@@ -99,57 +99,64 @@ export function Charges() {
             pick(front + (event.key === "ArrowLeft" ? -1 : 1));
           }
         }}>
-        <ol className="issue-links" data-spread={spread} {...events}>
-          {issues.map((issue, index) => {
-            const item = { title: tr(issue[lang].title), brief: tr(issue[lang].brief) };
-            const question = tr(followUps[issue.id][zh ? 0 : 1]);
-            const path = issuePath(issue.id, locale);
-            const [x, y, angle] = layout[index];
-            const active = !spread && index === front;
-            const number = String(index + 1).padStart(2, "0");
-            return (
-              <li key={issue.id} data-active={active} style={{
-                "--x": x, "--y": y, "--tilt": angle, "--layer": (index - front + issues.length) % issues.length,
-              } as CSSProperties}>
-                <div className="paper-heading">
-                  <span>{zh ? `第 ${number} ${tr("问")}` : `Q. ${number}`}</span>
-                  <span aria-hidden="true">#DeClaude</span>
-                </div>
-                <strong>{spread ? tr(headlines[issue.id][zh ? 0 : 1]) : item.title}</strong>
-                <div className="charge-proof" inert={!active}>
-                  <p>{item.brief}</p>
-                  <blockquote>{question}</blockquote>
-                  <div className="paper-tools">
-                    <a href={path}>{tr(zh ? "看证据与评论" : "Evidence")} ↗</a>
-                    <a href={`#join-${issue.id}`}>{tr(zh ? "用这条写宣言" : "Write a protest")} ↓</a>
-                    <a className="charge-share" target="_blank" rel="noopener noreferrer"
-                      title={tr(zh ? "分享到 X" : "Share on X")}
-                      href={xIntent(`Anthropic, ${item.title}\n${question}`, `https://declaude.wtf${path}`)}
-                      aria-label={`${tr(zh ? "分享到 X" : "Share on X")} · ${item.title}`}>
-                      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M18.9 2H22l-7.8 8.9L23.4 22h-7.2l-5.6-7.2L4.3 22H1.2l8-9.2L.5 2h7.4l5.1 6.6L18.9 2Zm-1.1 18h2L6.8 3.9H4.6Z"/>
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-                {!active && <button className="pull-paper" tabIndex={spread ? 0 : -1}
-                  aria-label={item.title} onClick={() => pick(index)} />}
-              </li>
-            );
-          })}
-        </ol>
-        <div className="paper-controls" dir="ltr">
-          {!spread && <>
-            <button aria-label={tr(zh ? "上一问" : "Previous question")} onClick={() => pick(front - 1)}>←</button>
-            <span aria-live="polite" aria-atomic="true">{String(front+1).padStart(2, "0")} / 10</span>
-            <button aria-label={tr(zh ? "下一问" : "Next question")} onClick={() => pick(front + 1)}>→</button>
-            <button onClick={shuffle}>{tr(zh ? "洗牌" : "Shuffle")}</button>
-          </>}
+        {/* Both layouts size the same grid cell. Only the visible list owns the motion ref. */}
+        <div className="paper-stage">
+          {[false, true].map(open => (
+            <ol key={String(open)} className="issue-links" data-spread={open}
+              inert={open !== spread} {...(open === spread ? events : {})}>
+              {issues.map((issue, index) => {
+                const item = { title: tr(issue[lang].title), brief: tr(issue[lang].brief) };
+                const question = tr(followUps[issue.id][zh ? 0 : 1]);
+                const path = issuePath(issue.id, locale);
+                const [x, y, angle] = layout[index];
+                const active = !open && index === front;
+                const number = String(index + 1).padStart(2, "0");
+                return (
+                  <li key={issue.id} data-active={active} style={{
+                    "--x": x, "--y": y, "--tilt": angle, "--layer": (index - front + issues.length) % issues.length,
+                  } as CSSProperties}>
+                    <div className="paper-heading">
+                      <span>{zh ? `第 ${number} ${tr("问")}` : `Q. ${number}`}</span>
+                      <span aria-hidden="true">#DeClaude</span>
+                    </div>
+                    <strong>{open ? tr(headlines[issue.id][zh ? 0 : 1]) : item.title}</strong>
+                    {!open && <div className="charge-proof" inert={!active}>
+                      <p>{item.brief}</p>
+                      <blockquote>{question}</blockquote>
+                      <div className="paper-tools">
+                        <a href={path}>{tr(zh ? "看证据与评论" : "Evidence")} ↗</a>
+                        <a href={`#join-${issue.id}`}>{tr(zh ? "用这条写宣言" : "Write a protest")} ↓</a>
+                        <a className="charge-share" target="_blank" rel="noopener noreferrer"
+                          title={tr(zh ? "分享到 X" : "Share on X")}
+                          href={xIntent(`Anthropic, ${item.title}\n${question}`, `https://declaude.wtf${path}`)}
+                          aria-label={`${tr(zh ? "分享到 X" : "Share on X")} · ${item.title}`}>
+                          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18.9 2H22l-7.8 8.9L23.4 22h-7.2l-5.6-7.2L4.3 22H1.2l8-9.2L.5 2h7.4l5.1 6.6L18.9 2Zm-1.1 18h2L6.8 3.9H4.6Z"/>
+                          </svg>
+                        </a>
+                      </div>
+                    </div>}
+                    {!active && <button className="pull-paper" tabIndex={open ? 0 : -1}
+                      aria-label={item.title} onClick={() => pick(index)} />}
+                  </li>
+                );
+              })}
+            </ol>
+          ))}
+        </div>
+        <div className="paper-controls" dir="ltr" data-spread={spread}>
+          <button aria-label={tr(zh ? "上一问" : "Previous question")} onClick={() => pick(front - 1)}>←</button>
+          <span aria-live="polite" aria-atomic="true">{String(front+1).padStart(2, "0")} / 10</span>
+          <button aria-label={tr(zh ? "下一问" : "Next question")} onClick={() => pick(front + 1)}>→</button>
+          <button onClick={shuffle}>{tr(zh ? "洗牌" : "Shuffle")}</button>
+          {spread && <ShareX card="questions" />}
           <button aria-expanded={spread} onClick={() => {
             prepare(spread ? "stack" : "spread");
             setSpread(!spread);
-            requestAnimationFrame(() => deck.current?.scrollIntoView({ block: "start" }));
-          }}>{spread ? (tr(zh ? "收回纸堆" : "Stack cards")) : (tr(zh ? "摊开十问" : "See all ten"))}</button>
+          }}>
+            <b aria-hidden={spread}>{tr(zh ? "摊开十问" : "See all ten")}</b>
+            <b aria-hidden={!spread}>{tr(zh ? "收回纸堆" : "Stack cards")}</b>
+          </button>
         </div>
       </div>
     </section>

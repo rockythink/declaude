@@ -1,5 +1,6 @@
 "use client";
 
+import { ShareX } from "@/components/ShareX";
 import { useState } from "react";
 import { FLIP_CARDS } from "@/lib/roast";
 import { useLang } from "./LangProvider";
@@ -17,7 +18,7 @@ export function DoublespeakCards() {
   }
 
   return (
-    <details className="translation"><summary>{copy.flipTitle}</summary>
+    <details className="translation" id="translation"><summary>{copy.flipTitle}</summary>
       <div className="roast-head">
 
         <p>{copy.flipLead}</p>
@@ -33,6 +34,7 @@ export function DoublespeakCards() {
         </button>
         <button type="button" onClick={() => move(1)} aria-label={tr(lang === "zh" ? "下一张" : "Next card")}>→</button>
       </div>
+      <ShareX card="translation" />
       <div className="deck-foot">
         <span>{index + 1} / {FLIP_CARDS.length}</span>
 

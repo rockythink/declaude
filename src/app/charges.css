@@ -37,7 +37,14 @@
 .feature .charge-actions a {display:inline-flex;align-items:center;min-height:44px;font-size:14px}
 .feature .charge-actions a:first-child {background:var(--ink);padding:0 20px;color:white;border-radius:30px}
 .feature .charge-actions a:first-child:hover {background:var(--paint)}
-.paper-desk {min-width:0;scroll-margin-top:24px;overflow:clip;overflow-clip-margin:18px}
+.paper-desk {min-width:0;overflow:clip;overflow-clip-margin:12px;overflow-anchor:none}
+.paper-stage {display:grid;align-items:center;grid-template-columns:minmax(0,1fr)}
+.paper-stage .issue-links {grid-area:1/1}
+.issue-links[inert],.paper-controls[data-spread=true]>:not(:last-child):not(.module-share),
+.paper-controls b[aria-hidden=true] {visibility:hidden}
+.paper-controls .module-share {position:absolute;left:22%}
+.paper-controls button[aria-expanded] {display:grid;place-items:center}
+.paper-controls button[aria-expanded] b {grid-area:1/1;font-weight:inherit}
 .issue-links {
   display:grid;
   position:relative;
@@ -89,9 +96,9 @@
 .issue-links strong {display:block;margin:20px 0 12px;font:760 clamp(24px,2.35vw,34px)/1.21 var(--font-sans);letter-spacing:-.04em;text-wrap:pretty}
 .issue-links li[data-active=false] .paper-tools {visibility:hidden}
 .issue-links li[data-active=false] .charge-proof {opacity:.48}
-.issue-links li[data-active=true] strong {text-wrap:balance}
+.issue-links strong {text-wrap:balance}
 .issue-links strong:lang(en) {font-family:var(--font-editorial)}
-.issue-links li[data-active=true] strong:lang(zh) {text-wrap:pretty;word-break:keep-all;overflow-wrap:anywhere}
+.issue-links strong:lang(zh) {text-wrap:pretty;word-break:keep-all;overflow-wrap:anywhere}
 .charge-proof blockquote:lang(zh) {word-break:keep-all;overflow-wrap:anywhere}
 @media (min-width:961px) {
   .issue-links strong:lang(en) {font-size:clamp(23px,2vw,30px)}
@@ -116,9 +123,9 @@
 .feature .paper-controls button:hover {color:var(--paint);background:#ede7da}
 .paper-controls span {font:600 13px/1 ui-monospace,monospace;margin:0 4px;white-space:nowrap}
 .issue-links[data-spread=true] {padding:12px 3% 28px;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.issue-links[data-spread=true] li {grid-area:auto;padding:12px 15px;transform:translate(calc(var(--x)*.25%),calc(var(--y)*.22%)) rotate(calc(var(--tilt)*.22deg))}
-.issue-links[data-spread=true] .charge-proof,.issue-links[data-spread=true] .paper-heading span+span {display:none}
-.issue-links[data-spread=true] strong {font:650 16px/1.35 var(--font-sans);margin:8px 0 0}
+.issue-links[data-spread=true] li {grid-area:auto;padding:10px 12px;transform:translate(calc(var(--x)*.25%),calc(var(--y)*.22%)) rotate(calc(var(--tilt)*.22deg))}
+.issue-links[data-spread=true] .paper-heading span+span {display:none}
+.issue-links[data-spread=true] strong {font:650 16px/1.35 var(--font-sans);margin:5px 0 0}
 .issue-links[data-spread=true] .paper-heading {padding:0 0 5px;font-size:13px}
 @media(prefers-reduced-motion:no-preference) {
   .charge-cover img {animation:stamp-question .48s cubic-bezier(.2,.9,.2,1.3) both}
@@ -156,7 +163,7 @@
   .feature .charge-actions a {font-size:13px}
   .feature .charge-actions a:first-child {min-height:40px;padding:0 14px}
   .issue-links {padding:80px 6% 72px}
-  .paper-desk {margin-inline:-12px;padding-inline:12px;overflow-x:clip}
+  .paper-desk {margin-inline:-12px;padding-inline:12px;overflow-clip-margin:0}
   .issue-links li {transform:translate(calc(var(--x)*.27%),calc(var(--y)*.78%)) rotate(calc(var(--tilt)*.42deg))}
   .issue-links strong {font-size:clamp(22px,5.9vw,29px);margin:12px 0 9px}
   .paper-heading {padding-bottom:9px;font-size:13px}
@@ -165,8 +172,8 @@
   .feature .paper-tools .charge-share {min-height:38px;flex-basis:38px}
   .feature .paper-controls button {padding:0 7px;font-size:13px}
   .feature .paper-controls button:last-child {padding-inline:12px}
-  .issue-links[data-spread=true] {gap:10px;padding:28px 0}
-  .issue-links[data-spread=true] li {padding:10px}
+  .issue-links[data-spread=true] {gap:10px;padding:23px 0}
+  .issue-links[data-spread=true] li {padding:8px}
   .issue-links[data-spread=true] strong {font-size:14px}
 }
 @media(max-width:360px) {
@@ -177,3 +184,8 @@
   .feature .paper-tools a {font-size:12px}
 }
 .feature .charge-actions .file-entry {color:#bd2a10;font-weight:700}
+@media(max-width:960px) {
+  .issue-links[data-spread=true] li {display:block;padding:9px}
+  .issue-links[data-spread=true] .paper-heading {display:inline;border:0;padding:0;margin-inline-end:6px;font-size:12px}
+  .issue-links[data-spread=true] strong {font-size:14px}
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import { ShareX } from "@/components/ShareX";
 import Link from "next/link";
 import { formatTime } from "@/lib/format";
 import type { PostCard, ReplyCard } from "@/lib/types";
@@ -13,6 +14,7 @@ export function PostThread({ initialPost: post, initialReplies }: { initialPost:
       <Link href="/archive">{tr(lang === "zh" ? "← 旧帖存档" : "← Past posts")}</Link>
       <div className="slip">
         <div className="slip-meta">{post.author} · {formatTime(post.createdAt, lang)}</div>
+        <ShareX path={`/p/${post.id}`} title={tr(lang === "zh" ? "旧帖存档" : "Past posts")} />
         <h1 className="slip-body">{post.body}</h1>
         <ReceiptCard post={post} />
       </div>

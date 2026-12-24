@@ -32,6 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
       en: `Refund report filed by ${record.refund.author}: ${excerpt}`,
     },
     type: "article",
+    poster: `refund-${id}`,
   });
 }
 

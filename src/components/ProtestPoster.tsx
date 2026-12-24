@@ -1,5 +1,6 @@
 "use client";
 
+import { ShareX } from "@/components/ShareX";
 import { useEffect, useRef, useState } from "react";
 import { downloadCanvas } from "@/lib/share-card";
 import { useLang } from "./LangProvider";
@@ -69,7 +70,7 @@ export function ProtestPoster({ reason }: { reason: string }) {
   const title = tr(zh ? "制作抗议海报" : "Make a protest poster");
   return (
     <>
-      <button className="member-pass" type="button" aria-label={title} title={title} onClick={() => {
+      <button id="poster" className="member-pass" type="button" aria-label={title} title={title} onClick={() => {
         setState("loading");
         dialog.current?.showModal();
       }}>
@@ -93,6 +94,7 @@ export function ProtestPoster({ reason }: { reason: string }) {
             if (poster.current) downloadCanvas(poster.current, `DeClaude-${username}.png`);
           }}>{tr(zh ? "下载签名海报" : "Download poster")} ↓</button>
         )}
+        <ShareX card="poster" />
       </dialog>
     </>
   );

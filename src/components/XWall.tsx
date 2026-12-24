@@ -1,9 +1,10 @@
 "use client";
 
+import { postKey } from "@/lib/share-catalog";
+import { ShareX } from "@/components/ShareX";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { xIntent } from "@/lib/x-share";
 import type { wallPage } from "@/lib/wall";
 import { useLang } from "./LangProvider";
 
@@ -16,6 +17,8 @@ export function XWall({ page, pages, posts, matched, total, query, filter }: Ret
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
     // A search can be typed while the server-rendered page is still hydrating.
+    const selected = new URL(location.href).searchParams.get("post");
+    if (selected) document.getElementById("voice-" + selected)?.scrollIntoView({ block: "center" });
     const field = input.current;
     if (field && field.value !== field.defaultValue) field.form?.requestSubmit();
     return () => { if (timer.current) clearTimeout(timer.current); };
@@ -33,7 +36,7 @@ export function XWall({ page, pages, posts, matched, total, query, filter }: Ret
   return (
     <section className="x-wall" aria-label={copy.xAria}>
       <a className="return-to-story" href="/#voices">{tr(zh ? "← 返回发声现场" : "← Back to #DeClaude")}</a>
-      <h1>{copy.xTitle}</h1>
+      <div className="module-actions"><h1>{copy.xTitle}</h1><ShareX path="/wall" title={copy.xTitle} /></div>
       <p className="x-source">{copy.xSource}</p>
       <p className="x-count" role="status">
         {copy.xCount.replace("{total}", String(total))}
@@ -61,7 +64,7 @@ export function XWall({ page, pages, posts, matched, total, query, filter }: Ret
       {posts.length === 0 ? <p className="x-empty">{copy.xEmpty}</p> : (
         <div className="x-grid">
           {posts.map(post => (
-            <article key={post.url} className="x-card">
+            <article id={`voice-${postKey(post)}`} key={post.url} className="x-card">
               <header>
                 <span className="x-avatar" aria-hidden="true">
                   {Array.from(post.name)[0]}
@@ -87,7 +90,7 @@ export function XWall({ page, pages, posts, matched, total, query, filter }: Ret
               <a href={post.url} target="_blank" rel="noopener noreferrer">
                 {copy.openPost}
               </a>
-              {" "}<a href={xIntent("", post.url)} target="_blank" rel="noopener noreferrer">{tr(lang === "zh" ? "带 #DeClaude 分享" : "Share with #DeClaude")} ↗</a>
+              {" "}<ShareX path={`/wall?post=${postKey(post)}#voice-${postKey(post)}`} title={`@${post.handle} · ${copy.xTitle}`} />
             </article>
           ))}
         </div>

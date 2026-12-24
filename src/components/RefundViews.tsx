@@ -1,5 +1,6 @@
 "use client";
 
+import { ShareX } from "@/components/ShareX";
 import Link from "next/link";
 import { useState } from "react";
 import { formatUsd } from "@/lib/format";
@@ -64,6 +65,7 @@ export function RefundRows({ rows, filtered = false }: { rows: RefundCase[]; fil
                 <small>{tr(zh ? "归档时未退" : "Outstanding")}</small>
               </div>
             </Link>
+            <ShareX path={`/refunds/${refund.id}`} title={tr(refundKinds[refund.kind][lang])} />
           </li>
         );
       })}
@@ -92,6 +94,7 @@ export function RefundList({ rows, totals, filters, hasMore }: {
       <section className="campaign-intro ledger-intro">
         <div className="campaign-copy">
           <h1>{tr(zh ? "退款台账" : "Refund ledger")}</h1>
+          <ShareX path="/refunds" title={tr(zh ? "退款台账" : "Refund ledger")} />
           <p className="campaign-description">
             {tr(zh ? "查阅 Claude 账号停用、订阅与扣费争议的处理进展。历史台账只读。新的经历请在 𝕏 带上 #DeClaude，跟进时回复原帖并保留标签。" : "Follow refund disputes over Claude account suspensions, subscriptions and charges. This archive is read-only. Post updates as replies on X with #DeClaude.")}
           </p>
@@ -155,6 +158,7 @@ export function RefundDetail({ refund, entries }: { refund: RefundCase; entries:
             <div key={label}><dt>{label}</dt><dd>{typeof amount === "number" ? formatUsd(amount) : "—"}</dd></div>
           ))}
         </dl>
+        <ShareX path={`/refunds/${refund.id}`} title={tr(refundKinds[refund.kind][lang])} />
         <button type="button" className="refund-share" onClick={async () => {
           try {
             await navigator.clipboard.writeText(location.href);

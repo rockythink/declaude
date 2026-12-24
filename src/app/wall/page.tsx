@@ -1,3 +1,5 @@
+import { postKey } from "@/lib/share-catalog";
+import { FEATURED_POSTS } from "@/lib/x-posts";
 import { getLocale } from "@/lib/locale-server";
 import { t } from "@/lib/copy";
 import { JsonLd } from "@/components/JsonLd";
@@ -8,10 +10,18 @@ import { wallPage, wallPath, type WallParams } from "@/lib/wall";
 type Props = { searchParams: Promise<WallParams> };
 
 export async function generateMetadata({ searchParams }: Props) {
-  const { page, query, filter } = wallPage(await searchParams);
+  const params = await searchParams;
+  const target = FEATURED_POSTS.find(post => postKey(post) === params.post);
+  if (target) return pageMetadata({
+    path: `/wall?post=${postKey(target)}`, title: `@${target.handle} · X`,
+    description: { zh: target.takeaway, en: target.takeawayEn },
+    poster: "voice-" + postKey(target), type: "article",
+  });
+  const { page, query, filter } = wallPage(params);
   const { locale, lang, tr } = await getLocale();
   const filtered = !!query || filter !== "all";
   return pageMetadata({
+    poster: "wall",
     path: wallPath(filtered ? 1 : page),
     title: locale !== lang ? `${tr(t(lang).xTitle)} · ${page}` : { zh: `𝕏 精选 · 第 ${page} 页`, en: `Voices on X · Page ${page}` },
     description: {

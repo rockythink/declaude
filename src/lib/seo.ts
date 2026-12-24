@@ -44,6 +44,7 @@ export async function pageMetadata(input: {
   type?: "website" | "article";
   absoluteTitle?: boolean;
   issue?: string;
+  poster?: string;
 }): Promise<Metadata> {
   const { lang, locale, tr } = await getLocale();
   const title = typeof input.title === "string" ? input.title : tr(input.title[lang]);
@@ -52,6 +53,9 @@ export async function pageMetadata(input: {
   const image = input.issue ? {
     url: absoluteUrl("/api/issue-card/" + input.issue + "?v=2"), width: 1200, height: 600,
     type: "image/png", alt: typeof input.title === "string" ? input.title : input.title.en,
+  } : input.poster ? {
+    url: absoluteUrl(`/api/share-card/${lang}-${input.poster}?v=1`), width: 1200, height: 600,
+    type: "image/png" as const, alt: title,
   } : shareImage(lang);
   const index = input.index !== false;
   const follow = input.follow ?? index;

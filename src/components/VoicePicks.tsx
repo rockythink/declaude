@@ -1,3 +1,5 @@
+import { postKey } from "@/lib/share-catalog";
+import { ShareX } from "@/components/ShareX";
 import { FEATURED_POSTS } from "@/lib/x-posts";
 import type { Lang, Translate } from "@/lib/lang";
 
@@ -47,9 +49,10 @@ const voices = [
 export function VoicePicks({ lang, tr }: { lang: Lang; tr: Translate }) {
   const zh = lang === "zh";
   return (
-    <section className="home-voices">
+    <section className="home-voices" id="picks">
       <header>
         <h2>{tr(zh ? "扣款之后，发生了什么？" : "What happened after checkout?")}</h2>
+        <ShareX card="picks" />
         <a href="/wall">{tr(zh ? "更多帖子" : "More posts")} ↗</a>
       </header>
       <p>{tr(zh ? "摘编自 𝕏 用户自述，个案未经独立核实。点击署名看原帖。" : "Paraphrased from individual accounts on 𝕏, not independently verified. Open a handle for the original.")}</p>
@@ -60,6 +63,7 @@ export function VoicePicks({ lang, tr }: { lang: Lang; tr: Translate }) {
             <article key={post.url}>
               <p>{tr(voice[lang])}</p>
               <a href={post.url} target="_blank" rel="noopener noreferrer">@{post.handle} ↗</a>
+              <ShareX path={`/wall?post=${postKey(post)}#voice-${postKey(post)}`} title={`@${post.handle} · DeClaude`} />
               <time dateTime={post.date}>{post.date}</time>
             </article>
           );

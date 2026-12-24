@@ -1,5 +1,6 @@
 "use client";
 
+import { ShareX } from "@/components/ShareX";
 import { useLang } from "./LangProvider";
 
 export function RulesView() {
@@ -7,7 +8,7 @@ export function RulesView() {
   return (
     <article className="rules-page">
       <p className="desk-kicker">{copy.rulesKicker}</p>
-      <h1>{copy.rulesTitle}</h1>
+      <div className="module-actions"><h1>{copy.rulesTitle}</h1><ShareX path="/rules" title={copy.rulesTitle} /></div>
       <p>{copy.disclaimer}</p>
       <ol>
         <li>{copy.rule1}</li>

@@ -1,16 +1,23 @@
 import { getLocale } from "@/lib/locale-server";
 import { Editorial } from "@/components/Editorial";
 import { JsonLd } from "@/components/JsonLd";
+import { articles } from "@/lib/reading-list";
 import { issues } from "@/lib/boycott";
 import { SITE_ORIGIN, absoluteUrl, pageMetadata } from "@/lib/seo";
 
-type Props = { searchParams: Promise<{ issue?: string }> };
+type Props = { searchParams: Promise<{ issue?: string; note?: string }> };
 
 export async function generateMetadata({ searchParams }: Props) {
-  const { issue } = await searchParams;
+  const { issue, note } = await searchParams;
+  const article = articles.find(item => item.id === note);
+  if (article) return pageMetadata({
+    path: `/reading?note=${article.id}`, title: { zh: article.titleZh, en: article.title }, description: article.note,
+    poster: "note-" + article.id, type: "article",
+  });
   const entry = issues.find((item) => item.id === issue);
   if (!entry) {
     return pageMetadata({
+      poster: "reading",
       path: "/reading",
       title: { zh: "评论与资料", en: "Analysis & sources" },
       description: {

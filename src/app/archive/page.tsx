@@ -1,3 +1,4 @@
+import { ShareX } from "@/components/ShareX";
 import { getLocale } from "@/lib/locale-server";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
@@ -8,6 +9,7 @@ import { absoluteUrl, pageMetadata } from "@/lib/seo";
 export async function generateMetadata({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
   const page = Math.min(100000, Math.max(1, parseInt((await searchParams).page || "1", 10) || 1));
   return pageMetadata({
+    poster: "archive",
     path: page > 1 ? `/archive?page=${page}` : "/archive",
     title: { zh: "旧帖存档", en: "Past posts" },
     description: {
@@ -49,10 +51,12 @@ export default async function Archive({ searchParams }: { searchParams: Promise<
         }}
       />
       <h1>{tr(zh ? "旧帖存档" : "Past posts")}</h1>
+      <ShareX path="/archive" title={tr(zh ? "旧帖存档" : "Past posts")} />
       <Link href="/#join">{tr(zh ? "存档只读，去 𝕏 继续讨论" : "Read-only archive. Join us on X")} ↗</Link>
       {visible.map((post) => (
         <p key={post.id} className="slip-body">
           <Link href={`/p/${post.id}`}>{post.author} · {post.body.slice(0, 180)} ↗</Link>
+          <ShareX path={`/p/${post.id}`} title={tr(zh ? "旧帖存档" : "Past posts")} />
         </p>
       ))}
       {page > 1 && <Link href={`?page=${page - 1}`}>← {tr(zh ? "上一页" : "Previous")} </Link>}
