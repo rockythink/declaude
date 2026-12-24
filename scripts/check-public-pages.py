@@ -67,7 +67,7 @@ for row in root:
     assert urlsplit(row.findtext("{*}loc")).path not in {"/login", "/register", "/refunds/new", "/p/system-welcome-post"}
 
 # Keep the smoke test bounded as the read-only archive grows.
-pages = sorted(u for u in urls if urlsplit(u).path in {"/", "/reading", "/wall", "/archive", "/refunds", "/rules"})
+pages = sorted(u for u in urls if urlsplit(u).path in {"/", "/reading", "/hypocrisy", "/wall", "/archive", "/refunds", "/rules"})
 with ThreadPoolExecutor(3) as pool:
     images = set(pool.map(verify, pages))
     for data in pool.map(read, images):

@@ -35,7 +35,7 @@ export function PaintedQuestions({ traditional }: { traditional: boolean }) {
 }
 
 // Keep translated glyphs in the browser's shaping engine, including joined scripts.
-function BrushGrain({ scale = 4.2 }: { scale?: number }) {
+export function BrushGrain({ scale = 4.2 }: { scale?: number }) {
   return (
     <defs>
       <filter id="brush-grain" x="-10%" y="-30%" width="120%" height="160%" colorInterpolationFilters="sRGB">

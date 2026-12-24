@@ -87,6 +87,7 @@ export function Charges() {
         <p>{zh ? <>{tr("订阅 Claude，扣款倒是痛快。")}<br />{tr("这十个问题，敢不敢也痛快点回答？")}</> : tr("You’re quick to charge us for Claude. How about some straight answers?")}</p>
         <div className="charge-actions">
           <a href="#join">{tr(zh ? "写我的抵制宣言" : "Write my protest")} ↓</a>
+          <a className="file-entry" href={`/hypocrisy?lang=${locale}`}>{tr(zh ? "伪君子档案" : "The Hypocrisy Files")} ↗</a>
           <a href="#refund-game">{tr(zh ? "模拟退款" : "Refund game")} ↓</a>
         </div>
       </header>

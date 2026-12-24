@@ -7,7 +7,7 @@ import { absoluteUrl } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-const publicPaths = ["/", "/reading", "/refunds", "/archive", "/rules"] as const;
+const publicPaths = ["/", "/reading", "/hypocrisy", "/refunds", "/archive", "/rules"] as const;
 
 // Next.js resolveSitemap interpolates loc and hreflang hrefs into XML as-is.
 // Query strings such as ?issue=refund-terms&lang=zh must escape & before that write.
