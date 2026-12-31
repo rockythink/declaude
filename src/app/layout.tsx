@@ -18,6 +18,7 @@ import "./edition.css";
 import "./campaign.css";
 import "./charges.css";
 import "./languages.css";
+import "./stats.css";
 
 export const dynamic = "force-dynamic";
 

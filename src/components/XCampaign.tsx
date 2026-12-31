@@ -8,6 +8,7 @@ import { xIntent } from "@/lib/x-share";
 import { useLang } from "./LangProvider";
 import { XEmbed } from "./XEmbed";
 import { ProtestPoster } from "./ProtestPoster";
+import { XStatsTeaser } from "./XStatsTeaser";
 
 const messages = {
   invalid_url: ["请粘贴完整的公开 X 帖子链接。", "Paste a full public X post URL."],
@@ -145,6 +146,7 @@ export function XCampaign() {
       </div>
       <div id="voices" tabIndex={-1} className="x-index">
         <div className="module-actions"><h2>{tr(zh ? "全球发声现场" : "Voices around the world")}</h2><ShareX card="voices" /></div>
+        <XStatsTeaser />
         <p>{tr(zh ? "发过了？贴上公开链接，核验标签后立即收录。只核对原帖和标签，不核实个人主张。请隐去订单号和联系方式。" : "Already posted? Paste the public link. We check the post and tag, not the claims. Keep order IDs and contact details private.")}</p>
         <form onSubmit={submit}>
           <input aria-label={tr(zh ? "帖子链接" : "X post URL")} required maxLength={1024} type="url" placeholder="https://x.com/…/status/…" value={input} onChange={e => { setInput(e.target.value); setStatus(undefined); }} disabled={busy} />
