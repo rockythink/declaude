@@ -55,6 +55,7 @@ export function SiteHeader() {
               ))}
             </div>
           </details>
+          <a href="/stats" className="nav-stats">{tr(lang === "zh" ? "统计" : "Stats")}</a>
           <a href="/#join" className="nav-cta">{tr(lang === "zh" ? "在 𝕏 发声" : "Post on 𝕏")}</a>
         </div>
       </div>
